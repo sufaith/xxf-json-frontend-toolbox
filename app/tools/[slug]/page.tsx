@@ -5,6 +5,7 @@ import { AdSenseScript } from "@/components/AdSenseScript";
 import { ImageCompressorWorkbench } from "@/components/ImageCompressorWorkbench";
 import { M3u8PlayerWorkbench } from "@/components/M3u8PlayerWorkbench";
 import { PhotoCollageWorkbench } from "@/components/PhotoCollageWorkbench";
+import { QrCodeDecoderWorkbench } from "@/components/QrCodeDecoderWorkbench";
 import { RedirectCheckerWorkbench } from "@/components/RedirectCheckerWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { UrlParserWorkbench } from "@/components/UrlParserWorkbench";
@@ -18,7 +19,7 @@ import { getRelatedTools, toolMap, tools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const mediaWorkbenchSlugs = new Set(["image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
+const mediaWorkbenchSlugs = new Set(["qr-code-decoder", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
 
 export const dynamicParams = false;
 
@@ -68,6 +69,9 @@ export default async function ToolPage({ params }: Props) {
   const relatedGuides = editorial.guideSlugs.map((guideSlug) => guideMap.get(guideSlug)).filter((guide): guide is Guide => Boolean(guide));
   const references = Array.from(new Map(relatedGuides.flatMap((guide) => guide.references).map((reference) => [reference.url, reference])).values()).slice(0, 4);
   const shouldLoadAds = !mediaWorkbenchSlugs.has(tool.slug);
+  const isQrDecoder = tool.kind === "qr-code-decoder";
+  const reviewedDate = isQrDecoder ? "2026-11-27" : "2026-10-06";
+  const reviewedLabel = isQrDecoder ? "November 27, 2026" : "October 6, 2026";
   const isPhotoCollage = tool.slug === "photo-collage-maker";
   const isImageCompressor = tool.slug === "image-compressor";
   const isUrlParser = tool.kind === "url-parser";
@@ -75,7 +79,7 @@ export default async function ToolPage({ params }: Props) {
   const isVideoPlayer = tool.kind === "m3u8-player";
   const isVideoConverter = tool.kind === "video-to-m3u8";
   const isVideoTool = isVideoPlayer || isVideoConverter;
-  const isImageTool = isPhotoCollage || isImageCompressor;
+  const isImageTool = isPhotoCollage || isImageCompressor || isQrDecoder;
   const canonical = `https://xxf.app/tools/${tool.slug}/`;
   const organizationId = "https://xxf.app/#organization";
   const applicationId = `${canonical}#application`;
@@ -95,10 +99,10 @@ export default async function ToolPage({ params }: Props) {
         author: { "@id": "https://xxf.app/authors/sufaith/#person" },
         reviewedBy: { "@id": organizationId },
         citation: references.map((reference) => reference.url),
-        datePublished: "2026-08-02",
-        lastReviewed: "2026-10-06",
+        datePublished: isQrDecoder ? reviewedDate : "2026-08-02",
+        lastReviewed: reviewedDate,
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-10-06",
+        dateModified: reviewedDate,
       },
       {
         "@type": "BreadcrumbList",
@@ -125,7 +129,9 @@ export default async function ToolPage({ params }: Props) {
         isAccessibleForFree: true,
         publisher: { "@id": organizationId },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
-        featureList: isUrlParser
+        featureList: isQrDecoder
+          ? ["Local QR image decoding", "Drop and paste screenshots", "Copy decoded text", "Download text", "No automatic link navigation"]
+          : isUrlParser
           ? ["URL component breakdown", "Query parameter inspection", "Nested URL expansion", "Copy parameter values"]
           : isRedirectChecker
           ? ["Redirect chain tracing", "Desktop and mobile user agents", "HTTP status inspection", "Final destination detection"]
@@ -180,8 +186,8 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seoSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <section className={isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+      <section className={isQrDecoder ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
+        {isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">
@@ -220,7 +226,7 @@ export default async function ToolPage({ params }: Props) {
           <div className="faq-list faq-list--light">
             {tool.faq.map((item) => <details key={item.question}><summary>{item.question}<span>+</span></summary><p>{item.answer}</p></details>)}
           </div>
-          <footer className="editorial-byline"><span>Reviewed October 6, 2026</span><p>Written and implementation-checked by <Link href="/authors/sufaith/">Sufaith</Link></p><Link href="/editorial-policy/">How XXF reviews tool guidance →</Link></footer>
+          <footer className="editorial-byline"><span>{`Reviewed ${reviewedLabel}`}</span><p>Written and implementation-checked by <Link href="/authors/sufaith/">Sufaith</Link></p><Link href="/editorial-policy/">How XXF reviews tool guidance →</Link></footer>
         </article>
 
         <aside className="tool-editorial__aside" aria-label="Related resources">
@@ -237,7 +243,7 @@ export default async function ToolPage({ params }: Props) {
               <div><dt>Invariant</dt><dd>{verification.invariant}</dd></div>
               <div><dt>Known boundary</dt><dd>{verification.boundary}</dd></div>
             </dl>
-            <footer><span>Checked 2026-10-06</span><Link href="/editorial-policy/">Methodology ↗</Link></footer>
+            <footer><span>{`Checked ${reviewedDate}`}</span><Link href="/editorial-policy/">Methodology ↗</Link></footer>
           </div>
           {references.length > 0 && <div className="tool-reference-card"><span className="kicker">Standards and sources</span>{references.map((reference) => <a href={reference.url} target="_blank" rel="noreferrer" key={reference.url}><small>{reference.publisher}</small><strong>{reference.title}</strong></a>)}</div>}
           {relatedGuides.length > 0 && <div className="editorial-guides"><span className="kicker">Related reading</span>{relatedGuides.map((guide) => <Link href={`/guides/${guide.slug}/`} key={guide.slug}><strong>{guide.title}</strong><small>{guide.readTime}</small></Link>)}</div>}

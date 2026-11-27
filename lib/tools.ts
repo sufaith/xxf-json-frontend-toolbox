@@ -17,7 +17,7 @@ export type ToolDefinition = {
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8";
+  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder";
 };
 
 const sharedPrivacy = {
@@ -27,6 +27,28 @@ const sharedPrivacy = {
 };
 
 export const tools: ToolDefinition[] = [
+  {
+    slug: "qr-code-decoder",
+    name: "QR Code Decoder",
+    eyebrow: "Read QR images",
+    category: "Image",
+    description: "Decode QR codes from images and screenshots locally in your browser.",
+    seoDescription: "Decode a QR code online from a PNG, JPEG, WebP, GIF or BMP image. Drop, paste or choose a screenshot and copy the text without uploading it.",
+    keywords: ["qr code decoder", "qr code reader", "decode qr code online", "qr image reader"],
+    inputLabel: "QR code image",
+    outputLabel: "Decoded text",
+    action: "Decode QR code",
+    sample: "",
+    fileExtension: "txt",
+    usesInput: false,
+    kind: "qr-code-decoder",
+    faq: [
+      sharedPrivacy,
+      { question: "Can I paste a screenshot?", answer: "Yes. Copy an image to your clipboard and press Ctrl+V or Command+V on this page, or drag a saved screenshot into the image panel." },
+      { question: "Which images can I decode?", answer: "Choose a PNG, JPEG, WebP, GIF or BMP under 20 MB and at most 40 million pixels. Use a clear image containing one complete QR code and its surrounding border. Animated images use their initial frame." },
+      { question: "Will a decoded link open automatically?", answer: "No. Results are shown as text for review. Copy the result or download a text file when you are ready." },
+    ],
+  },
   {
     slug: "url-parser",
     name: "URL Parser",

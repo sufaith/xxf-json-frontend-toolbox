@@ -16,7 +16,7 @@ function exportedHtmlPath(pathname) {
 test("home page keeps the tool directory and adds useful editorial content below it", async () => {
   const source = await html("index.html");
   assert.match(source, /<h1>Useful browser tools, with the edges explained\.<\/h1>/i);
-  assert.match(source, /<dt>30<\/dt><dd>working tools<\/dd>/i);
+  assert.match(source, /<dt>31<\/dt><dd>working tools<\/dd>/i);
   assert.match(source, /<dt>13<\/dt><dd>original guides<\/dd>/i);
   assert.match(source, /<dt>22<\/dt><dd>verified outputs<\/dd>/i);
   assert.match(source, /aria-label="Tool categories"/i);
@@ -63,10 +63,10 @@ test("home page keeps the tool directory and adds useful editorial content below
   assert.doesNotMatch(source, /codex-preview|react-loading-skeleton|Starter Project/);
 });
 
-test("all 30 tool pages are statically rendered with unique SEO signals", async () => {
+test("all 31 tool pages are statically rendered with unique SEO signals", async () => {
   const directory = new URL("tools/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 30);
+  assert.equal(slugs.length, 31);
   const titles = new Set();
   const descriptions = new Set();
   for (const slug of slugs) {
@@ -102,7 +102,7 @@ test("all 30 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, /Reviewed October 6, 2026/);
+    assert.match(source, slug === "qr-code-decoder" ? /Reviewed November 27, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 30 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, /Checked 2026-10-06/);
+    assert.match(source, slug === "qr-code-decoder" ? /Checked 2026-11-27/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -124,10 +124,18 @@ test("all 30 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /site-header__drag-handle/);
     assert.match(source, /移动悬浮导航/);
     assert.doesNotMatch(source, /<small>Guides<\/small>|<small>About<\/small>/);
-    if (!["image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"].includes(slug)) {
+    if (!["qr-code-decoder", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"].includes(slug)) {
       assert.match(source, /Included sample input/);
     }
-    if (slug === "image-compressor") {
+    if (slug === "qr-code-decoder") {
+      assert.match(source, /QR Code Decoder workspace/);
+      assert.match(source, /Drop a QR code image here/);
+      assert.match(source, /Choose QR code image/);
+      assert.match(source, /Copy result/);
+      assert.match(source, /Download text/);
+      assert.match(source, /Links never open automatically/);
+      assert.doesNotMatch(source, /pagead2\.googlesyndication\.com/);
+    } else if (slug === "image-compressor") {
       assert.match(source, /Image Compressor workspace/);
       assert.match(source, /Drop images here/);
       assert.match(source, /Smart automatically keeps the smallest result/);
@@ -183,8 +191,8 @@ test("all 30 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /fold-icon--collapse/);
     }
   }
-  assert.equal(titles.size, 30);
-  assert.equal(descriptions.size, 30);
+  assert.equal(titles.size, 31);
+  assert.equal(descriptions.size, 31);
 });
 
 test("thirteen editorial guides include primary references and relevant tools", async () => {
@@ -236,7 +244,7 @@ test("crawler and app files expose the complete canonical surface", async () => 
     readFile(new URL("llms.txt", out), "utf8"),
     readFile(new URL("ads.txt", out), "utf8"),
   ]);
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 53);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 54);
   assert.doesNotMatch(sitemap, /https:\/\/xxf\.app\/animal\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/site-map\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/contact\//);
@@ -423,7 +431,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
   const canonicals = new Set();
   const adScript = /<script async(?:="")? src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-5078282844971985" crossorigin="anonymous"><\/script>/i;
 
-  assert.equal(paths.length, 53);
+  assert.equal(paths.length, 54);
   for (const pathname of paths) {
     const source = await html(exportedHtmlPath(pathname));
     const title = source.match(/<title>(.*?)<\/title>/i)?.[1];
@@ -439,7 +447,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
     titles.add(title);
     descriptions.add(description);
     canonicals.add(canonical);
-    if (["/site-map/", "/about/", "/authors/sufaith/", "/updates/", "/contact/", "/privacy/", "/terms/", "/editorial-policy/", "/guides/", "/tools/image-compressor/", "/tools/photo-collage-maker/", "/tools/m3u8-player/", "/tools/video-to-m3u8/"].includes(pathname)) assert.doesNotMatch(source, adScript);
+    if (["/site-map/", "/about/", "/authors/sufaith/", "/updates/", "/contact/", "/privacy/", "/terms/", "/editorial-policy/", "/guides/", "/tools/qr-code-decoder/", "/tools/image-compressor/", "/tools/photo-collage-maker/", "/tools/m3u8-player/", "/tools/video-to-m3u8/"].includes(pathname)) assert.doesNotMatch(source, adScript);
     else assert.match(source, adScript, `${pathname} includes the site script`);
   }
 });

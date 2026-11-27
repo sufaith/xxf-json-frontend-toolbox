@@ -6,6 +6,12 @@ export type ToolVerification = {
 };
 
 export const toolVerification: Record<string, ToolVerification> = {
+  "qr-code-decoder": {
+    level: "Automated",
+    method: "Decode the committed sample image and generated UTF-8, rotated and inverted QR fixtures, then confirm that a blank image returns no result.",
+    invariant: "Decoded content matches the encoded payload exactly and is presented as text without automatic navigation.",
+    boundary: "Only one QR code is returned; damaged, blurred or tiny codes may need a clearer crop with its surrounding border intact.",
+  },
   "url-parser": {
     level: "Manual",
     method: "Load the included URL, inspect the origin, path, fragment and each decoded query value, then expand the nested next URL.",

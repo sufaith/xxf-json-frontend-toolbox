@@ -7,6 +7,16 @@ export type ToolEditorial = {
 };
 
 export const toolEditorial: Record<string, ToolEditorial> = {
+  "qr-code-decoder": {
+    overview: [
+      "A QR code can hold a URL, plain text, Wi-Fi configuration or another short payload. Decode a saved image to inspect that content before using it in another application.",
+      "XXF reads the image locally in your browser and shows the decoded payload as text. Choose a file, drop a screenshot or paste a copied image; no account or camera permission is required.",
+    ],
+    steps: ["Choose, drop or paste an image containing one complete QR code", "Review the decoded text and compare it with the expected content", "Copy the result or download it as a text file; use Clear before decoding another image"],
+    useCases: ["Inspect a QR code from a screenshot without a second device", "Recover a URL or Wi-Fi configuration from a saved image", "Check a QR code before adding it to a document or print layout"],
+    notes: ["A decoded payload is not proof that a URL or its destination is trustworthy; links are never opened automatically", "Crop around one QR code while keeping its quiet border visible; blurred, damaged or very small codes may fail", "Files are limited to 20 MB and 40 million pixels; large images are scanned at up to 4096 pixels on the longest side", "The tool returns one QR code and reads the initial frame of animated images; other barcode formats are not supported"],
+    guideSlugs: ["frontend-encoding-cheat-sheet"],
+  },
   "url-parser": {
     overview: [
       "A URL can contain several independent pieces of state: the scheme, host, port, path, fragment and a query string with repeated or encoded values. Reading the whole address as one line makes tracking links and callback URLs unnecessarily hard to debug.",

@@ -4,6 +4,10 @@ export type ToolExample = {
 };
 
 export const toolExamples: Record<string, ToolExample> = {
+  "qr-code-decoder": {
+    scenario: "Select Use sample to decode the included QR image for https://xxf.app/",
+    observation: "The decoded text is exactly https://xxf.app/. Copy or download the result; the page never navigates to the decoded address. Clear removes both the image preview and its result",
+  },
   "url-parser": {
     scenario: "Inspect the included XXF URL with mode, theme and an encoded next parameter",
     observation: "The parser separates the xxf.app origin and formatter path, then exposes three query values. Expanding next reveals the nested example.com URL and its ref parameter without altering the original address",

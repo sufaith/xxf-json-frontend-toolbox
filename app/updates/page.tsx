@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-11-27",
+    title: "Decode QR codes from images without uploading them",
+    summary: "Added a browser-local QR Code Decoder for saved images and screenshots.",
+    changes: [
+      "Choose an image, drag it into the page or paste a screenshot from the clipboard",
+      "Inspect decoded text, copy it or download a text file without opening embedded links",
+      "Added a reproducible sample and regression checks for Unicode, rotated and inverted codes",
+    ],
+  },
+  {
     date: "2026-11-03",
     title: "Prevent missing columns in JSON to CSV exports",
     summary: "The CSV exporter now includes keys from every input record, including fields that appear only in later rows.",
