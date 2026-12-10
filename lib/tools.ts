@@ -7,6 +7,8 @@ export type ToolDefinition = {
   category: ToolCategory;
   description: string;
   seoDescription: string;
+  seoTitle?: string;
+  contentUpdated?: string;
   keywords: string[];
   inputLabel: string;
   outputLabel: string;
@@ -100,19 +102,23 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "json-formatter",
+    seoTitle: "JSON Formatter & Beautifier — Pretty Print JSON Online",
+    contentUpdated: "2026-12-11",
     name: "JSON Formatter",
     eyebrow: "Format & inspect",
     category: "JSON",
     description: "Beautify JSON with readable indentation and immediate syntax feedback.",
-    seoDescription:
-      "Format and beautify JSON online with 2-space or 4-space indentation. Private, fast and entirely browser-based.",
-    keywords: ["json formatter", "json beautifier", "pretty print json"],
+    seoDescription: "Format and beautify JSON online with 2-space or 4-space indentation. Pretty-print API responses, inspect syntax errors, and copy or download locally.",
+    keywords: ["json formatter", "json beautifier online", "pretty print json", "format json online"],
     inputLabel: "Unformatted JSON",
     outputLabel: "Formatted JSON",
     action: "Format JSON",
     sample: '{"project":"XXF","ready":true,"tools":["format","convert","ship"],"encoded":"\\u003e","meta":{"version":1,"private":true}}',
     fileExtension: "json",
     faq: [
+      { question: "Can I format invalid JSON?", answer: "The formatter parses the input first and reports an error for invalid JSON. Fix comments, trailing commas, single quotes and missing delimiters before pretty-printing it." },
+      { question: "Does pretty-printing preserve duplicate keys and large numbers?", answer: "Not losslessly. Parsing can discard duplicate object keys and round integers outside the safe JavaScript range. Keep the original source and use a lossless parser when those details matter." },
+
       sharedPrivacy,
       {
         question: "What does the formatter change?",
@@ -123,19 +129,24 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "json-validator",
+    seoTitle: "JSON Validator — Check JSON Syntax & Find Errors",
+    contentUpdated: "2026-12-11",
     name: "JSON Validator",
     eyebrow: "Find syntax errors",
     category: "JSON",
     description: "Validate JSON and get a clear summary of its structure and values.",
-    seoDescription:
-      "Validate JSON syntax online and inspect object, array and primitive counts without uploading your data.",
-    keywords: ["json validator", "validate json online", "json syntax checker"],
+    seoDescription: "Validate JSON online and find syntax errors with parser feedback. Inspect root type, nesting and value counts locally, without uploading your JSON data.",
+    keywords: ["json validator", "json syntax checker", "validate json online", "check json errors"],
     inputLabel: "JSON to validate",
     outputLabel: "Validation report",
     action: "Validate JSON",
     sample: '{"status":"valid","items":[1,2,3],"owner":{"name":"Ada"}}',
     fileExtension: "txt",
     faq: [
+      { question: "Why are trailing commas and comments invalid JSON?", answer: "Strict JSON does not allow trailing commas or comments. Remove a comma before a closing brace or bracket and remove comments before validating. Use double quotes for property names and strings." },
+      { question: "Does valid JSON mean it matches my API schema?", answer: "No. Syntax validation checks that the document can be parsed. Required fields, allowed values and business rules need a schema validator or application code." },
+      { question: "How do I make valid JSON easier to read?", answer: "Open the JSON Formatter and paste the same input to pretty-print it with two-space or four-space indentation. Repair syntax errors before formatting." },
+
       sharedPrivacy,
       {
         question: "Can the validator locate a JSON error?",
@@ -295,20 +306,25 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "json-to-csv",
+    seoTitle: "JSON to CSV Converter — Export JSON Arrays Online",
+    contentUpdated: "2026-12-11",
     name: "JSON to CSV",
     eyebrow: "Tabular export",
     category: "Data",
     description: "Convert JSON records into CSV rows, preserving fields found across all records.",
-    seoDescription:
-      "Convert arrays of JSON objects to CSV online with safe quoting and nested value handling. Download the result instantly.",
-    keywords: ["json to csv", "convert json csv", "json array to spreadsheet"],
+    seoDescription: "Convert a JSON array of objects to CSV online. Keep headers across records, quote commas and multiline values, then download CSV for Excel or Google Sheets.",
+    keywords: ["json to csv converter", "convert json array to csv", "json to excel csv", "json to csv online"],
     inputLabel: "JSON array",
     outputLabel: "CSV",
     action: "Convert to CSV",
     sample: '[{"name":"Ada","role":"Engineer","active":true},{"name":"Lin","role":"Designer","active":false}]',
     fileExtension: "csv",
     reverseSlug: "csv-to-json",
-    faq: [sharedPrivacy, { question: "What JSON shape works best?", answer: "Use an array of similarly shaped objects. Nested objects are serialized as compact JSON inside their CSV cells." }],
+    faq: [
+      { question: "Can I open the downloaded CSV in Excel or Google Sheets?", answer: "Yes. Import the CSV as a delimited text file and check the column types. Import identifiers and leading-zero values as text so the spreadsheet does not reinterpret them as numbers or dates." },
+      { question: "Does this converter flatten nested JSON?", answer: "No. Nested objects and arrays become compact JSON text in a cell. Transform the records first if you need fields such as address.city in separate columns." },
+      { question: "What happens when JSON records have different keys?", answer: "The converter collects the keys found across all records as CSV headers. A missing or null value becomes an empty cell, so CSV cannot distinguish those two cases." },
+sharedPrivacy, { question: "What JSON shape works best?", answer: "Use an array of similarly shaped objects. Nested objects are serialized as compact JSON inside their CSV cells." }],
   },
   {
     slug: "csv-to-json",
@@ -412,20 +428,25 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "base64-encoder-decoder",
+    seoTitle: "Base64 Encoder & Decoder — UTF-8 Text Online",
+    contentUpdated: "2026-12-11",
     name: "Base64 Encoder / Decoder",
     eyebrow: "Unicode-safe",
     category: "Encoding",
     description: "Encode UTF-8 text to Base64 or decode Base64 back to text.",
-    seoDescription:
-      "Encode or decode Base64 online with correct UTF-8 and Unicode handling. Your text never leaves the browser.",
-    keywords: ["base64 encoder", "base64 decoder", "utf8 base64"],
+    seoDescription: "Encode UTF-8 text to Base64 or decode Base64 to text online. Supports Chinese characters and emoji, with copy and download controls and no text uploads.",
+    keywords: ["base64 encoder decoder", "decode base64 to text", "encode text to base64", "utf8 base64 converter"],
     inputLabel: "Plain text or Base64",
     outputLabel: "Converted text",
     action: "Convert Base64",
     sample: 'Frontend tools should handle 中文 and emoji 🚀',
     fileExtension: "txt",
     directions: ["Encode", "Decode"],
-    faq: [sharedPrivacy, { question: "Does this support Unicode?", answer: "Yes. XXF converts through UTF-8 bytes, so Chinese text, emoji and other Unicode characters round-trip correctly." }],
+    faq: [
+      { question: "Is Base64 encoding encryption?", answer: "No. Anyone with the encoded value can decode it. Use Base64 to represent bytes as text, not to protect passwords, tokens or other secrets." },
+      { question: "Can I decode an image or PDF with this tool?", answer: "This tool returns text, not binary files. Image or PDF bytes may produce unreadable text; use a binary-file decoder for those payloads." },
+      { question: "Can I decode a JWT or Base64URL token here?", answer: "This tool is intended for standard Base64 text. JWT segments use Base64URL and a token has multiple dot-separated parts. Use the JWT Decoder to inspect its header and payload; decoding does not verify a signature." },
+sharedPrivacy, { question: "Does this support Unicode?", answer: "Yes. XXF converts through UTF-8 bytes, so Chinese text, emoji and other Unicode characters round-trip correctly." }],
   },
   {
     slug: "html-entities",
@@ -526,13 +547,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "image-compressor",
+    seoTitle: "Image Compressor — Reduce JPG, PNG & WebP Size Online",
+    contentUpdated: "2026-12-11",
     name: "Image Compressor",
     eyebrow: "Shrink image files",
     category: "Image",
     description: "Compress PNG, JPEG and WebP images in batches without uploading them.",
-    seoDescription:
-      "Compress PNG, JPEG and WebP images online with quality, format and resize controls. Batch download smaller images with no uploads.",
-    keywords: ["image compressor", "compress png", "compress jpeg", "compress webp", "reduce image size"],
+    seoDescription: "Compress up to 20 JPG, PNG or WebP images online without uploading them. Adjust quality and dimensions, compare file sizes, and download individually or as a ZIP.",
+    keywords: ["image compressor online", "reduce jpg file size", "compress png images", "batch webp compressor"],
     inputLabel: "Images",
     outputLabel: "Compressed images",
     action: "Compress images",
@@ -540,6 +562,9 @@ export const tools: ToolDefinition[] = [
     fileExtension: "zip",
     usesInput: false,
     faq: [
+      { question: "Can I compress an image to an exact size such as 100 KB?", answer: "There is no exact target-size control. Adjust quality, output format and dimensions, then compare the reported file size. Repeat until the result meets your limit and still looks acceptable." },
+      { question: "Why is my compressed PNG still large?", answer: "Photographic detail can remain large in PNG. Try WebP or JPEG when transparency and exact pixel values are not required, or reduce the image dimensions. The best choice depends on the image and its destination." },
+
       sharedPrivacy,
       {
         question: "Which image formats are supported?",
@@ -553,13 +578,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "photo-collage-maker",
+    seoTitle: "Free Photo Collage Maker — Combine Photos Online",
+    contentUpdated: "2026-12-11",
     name: "Photo Collage Maker",
     eyebrow: "Compose images",
     category: "Image",
     description: "Arrange up to 16 photos, annotate the canvas and export a polished collage locally.",
-    seoDescription:
-      "Create photo collages online with flexible layouts, custom grids, image positioning, annotations, watermarks and JPG or PNG export. No uploads.",
-    keywords: ["photo collage maker", "online collage maker", "combine photos", "image grid maker"],
+    seoDescription: "Combine up to 16 photos into one JPG or PNG online. Choose photo grids, adjust crops and spacing, add text or watermarks, and export without uploading photos.",
+    keywords: ["photo collage maker", "combine photos online", "photo grid maker", "merge photos into one image"],
     inputLabel: "Photos",
     outputLabel: "Collage preview",
     action: "Create collage",
@@ -567,6 +593,10 @@ export const tools: ToolDefinition[] = [
     fileExtension: "png",
     usesInput: false,
     faq: [
+      { question: "Can I combine two photos side by side?", answer: "Yes. Select two photos and choose a columns layout for a side-by-side comparison, or rows to stack them vertically. Adjust each crop before exporting." },
+      { question: "Can I make a photo collage without a watermark?", answer: "Yes. Leave the optional watermark disabled to export without a watermark. You can enable it and enter your own text when you want a visible label." },
+      { question: "Should I download my collage as JPG or PNG?", answer: "JPG is usually a practical choice for photos and smaller files. PNG preserves sharp text and graphics without JPEG compression. Compare the exported image at its intended display size." },
+
       sharedPrivacy,
       {
         question: "How many photos can I add?",
@@ -580,13 +610,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "m3u8-player",
+    seoTitle: "M3U8 Player Online — Test HLS Streams in Your Browser",
+    contentUpdated: "2026-12-11",
     name: "M3U8 Video Player",
     eyebrow: "Play HLS streams",
     category: "Video",
     description: "Play public M3U8 / HLS video streams with a clean browser-based player.",
-    seoDescription:
-      "Play M3U8 and HLS video streams online with a responsive browser player, native Safari support and adaptive playback controls.",
-    keywords: ["m3u8 player", "hls player", "play m3u8 online", "hls video player", "m3u8 online player"],
+    seoDescription: "Play a public M3U8 URL online and test HLS playback in your browser. Supports native Safari HLS and compatible MSE browsers; the stream host must allow CORS.",
+    keywords: ["m3u8 player online", "hls player online", "test m3u8 stream", "play m3u8 url"],
     inputLabel: "M3U8 stream URL",
     outputLabel: "Video player",
     action: "Load stream",
@@ -594,6 +625,10 @@ export const tools: ToolDefinition[] = [
     fileExtension: "m3u8",
     kind: "m3u8-player",
     faq: [
+      { question: "Can this player open a local M3U8 file?", answer: "This player expects a public HTTP or HTTPS playlist URL. Host the playlist and all referenced segments together, then paste that URL. It does not upload a local playlist or its media files." },
+      { question: "Why does M3U8 work in VLC but fail in a browser?", answer: "Browser playback is subject to CORS, HTTPS mixed-content rules and browser codec support. A desktop player may use different networking and decoders. Check the playlist, segments and any encryption-key requests individually." },
+      { question: "Can I turn an MP4 into an M3U8 stream first?", answer: "Yes. Use Video to M3U8 to generate a playlist and TS segments from a local video, then host the complete output before testing its playlist URL here." },
+
       {
         question: "Does XXF upload or store the stream?",
         answer: "No. The player requests the playlist and media directly from the stream host in your browser. That host receives the playback requests, and its own access logs and privacy terms apply.",
@@ -610,13 +645,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "video-to-m3u8",
+    seoTitle: "MP4 to M3U8 Converter — Free Online HLS Tool",
+    contentUpdated: "2026-12-11",
     name: "Video to M3U8",
     eyebrow: "Create HLS packages",
     category: "Video",
     description: "Convert local video files into a downloadable M3U8 playlist and HLS segments.",
-    seoDescription:
-      "Convert MP4, MOV, WebM and other video files to M3U8 HLS playlists online in your browser. Generate video segments locally with no upload.",
-    keywords: ["video to m3u8", "convert video to hls", "mp4 to m3u8", "video hls converter", "m3u8 converter"],
+    seoDescription: "Convert MP4 and other local videos to M3U8 HLS online. Download a ZIP with the playlist and TS segments. Browser processing, no video upload; under 500 MB.",
+    keywords: ["mp4 to m3u8 converter", "video to m3u8", "convert mp4 to hls", "online hls converter"],
     inputLabel: "Video file",
     outputLabel: "M3U8 HLS package",
     action: "Convert to M3U8",
@@ -625,6 +661,11 @@ export const tools: ToolDefinition[] = [
     usesInput: false,
     kind: "video-to-m3u8",
     faq: [
+      { question: "Can I convert MP4 to M3U8 without uploading the video?", answer: "Yes. Choose a local MP4 smaller than 500 MB, select a segment duration and start conversion. FFmpeg runs in your browser and the result downloads as a ZIP. Keep the tab open until it finishes." },
+      { question: "Is converting to M3U8 the same as renaming an MP4 file?", answer: "No. An M3U8 file is a text playlist. Conversion creates that playlist plus MPEG-TS media segments; changing the filename does not create an HLS stream." },
+      { question: "How do I play the converted M3U8?", answer: "Extract the ZIP and host the playlist and every TS segment in the same directory over HTTPS. Paste the hosted playlist URL into the M3U8 Video Player. For playback from another origin, the media server must allow CORS." },
+      { question: "Does this create multiple video quality levels?", answer: "No. The converter creates one H.264/AAC rendition, not an adaptive bitrate ladder. For long videos or multiple resolutions, use a native FFmpeg workflow." },
+
       sharedPrivacy,
       {
         question: "What does the downloaded HLS package contain?",

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tool = toolMap.get(slug);
   if (!tool) return {};
   return {
-    title: `Free Online ${tool.name}`,
+    title: tool.seoTitle ?? `Free Online ${tool.name}`,
     description: tool.seoDescription,
     keywords: tool.keywords,
     category: tool.category,
@@ -47,11 +47,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "en_US",
       siteName: "XXF Tools",
       url: `https://xxf.app/tools/${tool.slug}/`,
-      title: `Free Online ${tool.name} — Private Browser Tool`,
+      title: tool.seoTitle ?? `Free Online ${tool.name} — Private Browser Tool`,
       description: tool.seoDescription,
       images: [{ url: "/og.jpg", width: 1536, height: 1024, alt: `${tool.name} on XXF Tools` }],
     },
-    twitter: { card: "summary_large_image", title: `Free Online ${tool.name}`, description: tool.seoDescription, images: ["/og.jpg"] },
+    twitter: { card: "summary_large_image", title: tool.seoTitle ?? `Free Online ${tool.name}`, description: tool.seoDescription, images: ["/og.jpg"] },
   };
 }
 
@@ -90,7 +90,7 @@ export default async function ToolPage({ params }: Props) {
         "@type": "WebPage",
         "@id": `${canonical}#webpage`,
         url: canonical,
-        name: `Free Online ${tool.name}`,
+        name: tool.seoTitle ?? `Free Online ${tool.name}`,
         description: tool.seoDescription,
         inLanguage: "en",
         isPartOf: { "@id": "https://xxf.app/#website" },
@@ -102,7 +102,7 @@ export default async function ToolPage({ params }: Props) {
         datePublished: isQrDecoder ? reviewedDate : "2026-08-02",
         lastReviewed: reviewedDate,
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: reviewedDate,
+        dateModified: tool.contentUpdated ?? reviewedDate,
       },
       {
         "@type": "BreadcrumbList",
@@ -221,6 +221,18 @@ export default async function ToolPage({ params }: Props) {
           <ul className="editorial-notes">
             {editorial.notes.map((note) => <li key={note}>{note}</li>)}
           </ul>
+
+          {editorial.sections?.map((section) => (
+            <section key={section.heading} aria-label={section.heading}>
+              <h3>{section.heading}</h3>
+              {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.toolSlugs.length > 0 && <p>Continue with: {section.toolSlugs.map((slug, index) => {
+                const linkedTool = toolMap.get(slug);
+                return linkedTool ? <span key={slug}>{index > 0 && " · "}<Link href={`/tools/${slug}/`}>{linkedTool.name}</Link></span> : null;
+              })}</p>}
+            </section>
+          ))}
+          {tool.contentUpdated && <p>Content updated <time dateTime={tool.contentUpdated}>{tool.contentUpdated}</time></p>}
 
           <h3>Frequently asked questions</h3>
           <div className="faq-list faq-list--light">

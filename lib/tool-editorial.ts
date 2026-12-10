@@ -1,5 +1,6 @@
 export type ToolEditorial = {
   overview: string[];
+  sections?: Array<{ heading: string; paragraphs: string[]; toolSlugs: string[] }>;
   steps: string[];
   useCases: string[];
   notes: string[];
@@ -42,6 +43,20 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["diagnose-http-redirect-chains"],
   },
   "json-formatter": {
+    sections: [
+      {
+            "heading": "Pretty-print a compact API response",
+            "paragraphs": [
+                  "Paste the complete JSON value and choose two or four spaces of indentation. Nested objects and arrays become easier to inspect without reordering array items. Copy or download the result after reviewing it.",
+                  "Use the JSON Validator for a structure report or the JSON Minifier when you need compact output again. Sorting object keys is a separate operation, useful when comparing fixtures."
+            ],
+            "toolSlugs": [
+                  "json-validator",
+                  "json-minifier",
+                  "json-key-sorter"
+            ]
+      }
+],
     overview: [
       "Formatting turns compact JSON into an indented document without changing property names, values or array order. The result is easier to scan in bug reports, API logs and code review.",
       "XXF parses the input before formatting it, so malformed JSON produces an error instead of a misleading best-effort result. Choose two or four spaces and decide whether escaped Unicode sequences should remain encoded.",
@@ -52,6 +67,29 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["how-to-format-and-validate-json"],
   },
   "json-validator": {
+    sections: [
+      {
+            "heading": "Fix the first JSON syntax error first",
+            "paragraphs": [
+                  "Check for missing commas, unmatched braces or brackets, single-quoted strings and unescaped quotation marks. The browser parser reports where it stopped; the cause can appear just before that position.",
+                  "When the parser supplies a character position, XXF estimates a line and column. Fix that error and validate again before investigating another location. It does not automatically repair invalid input."
+            ],
+            "toolSlugs": [
+                  "json-formatter"
+            ]
+      },
+      {
+            "heading": "Syntax validation and schema validation",
+            "paragraphs": [
+                  "A JSON value can be syntactically valid while containing the wrong fields or types. After syntax passes, compare the root type and structure with the contract expected by the receiving application.",
+                  "Generate a JSON Schema or Zod draft from a representative sample when defining that contract. Review required fields and constraints, then validate real data with an appropriate runtime validator."
+            ],
+            "toolSlugs": [
+                  "json-to-json-schema",
+                  "json-to-zod"
+            ]
+      }
+],
     overview: [
       "A syntactically valid JSON document must follow a small but strict grammar. This validator parses the complete input and summarizes its root type, nesting depth and primitive counts so you can distinguish syntax problems from unexpected structure.",
       "The report is useful before importing a payload into another system, but it intentionally does not assume a domain schema. A valid document can still contain missing, mistyped or out-of-range application data.",
@@ -132,6 +170,27 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["json-vs-yaml-for-configuration"],
   },
   "json-to-csv": {
+    sections: [
+      {
+            "heading": "Prepare a JSON array for spreadsheet export",
+            "paragraphs": [
+                  "The input must be an array of objects, such as [{\"name\":\"Ada\",\"score\":12},{\"name\":\"Lin\",\"score\":9}]. If an API wraps the records in a data or items property, copy that array rather than the entire response object.",
+                  "Each object becomes a row. Check the header row, the number of records and cells containing commas, quotes or line breaks before importing the CSV into a spreadsheet."
+            ],
+            "toolSlugs": [
+                  "json-validator",
+                  "csv-to-json"
+            ]
+      },
+      {
+            "heading": "Preserve identifiers and review nested values",
+            "paragraphs": [
+                  "CSV has no reliable type information. Excel and other spreadsheet applications may change long identifiers, leading zeros and date-like strings during import. Select text columns explicitly when those values must stay exact.",
+                  "Nested values are stored in a single cell rather than expanded into columns. Null and missing properties both produce blank cells. Review formula-like text from untrusted records before opening the export in a spreadsheet."
+            ],
+            "toolSlugs": []
+      }
+],
     overview: [
       "CSV represents a rectangular table, while JSON can hold arbitrary trees. This converter expects an array of objects, builds a union of their keys and safely quotes values for spreadsheet-oriented export.",
       "Nested objects and arrays are serialized as compact JSON within a cell. That preserves the value for inspection but does not flatten it into additional columns.",
@@ -202,6 +261,26 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["frontend-encoding-cheat-sheet"],
   },
   "base64-encoder-decoder": {
+    sections: [
+      {
+            "heading": "Encode Unicode text without corrupting characters",
+            "paragraphs": [
+                  "Choose Encode to convert the text to UTF-8 bytes and represent those bytes as standard Base64. Choose Decode to return the decoded bytes as text. Chinese characters and emoji need this byte conversion; treating them as single-byte characters can corrupt them.",
+                  "Copy only the encoded value when decoding. A data URL can include a prefix such as data:text/plain;base64, which is metadata rather than part of the Base64 payload."
+            ],
+            "toolSlugs": []
+      },
+      {
+            "heading": "Base64, Base64URL and JWT are different inputs",
+            "paragraphs": [
+                  "Standard Base64 uses + and /, with = padding when needed. Base64URL uses different characters so the value can travel in URLs. Do not assume the two encodings or their padding rules are interchangeable.",
+                  "A JWT also includes separate segments and a signature. Use the JWT Decoder for its structure, and verify the signature in your application before trusting its claims."
+            ],
+            "toolSlugs": [
+                  "jwt-decoder"
+            ]
+      }
+],
     overview: [
       "Base64 represents bytes with printable ASCII characters for transport through text-oriented systems. XXF converts text through UTF-8 first, so Chinese characters, emoji and other Unicode content round-trip correctly.",
       "The output is larger than the original bytes and provides no confidentiality. Use it for representation and interoperability, not for passwords, secrets or access control.",
@@ -272,6 +351,26 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["sha256-hashes-and-random-uuids"],
   },
   "image-compressor": {
+    sections: [
+      {
+            "heading": "Reduce file size with format, quality and dimensions",
+            "paragraphs": [
+                  "Resize an image to the dimensions needed by its destination before lowering quality. Sending a full camera-resolution photo for a small on-page preview wastes bytes even when compression is enabled.",
+                  "Compare JPEG and WebP for photographs. Use PNG when you need its supported transparency or sharp graphics, and inspect the output because lowering PNG quality in this tool can quantize colors."
+            ],
+            "toolSlugs": []
+      },
+      {
+            "heading": "Compress a batch or an exported photo collage",
+            "paragraphs": [
+                  "Add up to 20 supported files, compare the output sizes and download results separately or as a ZIP. Compression savings depend on how efficiently the original files were encoded; already optimized files may have little room to shrink.",
+                  "Keep the original images. Repeatedly recompressing a lossy output can reduce detail, and browser canvas exports may remove source metadata. For a multi-photo composition, create the collage first and compress a copy of the finished image."
+            ],
+            "toolSlugs": [
+                  "photo-collage-maker"
+            ]
+      }
+],
     overview: [
       "Image weight affects page speed, data usage and storage. XXF can resize and recompress up to 20 PNG, JPEG or WebP files locally, then compares output sizes so the smart option can keep the smaller result.",
       "Compression quality is visual as well as numerical. Preview important images at their real display size and avoid repeated lossy recompression of the same source.",
@@ -282,6 +381,26 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["prepare-images-for-the-web"],
   },
   "photo-collage-maker": {
+    sections: [
+      {
+            "heading": "Make a side-by-side comparison or photo grid",
+            "paragraphs": [
+                  "Choose the photo count before selecting a preset. Use columns for side-by-side photos, rows for a vertical comparison, or a grid to give several images equal space. Featured layouts give one image more emphasis.",
+                  "Drag each photo inside its frame to keep the subject visible. A frame can crop part of the source image; the original photo is not edited by repositioning it in the collage."
+            ],
+            "toolSlugs": []
+      },
+      {
+            "heading": "Choose a collage size for sharing or printing",
+            "paragraphs": [
+                  "Set the canvas ratio for the destination: square for a compact grid, 16:9 for a wide composition, or 9:16 for a vertical image. Add text after adjusting crops so labels do not cover important details.",
+                  "Export a JPG or PNG and inspect its pixel dimensions before printing. A paper-shaped aspect ratio alone does not guarantee enough resolution for a large print. Compress a copy when a website or message has a file-size limit."
+            ],
+            "toolSlugs": [
+                  "image-compressor"
+            ]
+      }
+],
     overview: [
       "A good collage depends on hierarchy, crop position, spacing and output size rather than simply placing images in a grid. XXF provides balanced and featured layouts plus a custom grid for up to 16 local photos.",
       "Each image can be repositioned inside its frame, and text, shapes, watermarks, canvas ratio and export quality can be adjusted before rendering the final JPG or PNG.",
@@ -292,6 +411,26 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["prepare-images-for-the-web"],
   },
   "m3u8-player": {
+    sections: [
+      {
+            "heading": "Test an M3U8 URL before embedding HLS video",
+            "paragraphs": [
+                  "Paste the full HTTPS playlist URL, not the address of a web page containing a player. Use the supplied public test stream first if you need to confirm that this browser can play HLS.",
+                  "A master playlist may reference several quality variants; a media playlist references the video segments themselves. Both types depend on every referenced resource being reachable."
+            ],
+            "toolSlugs": [
+                  "video-to-m3u8"
+            ]
+      },
+      {
+            "heading": "Troubleshoot a stream that loads but does not play",
+            "paragraphs": [
+                  "Inspect network requests for the playlist, variant playlists, segments and any keys. A successful playlist response does not prove that later requests will succeed. Missing files, CORS errors and unsupported codecs can all interrupt playback.",
+                  "Use HTTPS media URLs on this HTTPS page. This player cannot remove DRM, supply a private service login or bypass regional restrictions. The stream host controls access and receives the playback requests."
+            ],
+            "toolSlugs": []
+      }
+],
     overview: [
       "An M3U8 playlist describes an HTTP Live Streaming presentation and references media segments or variant playlists. XXF uses native HLS support in Safari and an HLS playback engine backed by Media Source Extensions in compatible browsers.",
       "The supplied stream is fetched by your browser directly from its host. Playback therefore depends on the stream's availability, CORS headers, codecs, encryption method and regional or authentication rules.",
@@ -302,6 +441,26 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["understand-m3u8-hls-playback"],
   },
   "video-to-m3u8": {
+    sections: [
+      {
+            "heading": "What you download: an M3U8 playlist and TS segments",
+            "paragraphs": [
+                  "The playlist contains relative references to the generated media files. Uploading only the M3U8 file leaves those references unresolved, so playback cannot start. Extract and host the complete ZIP contents together.",
+                  "For a first test, use a short MP4 and the six-second segment option. Check that the hosted playlist and its first TS segment both return successful responses before testing playback."
+            ],
+            "toolSlugs": [
+                  "m3u8-player"
+            ]
+      },
+      {
+            "heading": "If browser conversion fails or takes too long",
+            "paragraphs": [
+                  "A supported filename extension does not guarantee that every codec inside the file can be decoded. Try a short MP4 first to separate an unsupported source from a browser memory limit.",
+                  "Close memory-heavy tabs and keep this tab open during conversion. Files must be smaller than 500 MB; long or high-resolution sources may still exceed available memory. Native FFmpeg is more suitable for larger jobs."
+            ],
+            "toolSlugs": []
+      }
+],
     overview: [
       "HLS delivery separates a video into a playlist and short media segments. XXF runs FFmpeg through WebAssembly in a browser worker, producing an M3U8 playlist and MPEG-TS files without uploading the selected source.",
       "The downloaded ZIP is a package to host together on a web server or CDN. It is not automatically published, and production delivery still needs correct MIME types, caching, HTTPS and cross-origin headers.",

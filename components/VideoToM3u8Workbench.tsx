@@ -194,8 +194,8 @@ export function VideoToM3u8Workbench() {
     <section className="video-converter-workbench" aria-label="Video to M3U8 workspace">
       <header className="utility-workbench__hero">
         <div>
-          <h1>Video to M3U8</h1>
-          <p>Convert a local video into an M3U8 playlist and HLS segments directly in your browser.</p>
+          <h1>Video to M3U8 Converter</h1>
+          <p>Convert MP4 and other local videos into an M3U8 playlist and HLS segments. Download the complete package without uploading your video.</p>
         </div>
         <span className="video-converter__engine">{isEngineLoaded ? "ENGINE READY" : "LOCAL WASM"}</span>
       </header>
