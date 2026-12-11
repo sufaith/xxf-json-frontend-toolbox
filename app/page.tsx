@@ -42,6 +42,30 @@ const homeFaqs = [
   },
 ];
 
+const taskRoutes = [
+  {
+    "title": "Convert MP4 for HLS playback",
+    "text": "Create the playlist, host every segment and test the final URL.",
+    "guide": "convert-mp4-to-m3u8-and-host-hls",
+    "tool": "video-to-m3u8",
+    "label": "Convert a local video"
+  },
+  {
+    "title": "Combine photos into one image",
+    "text": "Choose a layout, check crops and export a JPG or PNG.",
+    "guide": "combine-photos-side-by-side",
+    "tool": "photo-collage-maker",
+    "label": "Open Photo Collage Maker"
+  },
+  {
+    "title": "Read a QR code on this device",
+    "text": "Decode a saved screenshot and inspect its text without a camera.",
+    "guide": "read-qr-code-from-screenshot",
+    "tool": "qr-code-decoder",
+    "label": "Open QR Code Decoder"
+  }
+];
+
 const featuredGuideSlugs = ["understand-m3u8-hls-playback", "prepare-images-for-the-web", "convert-json-and-csv-safely", "how-to-format-and-validate-json", "diagnose-http-redirect-chains", "json-to-typescript-workflow"];
 
 export default function Home() {
@@ -91,7 +115,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-11",
+        dateModified: "2026-12-12",
       },
       {
         "@type": "ItemList",
@@ -133,6 +157,11 @@ export default function Home() {
           </dl>
         </header>
         <ToolExplorer />
+      </section>
+
+      <section className="home-value-section shell" aria-labelledby="task-routes-title">
+        <div className="section-heading"><div><span className="kicker">Choose your next step</span><h2 id="task-routes-title">Start with a task</h2></div></div>
+        <div className="home-task-routes">{taskRoutes.map((route) => <article key={route.guide}><h3>{route.title}</h3><p>{route.text}</p><Link href={`/guides/${route.guide}/`}>Read the step-by-step guide →</Link><Link href={`/tools/${route.tool}/`}>{route.label} →</Link></article>)}</div>
       </section>
 
       <section className="home-value-section shell" aria-labelledby="why-xxf-title">

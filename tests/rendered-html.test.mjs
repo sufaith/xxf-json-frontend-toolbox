@@ -17,7 +17,7 @@ test("home page keeps the tool directory and adds useful editorial content below
   const source = await html("index.html");
   assert.match(source, /<h1>Useful browser tools, with the edges explained\.<\/h1>/i);
   assert.match(source, /<dt>31<\/dt><dd>working tools<\/dd>/i);
-  assert.match(source, /<dt>13<\/dt><dd>original guides<\/dd>/i);
+  assert.match(source, /<dt>16<\/dt><dd>original guides<\/dd>/i);
   assert.match(source, /<dt>22<\/dt><dd>verified outputs<\/dd>/i);
   assert.match(source, /aria-label="Tool categories"/i);
   assert.match(source, /class="category-tabs"/i);
@@ -27,7 +27,7 @@ test("home page keeps the tool directory and adds useful editorial content below
   assert.equal((source.match(/href="\/tools\/json-formatter\/"/g) ?? []).length, 1);
   assert.equal((source.match(/href="\/tools\/image-compressor\/"/g) ?? []).length, 1);
   assert.equal((source.match(/href="\/tools\/m3u8-player\/"/g) ?? []).length, 1);
-  assert.equal((source.match(/href="\/tools\/video-to-m3u8\/"/g) ?? []).length, 1);
+  assert.equal((source.match(/href="\/tools\/video-to-m3u8\/"/g) ?? []).length, 2);
   assert.match(source, /site-footer__minimal/i);
   assert.match(source, /class="site-topbar"/i);
   assert.match(source, /aria-label="Primary navigation"/i);
@@ -195,10 +195,10 @@ test("all 31 tool pages are statically rendered with unique SEO signals", async 
   assert.equal(descriptions.size, 31);
 });
 
-test("thirteen editorial guides include primary references and relevant tools", async () => {
+test("sixteen editorial guides include primary references and relevant tools", async () => {
   const directory = new URL("guides/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 13);
+  assert.equal(slugs.length, 16);
   for (const slug of slugs) {
     const source = await html(`guides/${slug}/index.html`);
     assert.match(source, /TechArticle/);
@@ -211,9 +211,10 @@ test("thirteen editorial guides include primary references and relevant tools", 
     assert.match(source, /class="article-tool-links"/);
     assert.match(source, /aria-label="Article contents"/);
     assert.match(source, /class="article-code"/);
-    const updated = '2026-12-11';
+    const fresh = ['convert-mp4-to-m3u8-and-host-hls', 'combine-photos-side-by-side', 'read-qr-code-from-screenshot'];
+    const updated = [...fresh, 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
-    assert.match(source, /"datePublished":"2026-09-01"/);
+    assert.ok(source.includes(`"datePublished":"${fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
     assert.match(source, /href="\/tools\//);
     assert.match(source, /href="\/guides\/">Guides<\/a>/);
@@ -232,7 +233,7 @@ test("guide hub exposes every article by topic", async () => {
   assert.match(source, /Primary references included/);
   assert.match(source, /Editorial method/);
   assert.match(source, /Read the full review standards/);
-  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 13);
+  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 16);
   assert.match(source, /https:\/\/xxf\.app\/guides\//);
 });
 
@@ -244,7 +245,7 @@ test("crawler and app files expose the complete canonical surface", async () => 
     readFile(new URL("llms.txt", out), "utf8"),
     readFile(new URL("ads.txt", out), "utf8"),
   ]);
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 54);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 57);
   assert.doesNotMatch(sitemap, /https:\/\/xxf\.app\/animal\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/site-map\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/contact\//);
@@ -431,7 +432,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
   const canonicals = new Set();
   const adScript = /<script async(?:="")? src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-5078282844971985" crossorigin="anonymous"><\/script>/i;
 
-  assert.equal(paths.length, 54);
+  assert.equal(paths.length, 57);
   for (const pathname of paths) {
     const source = await html(exportedHtmlPath(pathname));
     const title = source.match(/<title>(.*?)<\/title>/i)?.[1];

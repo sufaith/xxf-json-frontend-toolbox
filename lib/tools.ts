@@ -32,7 +32,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "qr-code-decoder",
     seoTitle: "QR Code Decoder Online — Read Images & Screenshots",
-    contentUpdated: "2026-12-11",
+    contentUpdated: "2026-12-12",
     name: "QR Code Decoder",
     eyebrow: "Read QR images",
     category: "Image",
@@ -674,7 +674,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "photo-collage-maker",
     seoTitle: "Free Photo Collage Maker — Combine Photos Online",
-    contentUpdated: "2026-12-11",
+    contentUpdated: "2026-12-12",
     name: "Photo Collage Maker",
     eyebrow: "Compose images",
     category: "Image",
@@ -741,7 +741,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "video-to-m3u8",
     seoTitle: "MP4 to M3U8 Converter — Free Online HLS Tool",
-    contentUpdated: "2026-12-11",
+    contentUpdated: "2026-12-12",
     name: "Video to M3U8",
     eyebrow: "Create HLS packages",
     category: "Video",

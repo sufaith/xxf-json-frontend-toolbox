@@ -1,3 +1,4 @@
+import { taskGuides } from "./task-guides";
 import { guideUpdates } from "./guide-updates";
 import { guideWorkflows, type GuideSection } from "./guide-workflows";
 
@@ -549,6 +550,25 @@ for (const guide of guides) {
   guide.sections.push(...guideWorkflows[guide.slug].map((section, index) => index === 0 ? { ...section, toolLinks: update.toolLinks } : section));
   const words = guide.sections.map((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)].join(" ")).join(" ").split(/\s+/).length;
   guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
+}
+
+// Task tutorials keep their own publication dates and substantive content.
+guides.push(...taskGuides);
+for (const guide of taskGuides) {
+  const words = [guide.summary, ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs])].join(" ").split(/\s+/).length;
+  guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
+}
+const followUps: Record<string, string> = {
+  "understand-m3u8-hls-playback": "convert-mp4-to-m3u8-and-host-hls",
+  "prepare-images-for-the-web": "combine-photos-side-by-side",
+  "frontend-encoding-cheat-sheet": "read-qr-code-from-screenshot",
+};
+for (const guide of guides) {
+  const followUp = followUps[guide.slug];
+  if (followUp) {
+    guide.relatedGuides = [followUp, ...(guide.relatedGuides ?? [])];
+    guide.updated = "2026-12-12";
+  }
 }
 
 export const guideMap = new Map(guides.map((guide) => [guide.slug, guide]));

@@ -38,7 +38,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     steps: ["Choose, drop or paste an image containing one complete QR code", "Review the decoded text and compare it with the expected content", "Copy the result or download it as a text file; use Clear before decoding another image"],
     useCases: ["Inspect a QR code from a screenshot without a second device", "Recover a URL or Wi-Fi configuration from a saved image", "Check a QR code before adding it to a document or print layout"],
     notes: ["A decoded payload is not proof that a URL or its destination is trustworthy; links are never opened automatically", "Crop around one QR code while keeping its quiet border visible; blurred, damaged or very small codes may fail", "Files are limited to 20 MB and 40 million pixels; large images are scanned at up to 4096 pixels on the longest side", "The tool returns one QR code and reads the initial frame of animated images; other barcode formats are not supported"],
-    guideSlugs: ["frontend-encoding-cheat-sheet"],
+    guideSlugs: ["read-qr-code-from-screenshot", "frontend-encoding-cheat-sheet"],
   },
   "url-parser": {
     sections: [
@@ -741,7 +741,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     steps: ["Add up to 16 photos and choose a layout that matches their orientation", "Pan crops, set spacing and background, then add only necessary annotations", "Preview the final ratio and export as JPG or PNG"],
     useCases: ["Create a before-and-after comparison", "Assemble a product contact sheet or moodboard", "Publish a labeled social image without uploading source photos"],
     notes: ["Keep the tab open until the finished file is downloaded", "Very large images are resampled by the browser, so keep original files for future edits"],
-    guideSlugs: ["prepare-images-for-the-web"],
+    guideSlugs: ["combine-photos-side-by-side", "prepare-images-for-the-web"],
   },
   "m3u8-player": {
     sections: [
@@ -801,7 +801,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     steps: ["Choose a supported local video and a segment duration", "Start conversion and keep the tab open while the browser processes the file", "Download the ZIP, extract all files together and test the hosted playlist in an HLS player"],
     useCases: ["Prototype HLS delivery from a short MP4", "Create a local test package for player development", "Understand playlist and segment structure before building a server pipeline"],
     notes: ["Large or long videos require substantial memory and are better processed with native FFmpeg", "This single-rendition output is not an adaptive bitrate ladder"],
-    guideSlugs: ["understand-m3u8-hls-playback"],
+    guideSlugs: ["convert-mp4-to-m3u8-and-host-hls", "understand-m3u8-hls-playback"],
   },
   "css-formatter-minifier": {
     sections: [
