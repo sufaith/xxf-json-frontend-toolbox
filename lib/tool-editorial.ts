@@ -9,6 +9,28 @@ export type ToolEditorial = {
 
 export const toolEditorial: Record<string, ToolEditorial> = {
   "qr-code-decoder": {
+    sections: [
+      {
+        "heading": "Read a QR code from a screenshot or saved picture",
+        "paragraphs": [
+          "Choose the original image when possible. If the code is inside a larger screenshot, crop around it while retaining the blank border. Copy an image to the clipboard and paste with Ctrl+V or Command+V, or drop a saved file into the panel.",
+          "The result is text. A website address, Wi-Fi configuration or plain-text message stays visible for review; decoding does not open a link or connect your device to a network."
+        ],
+        "toolSlugs": [
+          "url-parser"
+        ]
+      },
+      {
+        "heading": "Check the result before following a decoded link",
+        "paragraphs": [
+          "Decoding shows what a QR code contains; it does not verify the destination or its owner. Look at the hostname before using a recovered address, especially when the image came from an unfamiliar message.",
+          "If the address contains an encoded return URL or campaign parameters, inspect those parts in the URL Parser. Keep credential-bearing or private links out of the server-side Redirect Checker."
+        ],
+        "toolSlugs": [
+          "url-parser"
+        ]
+      }
+    ],
     overview: [
       "A QR code can hold a URL, plain text, Wi-Fi configuration or another short payload. Decode a saved image to inspect that content before using it in another application.",
       "XXF reads the image locally in your browser and shows the decoded payload as text. Choose a file, drop a screenshot or paste a copied image; no account or camera permission is required.",
@@ -19,6 +41,28 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["frontend-encoding-cheat-sheet"],
   },
   "url-parser": {
+    sections: [
+      {
+        "heading": "Inspect campaign parameters and nested return URLs",
+        "paragraphs": [
+          "Paste an absolute URL, including its scheme. The parser separates the origin and path from query parameters and the fragment, making long campaign and callback links easier to inspect.",
+          "An encoded URL inside a query value can contain another query string. Expand an eligible value to see its nested parameters instead of decoding the entire outer URL repeatedly."
+        ],
+        "toolSlugs": [
+          "url-encoder-decoder"
+        ]
+      },
+      {
+        "heading": "Repeated keys, encoded separators and URL fragments",
+        "paragraphs": [
+          "A URL can contain repeated keys such as tag=one&tag=two. Keep each occurrence visible: the receiving application decides whether to accept multiple values or choose one.",
+          "An encoded %26 can belong inside one value, while an unencoded & separates parameters. A fragment begins with # and is separate from the query string. Parsing describes these components; use a redirect check when you need the actual HTTP destination."
+        ],
+        "toolSlugs": [
+          "redirect-checker"
+        ]
+      }
+    ],
     overview: [
       "A URL can contain several independent pieces of state: the scheme, host, port, path, fragment and a query string with repeated or encoded values. Reading the whole address as one line makes tracking links and callback URLs unnecessarily hard to debug.",
       "This parser separates those components and lets you inspect query parameters individually. When a parameter contains another encoded URL, expand it to follow the nested value without repeatedly decoding the entire address.",
@@ -33,6 +77,26 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["frontend-encoding-cheat-sheet"],
   },
   "redirect-checker": {
+    sections: [
+      {
+        "heading": "Check HTTP-to-HTTPS and www redirects",
+        "paragraphs": [
+          "Test the old public URL as well as the final canonical URL. For example, compare an HTTP address with its HTTPS destination to find an extra hostname hop or a redirect back to the original URL.",
+          "Review the status code at each hop, not only the final destination. A permanent move commonly uses 301 or 308; temporary routing commonly uses 302 or 307. The correct choice depends on the intended behavior."
+        ],
+        "toolSlugs": []
+      },
+      {
+        "heading": "Compare desktop and mobile redirect chains",
+        "paragraphs": [
+          "Repeat the same public URL with the supplied desktop and mobile user-agent profiles. A changed chain can reveal user-agent-dependent routing, but it is not a full simulation of a physical phone or its network location.",
+          "A final 200 response alone does not prove that the destination is the intended page. Inspect its address and content in a browser before changing a server rule. Use the URL Parser to examine long query strings locally."
+        ],
+        "toolSlugs": [
+          "url-parser"
+        ]
+      }
+    ],
     overview: [
       "Redirect problems often hide behind a final page that appears normal. A chain may include temporary redirects, an unnecessary www hop, a mobile-only destination or a loop that search crawlers and browsers handle differently.",
       "The checker requests the address through XXF's restricted redirect endpoint and records each HTTP hop. The desktop and mobile user-agent choices help expose routing rules that depend on the requesting browser.",
@@ -120,6 +184,29 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["how-to-format-and-validate-json"],
   },
   "json-to-typescript": {
+    sections: [
+      {
+        "heading": "Start with a representative API response",
+        "paragraphs": [
+          "Paste actual JSON data rather than a JavaScript object literal. Include nested values and realistic array members, then review the generated property names and types against the API documentation.",
+          "One response cannot reveal absent fields or all future values. Rename interfaces for your domain, decide optional and nullable fields explicitly, and compile the declarations as part of your project."
+        ],
+        "toolSlugs": [
+          "json-validator"
+        ]
+      },
+      {
+        "heading": "Add runtime validation when the response is untrusted",
+        "paragraphs": [
+          "An interface helps the TypeScript compiler but does not check the JSON returned by a server. A changed response can still violate your assumptions at runtime.",
+          "Use a Zod schema draft or JSON Schema as a starting point for validation. Review required fields, formats and allowed ranges rather than assuming they can be inferred from a single sample."
+        ],
+        "toolSlugs": [
+          "json-to-zod",
+          "json-to-json-schema"
+        ]
+      }
+    ],
     overview: [
       "A real JSON response is a useful starting point for TypeScript types because it exposes nested objects, arrays and primitive values. The generator builds readable interfaces from the supplied sample and uses unions when array members have different observed shapes.",
       "Generated declarations describe only the evidence in that sample. Fields absent from the sample cannot be discovered, and a null value does not reveal the non-null type it may hold later.",
@@ -150,6 +237,29 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["json-to-typescript-workflow"],
   },
   "json-to-yaml": {
+    sections: [
+      {
+        "heading": "Convert nested JSON into readable YAML configuration",
+        "paragraphs": [
+          "Paste strict JSON with double-quoted property names and no trailing commas. The converter serializes objects, arrays and scalar values as YAML so configuration is easier to edit or document.",
+          "Check indentation and quoted strings before saving the output. A syntax conversion does not verify that a deployment tool recognizes the fields or accepts their values."
+        ],
+        "toolSlugs": [
+          "yaml-to-json",
+          "json-validator"
+        ]
+      },
+      {
+        "heading": "Review strings that resemble booleans, dates or numbers",
+        "paragraphs": [
+          "YAML parsers and schema versions can interpret some unquoted scalar values differently. Compare important strings with the original JSON and test them with the parser used by your application.",
+          "Keep a copy of the JSON source. Converting back is useful for inspecting resolved data, but it cannot recover YAML comments or the original formatting choices."
+        ],
+        "toolSlugs": [
+          "yaml-to-json"
+        ]
+      }
+    ],
     overview: [
       "YAML is often easier for people to edit in deployment and automation files, while JSON is common at API boundaries. This converter parses the JSON first and emits readable YAML without aliases or references.",
       "Objects, arrays, numbers, booleans and null values are represented with corresponding YAML types. Review quoted strings when downstream YAML parsers use different schema rules.",
@@ -201,6 +311,29 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["convert-json-and-csv-safely"],
   },
   "csv-to-json": {
+    sections: [
+      {
+        "heading": "Prepare a CSV header row before converting",
+        "paragraphs": [
+          "Start with one header row followed by data rows. For example, name,role followed by Ada,Engineer becomes an object with name and role properties. Make header names unique so the output has unambiguous fields.",
+          "Quoted commas, escaped quotes and quoted line breaks belong inside a cell. Avoid manually splitting rows on commas; let the CSV parser handle the delimiters and inspect any reported parsing error."
+        ],
+        "toolSlugs": [
+          "json-formatter"
+        ]
+      },
+      {
+        "heading": "Keep CSV strings distinct from application types",
+        "paragraphs": [
+          "CSV does not carry a universal type schema. A cell containing 00123 remains a string here, which can protect an identifier from losing its leading zeros. Convert a field to a number only when its meaning requires it.",
+          "After conversion, check the record count and a few rows containing empty or quoted values. Validate field requirements in your application before importing the result into a database or API."
+        ],
+        "toolSlugs": [
+          "json-validator",
+          "json-to-csv"
+        ]
+      }
+    ],
     overview: [
       "CSV looks simple until fields contain commas, quotes or line breaks. XXF uses a CSV parser with header detection and quoted-field support, then returns one JSON object per data row.",
       "CSV has no universal type metadata, so imported cell values remain strings unless your application applies an explicit schema afterward. Empty rows are skipped while empty cells are preserved.",

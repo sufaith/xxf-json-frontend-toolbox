@@ -7,9 +7,10 @@ import { toolResults } from "@/lib/tool-results";
 import { tools } from "@/lib/tools";
 
 export const metadata: Metadata = {
-  title: "Browser Tools for JSON, Frontend, Image & Video",
+  title: "Free Online JSON, Image & Video Tools",
   description:
-    "Browse 30 free JSON, data, frontend, encoding, image and video tools that run privately in your browser.",
+    `Use ${tools.length} free online tools to format JSON, convert data, compress images, make photo collages and work with HLS video. No account required.`,
+  twitter: { card: "summary_large_image", title: "Free Online JSON, Image & Video Tools — XXF Tools", description: `Explore ${tools.length} free tools for JSON, images, encoding and HLS video.`, images: ["/og.jpg"] },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     url: "https://xxf.app/",
     siteName: "XXF Tools",
     title: "Free JSON, Frontend, Image & Video Tools — XXF Tools",
-    description: "Use 30 fast, private browser tools for JSON, data conversion, encoding, frontend work, images and video.",
+    description: `Use ${tools.length} free online tools for JSON, data conversion, encoding, images and HLS video. No account required.`,
     images: [{ url: "/og.jpg", width: 1536, height: 1024, alt: "XXF JSON, frontend, image and video tools" }],
   },
 };
@@ -76,7 +77,7 @@ export default function Home() {
         "@id": "https://xxf.app/#webpage",
         url: "https://xxf.app/",
         name: "Free JSON, Frontend, Image & Video Tools",
-        description: "Use 30 fast, private browser tools for JSON, data conversion, encoding, frontend work, images and video.",
+        description: `Use ${tools.length} free online tools for JSON, data conversion, encoding, images and HLS video. No account required.`,
         inLanguage: "en",
         isPartOf: { "@id": "https://xxf.app/#website" },
         about: { "@id": "https://xxf.app/#organization" },
@@ -86,7 +87,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-10-06",
+        dateModified: "2026-12-11",
       },
       {
         "@type": "ItemList",

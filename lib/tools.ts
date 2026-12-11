@@ -31,12 +31,14 @@ const sharedPrivacy = {
 export const tools: ToolDefinition[] = [
   {
     slug: "qr-code-decoder",
+    seoTitle: "QR Code Decoder Online — Read Images & Screenshots",
+    contentUpdated: "2026-12-11",
     name: "QR Code Decoder",
     eyebrow: "Read QR images",
     category: "Image",
     description: "Decode QR codes from images and screenshots locally in your browser.",
-    seoDescription: "Decode a QR code online from a PNG, JPEG, WebP, GIF or BMP image. Drop, paste or choose a screenshot and copy the text without uploading it.",
-    keywords: ["qr code decoder", "qr code reader", "decode qr code online", "qr image reader"],
+    seoDescription: "Read a QR code from a saved image or screenshot online. Drop, paste or choose a PNG, JPG or WebP and copy its text. No camera access or image upload needed.",
+    keywords: ["qr code decoder online", "read qr code from image", "scan qr code screenshot", "qr image reader"],
     inputLabel: "QR code image",
     outputLabel: "Decoded text",
     action: "Decode QR code",
@@ -45,6 +47,10 @@ export const tools: ToolDefinition[] = [
     usesInput: false,
     kind: "qr-code-decoder",
     faq: [
+      { question: "Can I read a QR code on the same device without a camera?", answer: "Yes. Save the image or take a screenshot, then choose or paste it here. The decoder reads the image in this browser, so you do not need a second device or camera access." },
+      { question: "Why is a QR code not recognized?", answer: "Use a clear image showing the complete code and its quiet border. Crop out unrelated content without cutting off the border. Blurred, tiny or damaged codes may need a clearer source image." },
+      { question: "Does this scan multiple QR codes or other barcodes?", answer: "No. The tool returns one QR code from an image. It does not decode one-dimensional barcodes or other barcode formats." },
+
       sharedPrivacy,
       { question: "Can I paste a screenshot?", answer: "Yes. Copy an image to your clipboard and press Ctrl+V or Command+V on this page, or drag a saved screenshot into the image panel." },
       { question: "Which images can I decode?", answer: "Choose a PNG, JPEG, WebP, GIF or BMP under 20 MB and at most 40 million pixels. Use a clear image containing one complete QR code and its surrounding border. Animated images use their initial frame." },
@@ -53,13 +59,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "url-parser",
+    seoTitle: "URL Parser Online — Inspect Query String Parameters",
+    contentUpdated: "2026-12-11",
     name: "URL Parser",
     eyebrow: "Inspect query params",
     category: "Encoding",
     description: "Parse a URL into its components and explore nested query parameters.",
-    seoDescription:
-      "Parse URLs online into protocol, host, path and query parameters. Expand nested URLs and copy values without uploading data.",
-    keywords: ["url parser", "parse url online", "query parameter viewer", "url query string parser"],
+    seoDescription: "Parse a URL into protocol, host, path, fragment and query parameters online. Inspect repeated keys and nested URLs locally without requesting the destination.",
+    keywords: ["url parser online", "query string parser", "inspect url parameters", "parse nested url"],
     inputLabel: "URL to parse",
     outputLabel: "URL details",
     action: "Parse URL",
@@ -67,6 +74,10 @@ export const tools: ToolDefinition[] = [
     fileExtension: "txt",
     kind: "url-parser",
     faq: [
+      { question: "Does parsing a URL visit the website?", answer: "No. This tool reads the address locally and separates its components. It does not fetch the destination, follow redirects or check whether the website is available." },
+      { question: "Why does a plus sign in a query value appear as a space?", answer: "Query strings use form-style decoding, where + represents a space. An encoded %2B represents a literal plus sign. Check the original address before interpreting a decoded value." },
+      { question: "How can I check UTM parameters in a campaign link?", answer: "Paste the complete URL and inspect utm_source, utm_medium, utm_campaign and any other keys in the table. Check spelling, empty values and repeated keys before publishing the link." },
+
       sharedPrivacy,
       {
         question: "Can I inspect a URL inside a query parameter?",
@@ -76,13 +87,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "redirect-checker",
+    seoTitle: "Redirect Checker — Trace HTTP 301 & 302 Chains Online",
+    contentUpdated: "2026-12-11",
     name: "Redirect Checker",
     eyebrow: "Trace HTTP redirects",
     category: "Frontend",
     description: "Trace a URL's redirect chain and compare responses for common browser user agents.",
-    seoDescription:
-      "Check URL redirects online and inspect each hop, status code and final destination for desktop and mobile user agents.",
-    keywords: ["redirect checker", "check url redirects", "http redirect checker", "redirect chain checker"],
+    seoDescription: "Check a public URL redirect chain online. Inspect HTTP status codes, each hop and the final destination, with desktop and mobile user-agent comparisons.",
+    keywords: ["redirect checker", "301 redirect checker", "302 redirect chain", "check final url"],
     inputLabel: "URL to check",
     outputLabel: "Redirect chain",
     action: "Check redirects",
@@ -90,6 +102,10 @@ export const tools: ToolDefinition[] = [
     fileExtension: "txt",
     kind: "redirect-checker",
     faq: [
+      { question: "Does this detect JavaScript redirects or meta refresh?", answer: "The checker follows HTTP redirect responses. JavaScript navigation and HTML meta-refresh behavior can differ and require a browser check." },
+      { question: "Why does the result differ between my browser and the checker?", answer: "The checker makes a server-side request using the selected user-agent profile. Cookies, login state, location and browser-side code can produce a different result in your own browser." },
+      { question: "Can I check localhost or a private staging URL?", answer: "No. Private, loopback and local-network targets are blocked. Use a public URL without credentials or private access tokens." },
+
       {
         question: "What data does the redirect check send?",
         answer: "The public URL you enter and the selected user-agent profile are sent to XXF's restricted checker endpoint so it can request the HTTP chain. Do not submit private or credential-bearing URLs.",
@@ -203,19 +219,24 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "json-to-typescript",
+    seoTitle: "JSON to TypeScript — Generate Interfaces from JSON",
+    contentUpdated: "2026-12-11",
     name: "JSON to TypeScript",
     eyebrow: "Generate types",
     category: "JSON",
     description: "Infer practical TypeScript interfaces from a real JSON sample.",
-    seoDescription:
-      "Convert JSON to TypeScript interfaces online. Infer nested objects, arrays, unions and nullable fields locally.",
-    keywords: ["json to typescript", "json to interface", "generate typescript types"],
+    seoDescription: "Generate TypeScript interfaces from sample JSON online. Inspect nested objects, arrays and observed value types, then copy or download the declarations locally.",
+    keywords: ["json to typescript", "json to typescript interface", "typescript interface generator", "generate types from json"],
     inputLabel: "Sample JSON",
     outputLabel: "TypeScript types",
     action: "Generate types",
     sample: '{"id":42,"name":"Nova","active":true,"roles":["admin","editor"],"profile":{"avatar":null,"score":9.4}}',
     fileExtension: "ts",
     faq: [
+      { question: "Can one JSON sample reveal all optional fields?", answer: "No. A sample shows only the fields and values it contains. Compare representative responses and the API contract before deciding which fields should be optional." },
+      { question: "Does a generated TypeScript interface validate API responses?", answer: "No. TypeScript declarations do not validate network data at runtime. Use application validation or a schema library such as Zod when consuming untrusted data." },
+      { question: "Why should I review arrays and null fields?", answer: "A null value does not reveal its possible non-null type. Mixed arrays can produce unions or repeated interface names that need review. Compile and adjust the generated declarations before using them." },
+
       sharedPrivacy,
       {
         question: "How are arrays inferred?",
@@ -272,20 +293,25 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "json-to-yaml",
+    seoTitle: "JSON to YAML Converter — Convert Config Data Online",
+    contentUpdated: "2026-12-11",
     name: "JSON to YAML",
     eyebrow: "Config conversion",
     category: "Data",
     description: "Convert JSON into clean, human-readable YAML configuration.",
-    seoDescription:
-      "Convert JSON to YAML online with preserved arrays, objects, booleans and null values. Runs entirely in your browser.",
-    keywords: ["json to yaml", "convert json yaml", "json yaml converter"],
+    seoDescription: "Convert valid JSON to readable YAML online. Keep nested objects and arrays, inspect scalar values, and copy or download the configuration without uploading it.",
+    keywords: ["json to yaml converter", "convert json to yaml online", "json yaml configuration", "json to yml"],
     inputLabel: "JSON",
     outputLabel: "YAML",
     action: "Convert to YAML",
     sample: '{"service":"web","replicas":3,"ports":[80,443],"environment":{"NODE_ENV":"production"}}',
     fileExtension: "yaml",
     reverseSlug: "yaml-to-json",
-    faq: [sharedPrivacy, { question: "Are JSON data types preserved?", answer: "Yes. Objects, arrays, strings, numbers, booleans and null values are represented with matching YAML types." }],
+    faq: [
+      { question: "Can this generate a complete Kubernetes or CI configuration?", answer: "It converts the data you provide; it does not invent application-specific configuration. Supply the required fields and validate the YAML with the target application." },
+      { question: "Will converting JSON create YAML comments?", answer: "No. JSON has no comments to preserve. Add explanatory YAML comments after conversion if your workflow needs them." },
+      { question: "Can I convert the YAML back to JSON?", answer: "Yes. Use YAML to JSON and compare the parsed data. Formatting, comments and YAML-specific authoring details are not preserved by a JSON round trip." },
+      sharedPrivacy, { question: "Are JSON data types preserved?", answer: "Yes. Objects, arrays, strings, numbers, booleans and null values are represented with matching YAML types." }],
   },
   {
     slug: "yaml-to-json",
@@ -324,24 +350,29 @@ export const tools: ToolDefinition[] = [
       { question: "Can I open the downloaded CSV in Excel or Google Sheets?", answer: "Yes. Import the CSV as a delimited text file and check the column types. Import identifiers and leading-zero values as text so the spreadsheet does not reinterpret them as numbers or dates." },
       { question: "Does this converter flatten nested JSON?", answer: "No. Nested objects and arrays become compact JSON text in a cell. Transform the records first if you need fields such as address.city in separate columns." },
       { question: "What happens when JSON records have different keys?", answer: "The converter collects the keys found across all records as CSV headers. A missing or null value becomes an empty cell, so CSV cannot distinguish those two cases." },
-sharedPrivacy, { question: "What JSON shape works best?", answer: "Use an array of similarly shaped objects. Nested objects are serialized as compact JSON inside their CSV cells." }],
+      sharedPrivacy, { question: "What JSON shape works best?", answer: "Use an array of similarly shaped objects. Nested objects are serialized as compact JSON inside their CSV cells." }],
   },
   {
     slug: "csv-to-json",
+    seoTitle: "CSV to JSON Converter — Turn Rows into Objects Online",
+    contentUpdated: "2026-12-11",
     name: "CSV to JSON",
     eyebrow: "Tabular import",
     category: "Data",
     description: "Convert CSV rows into an array of named JSON objects.",
-    seoDescription:
-      "Convert CSV to JSON online with header detection, quoted-field support and empty-row handling. No spreadsheet upload required.",
-    keywords: ["csv to json", "convert csv json", "csv parser online"],
+    seoDescription: "Convert CSV text to a JSON array online. Use the first row as headers, handle quoted commas and multiline cells, and download formatted JSON without uploads.",
+    keywords: ["csv to json converter", "convert csv to json online", "csv rows to json objects", "csv parser"],
     inputLabel: "CSV",
     outputLabel: "JSON array",
     action: "Convert to JSON",
     sample: 'name,role,active\nAda,Engineer,true\nLin,Designer,false',
     fileExtension: "json",
     reverseSlug: "json-to-csv",
-    faq: [sharedPrivacy, { question: "Are quoted commas supported?", answer: "Yes. Standards-compliant quoted values, escaped quotes and multiline fields are handled by the CSV parser." }],
+    faq: [
+      { question: "Are numbers and booleans automatically converted?", answer: "No. CSV cells are returned as strings. Review the output and explicitly convert fields when your application expects numbers, booleans or dates." },
+      { question: "Can I convert an Excel workbook directly?", answer: "This tool accepts CSV text, not XLSX workbook bytes. Export the sheet as CSV in your spreadsheet application, then paste the text and inspect the first row of headers." },
+      { question: "Why do the JSON property names look wrong?", answer: "The first CSV row supplies the property names. Check that you included the header row and that the headers are nonempty and unique before conversion." },
+      sharedPrivacy, { question: "Are quoted commas supported?", answer: "Yes. Standards-compliant quoted values, escaped quotes and multiline fields are handled by the CSV parser." }],
   },
   {
     slug: "json-to-xml",
@@ -446,7 +477,7 @@ sharedPrivacy, { question: "What JSON shape works best?", answer: "Use an array 
       { question: "Is Base64 encoding encryption?", answer: "No. Anyone with the encoded value can decode it. Use Base64 to represent bytes as text, not to protect passwords, tokens or other secrets." },
       { question: "Can I decode an image or PDF with this tool?", answer: "This tool returns text, not binary files. Image or PDF bytes may produce unreadable text; use a binary-file decoder for those payloads." },
       { question: "Can I decode a JWT or Base64URL token here?", answer: "This tool is intended for standard Base64 text. JWT segments use Base64URL and a token has multiple dot-separated parts. Use the JWT Decoder to inspect its header and payload; decoding does not verify a signature." },
-sharedPrivacy, { question: "Does this support Unicode?", answer: "Yes. XXF converts through UTF-8 bytes, so Chinese text, emoji and other Unicode characters round-trip correctly." }],
+      sharedPrivacy, { question: "Does this support Unicode?", answer: "Yes. XXF converts through UTF-8 bytes, so Chinese text, emoji and other Unicode characters round-trip correctly." }],
   },
   {
     slug: "html-entities",
