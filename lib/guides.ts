@@ -1,8 +1,11 @@
+import { guideUpdates } from "./guide-updates";
 import { guideWorkflows, type GuideSection } from "./guide-workflows";
 
 export type Guide = {
   slug: string;
   title: string;
+  summary?: string;
+  relatedGuides?: string[];
   description: string;
   readTime: string;
   updated: string;
@@ -31,7 +34,7 @@ export const guides: Guide[] = [
       {
         heading: "Format before you debug",
         paragraphs: [
-          "Minified API responses hide structure. Pretty-printing adds indentation and line breaks without changing values, making nested objects and arrays easier to scan.",
+          "Minified API responses hide structure. Pretty-printing parses and serializes the input with indentation, making nested objects and arrays easier to scan. Keep the source when duplicate keys, large numbers or exact bytes matter.",
           "A formatter should parse before it prints. If parsing fails, fix the first reported syntax error before chasing later messages because one missing quote or comma can shift the rest of the document.",
         ],
       },
@@ -299,7 +302,7 @@ export const guides: Guide[] = [
       {
         heading: "Define attribute and array conventions",
         paragraphs: [
-          "XXF prefixes XML attributes with an at sign in JSON so they remain distinct from child elements. When converting in the other direction, arrays become repeated elements under the array property name. These choices are readable, but the receiving system may use a different convention.",
+          "XXF prefixes parsed XML attributes with @ in JSON. The JSON-to-XML builder recognizes @_ for attributes, so review and adapt that prefix before converting back. Arrays become repeated elements under the array property name. These choices are readable, but the receiving system may use a different convention.",
         ],
         bullets: ["Document the attribute prefix", "Decide how empty elements map to null or empty strings", "Keep array order when sequence matters", "Choose an explicit root element"],
       },
@@ -514,7 +517,7 @@ export const guides: Guide[] = [
       {
         heading: "Minify conservatively",
         paragraphs: [
-          "Whitespace and comments are often removable, but CSS contains strings, escaped identifiers, custom properties and data URLs where simple regular-expression rewrites can be risky. The XXF tool intentionally avoids aggressive value rewriting and selector merging.",
+          "Whitespace and comments are often removable, but CSS contains strings, escaped identifiers, custom properties and data URLs where simple regular-expression rewrites can be risky. The XXF regex tool does not perform selector merging, but its text replacements can still alter meaningful content. Review simple snippets and use a CSS parser for production.",
         ],
         bullets: ["Keep the authored source under version control", "Minify a build artifact, not the only copy", "Test data URLs and custom properties", "Use source maps in production debugging workflows"],
       },
@@ -537,8 +540,13 @@ export const guides: Guide[] = [
 
 for (const guide of guides) {
   guide.published = guide.updated;
-  guide.updated = guide.slug === "convert-json-and-csv-safely" ? "2026-11-03" : "2026-10-05";
-  guide.sections.push(...guideWorkflows[guide.slug]);
+  const update = guideUpdates[guide.slug];
+  guide.title = update.title;
+  guide.description = update.description;
+  guide.summary = update.summary;
+  guide.relatedGuides = update.relatedGuides;
+  guide.updated = "2026-12-11";
+  guide.sections.push(...guideWorkflows[guide.slug].map((section, index) => index === 0 ? { ...section, toolLinks: update.toolLinks } : section));
   const words = guide.sections.map((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)].join(" ")).join(" ").split(/\s+/).length;
   guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
 }

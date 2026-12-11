@@ -3,7 +3,7 @@ import Link from "next/link";
 import { guideTopics, guides } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "Technical Guides for Browser Tools and Data Formats",
+  title: "JSON, Image & HLS Guides — Examples and Troubleshooting",
   description: "Original field guides for JSON, data conversion, browser APIs, images, video and security-sensitive developer workflows",
   alternates: { canonical: "/guides/" },
 };
@@ -29,6 +29,7 @@ export default function GuidesPage() {
         <div className="guide-index__facts"><span>{guides.length} guides</span><span>{guideTopics.length} topics</span><span>Primary references included</span></div>
       </header>
 
+      <nav className="guide-topic-nav shell" aria-label="Guide topics">{guideTopics.map((topic) => <a href={`#topic-${topic.toLowerCase().replaceAll(" ", "-")}`} key={topic}>{topic}</a>)}</nav>
       <div className="guide-index__topics shell">
         {guideTopics.map((topic) => (
           <section className="guide-topic" key={topic} aria-labelledby={`topic-${topic.toLowerCase().replaceAll(" ", "-")}`}>

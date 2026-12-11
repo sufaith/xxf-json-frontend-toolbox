@@ -1554,3 +1554,19 @@ button, select { cursor: pointer; }
   .qr-dropzone { padding: 24px 14px; }
   .qr-preview { height: 200px; }
 }
+
+/* Guide discovery and contextual workflow links */
+.article-summary { padding: 22px; border-left: 4px solid var(--violet); background: #f0eee8; margin-bottom: 28px; }
+.article-summary p { margin-bottom: 0; }
+.article-workflow-links { display: flex; flex-wrap: wrap; gap: 12px 22px; padding-block: 10px; }
+.article-related-guides { margin-block: 40px; border-top: 1px solid var(--line); }
+.article-related-guides > a { display: grid; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.article-related-guides span { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.home-more-guides { margin-top: 30px; }
+.home-more-guides ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 28px; }
+.home-more-guides li { display: grid; gap: 8px; padding: 16px 0; border-top: 1px solid var(--line); }
+.home-more-guides li span { color: var(--muted); font-size: 12px; }
+.home-more-guides a { line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+.guide-topic-nav { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 30px; }
+.guide-topic-nav a { padding: 10px 14px; border: 1px solid var(--line); border-radius: 24px; }
+@media (max-width: 700px) { .home-more-guides ul { grid-template-columns: 1fr; } }

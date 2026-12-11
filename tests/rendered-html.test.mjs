@@ -211,7 +211,7 @@ test("thirteen editorial guides include primary references and relevant tools", 
     assert.match(source, /class="article-tool-links"/);
     assert.match(source, /aria-label="Article contents"/);
     assert.match(source, /class="article-code"/);
-    const updated = slug === 'convert-json-and-csv-safely' ? '2026-11-03' : '2026-10-05';
+    const updated = '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
     assert.match(source, /"datePublished":"2026-09-01"/);
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
@@ -588,4 +588,22 @@ test("video to M3U8 conversion stays local and packages HLS output", async () =>
   assert.match(source, /segment-\\d\+\\.ts/);
   assert.match(source, /Download HLS package/);
   assert.match(source, /Nothing is uploaded|nothing is uploaded/);
+});
+
+test("every guide is directly discoverable from home and has contextual next steps", async () => {
+  const home = await html("index.html");
+  const entries = await readdir(new URL("guides/", out), { withFileTypes: true });
+  const slugs = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  for (const slug of slugs) {
+    assert.match(home, new RegExp(`href="/guides/${slug}/"`), `${slug} is linked directly from home`);
+    const article = await html(`guides/${slug}/index.html`);
+    assert.match(article, /aria-label="Quick answer"/);
+    const next = article.match(/<nav class="article-related-guides"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(next, `${slug} has related reading`);
+    const destinations = [...next.matchAll(/href="\/guides\/([^/#]+)\/"/g)].map((match) => match[1]);
+    assert.ok(new Set(destinations).size >= 2, `${slug} links to two other guides`);
+    assert.ok(!destinations.includes(slug), `${slug} does not recommend itself`);
+    assert.ok(destinations.every((destination) => slugs.includes(destination)), `${slug} has no missing related guides`);
+    assert.match(article, /class="article-workflow-links"/);
+  }
 });

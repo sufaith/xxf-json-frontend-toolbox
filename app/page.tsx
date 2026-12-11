@@ -42,7 +42,11 @@ const homeFaqs = [
   },
 ];
 
+const featuredGuideSlugs = ["understand-m3u8-hls-playback", "prepare-images-for-the-web", "convert-json-and-csv-safely", "how-to-format-and-validate-json", "diagnose-http-redirect-chains", "json-to-typescript-workflow"];
+
 export default function Home() {
+  const featuredGuides = featuredGuideSlugs.map((slug) => guides.find((guide) => guide.slug === slug)!);
+  const moreGuides = guides.filter((guide) => !featuredGuideSlugs.includes(guide.slug));
   const homeSchema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -149,8 +153,12 @@ export default function Home() {
           <p>Original guides cover syntax, runtime validation, data-shape mismatches and security boundaries that are easy to miss in a one-click workflow</p>
         </div>
         <div className="guide-grid">
-          {guides.slice(0, 6).map((guide, index) => <Link className="guide-card" href={`/guides/${guide.slug}/`} key={guide.slug}><span>{String(index + 1).padStart(2, "0")} · {guide.readTime}</span><h3>{guide.title}</h3><p>{guide.description}</p><b>Read guide ↗</b></Link>)}
+          {featuredGuides.map((guide, index) => <Link className="guide-card" href={`/guides/${guide.slug}/`} key={guide.slug}><span>{String(index + 1).padStart(2, "0")} · {guide.readTime}</span><h3>{guide.title}</h3><p>{guide.description}</p><b>Read guide ↗</b></Link>)}
         </div>
+        <nav className="home-more-guides" aria-label="More practical guides">
+          <h3>More format and browser guides</h3>
+          <ul>{moreGuides.map((guide) => <li key={guide.slug}><span>{guide.topic}</span><Link href={`/guides/${guide.slug}/`}>{guide.title} →</Link></li>)}</ul>
+        </nav>
         <div className="guide-hub-link"><Link className="primary-button primary-button--large" href="/guides/">Browse all {guides.length} guides <span>↗</span></Link></div>
       </section>
 

@@ -1,5 +1,5 @@
 export type GuideCodeBlock = { label: string; code: string };
-export type GuideSection = { heading: string; paragraphs: string[]; bullets?: string[]; codeBlocks?: GuideCodeBlock[] };
+export type GuideSection = { heading: string; paragraphs: string[]; bullets?: string[]; codeBlocks?: GuideCodeBlock[]; toolLinks?: Array<{ slug: string; label: string }> };
 
 // Synthetic examples document observable behavior, rather than measured benchmarks.
 export const guideWorkflows: Record<string, GuideSection[]> = {
