@@ -189,7 +189,7 @@ export const toolVerification: Record<string, ToolVerification> = {
   "css-formatter-minifier": {
     level: "Automated",
     method: "Format and minify the included stylesheet, including a string containing >, and compare the tested result.",
-    invariant: "Comments and removable whitespace change while quoted string content remains intact.",
-    boundary: "Conservative text transformation is not a replacement for a parser-based production optimizer.",
+    invariant: "Simple CSS snippets can be reformatted; quoted strings and other grammar-sensitive content require separate review.",
+    boundary: "Regular-expression text transformation is not a replacement for a parser-based production optimizer.",
   },
 };

@@ -164,16 +164,42 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["how-to-format-and-validate-json"],
   },
   "json-minifier": {
+    sections: [
+      {
+        "heading": "Compact JSON for requests, fixtures and small assets",
+        "paragraphs": [
+          "Paste valid JSON and minify it to remove indentation and insignificant whitespace. Compare the byte counts before copying or downloading the compact output. Whitespace inside a string is part of its value and is not simply removed.",
+          "Keep a readable original for maintenance. Parsing and serialization can normalize number spelling and escape sequences, so a compact result is not a lossless copy of the source text. Use the formatter to inspect the parsed output again."
+        ],
+        "toolSlugs": [
+          "json-formatter",
+          "json-validator"
+        ]
+      }
+    ],
     overview: [
-      "JSON minification removes indentation and insignificant whitespace after parsing the document. Strings and values remain intact, while the serialized result is smaller for transport, embedding or snapshot storage.",
+      "JSON minification removes indentation and insignificant whitespace after parsing the document. The compact result can be smaller for transport or storage, but duplicate keys and numbers outside JavaScript precision limits are not preserved losslessly.",
       "Because the input is parsed first, this tool also catches invalid JSON instead of compressing broken syntax. The byte counters make the whitespace savings visible before you replace an existing asset.",
     ],
     steps: ["Paste valid formatted JSON", "Minify the document and compare input and output byte counts", "Copy or download the compact result and keep the readable source under version control"],
     useCases: ["Reduce a static JSON asset", "Create a compact request example", "Remove formatting noise from a generated payload"],
-    notes: ["HTTP compression usually saves more bandwidth than whitespace removal alone", "Minification does not rename keys, deduplicate data or hide sensitive values"],
+    notes: ["HTTP compression usually saves more bandwidth than whitespace removal alone", "Minification does not remove repeated array items or hide sensitive values"],
     guideSlugs: ["how-to-format-and-validate-json"],
   },
   "json-key-sorter": {
+    sections: [
+      {
+        "heading": "Reduce key-order noise in JSON comparisons",
+        "paragraphs": [
+          "Sort two representative objects before comparing them when the only unwanted difference is property order. Review array positions separately: array order often carries meaning and remains unchanged here.",
+          "This is a convenience for human-readable diffs, not a universal canonical representation. JSON parsing can also discard duplicate keys or round large numbers, and integer-like keys follow JavaScript enumeration rules."
+        ],
+        "toolSlugs": [
+          "json-formatter",
+          "json-minifier"
+        ]
+      }
+    ],
     overview: [
       "Sorting object keys creates deterministic JSON that is easier to compare across builds and environments. XXF sorts keys recursively while preserving the order of array items, where position often carries meaning.",
       "The result is best used for fixtures, snapshots and human review. Applications should not rely on object-property order as a business rule, even though modern runtimes preserve a defined enumeration order in many cases.",
@@ -217,6 +243,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["json-to-typescript-workflow"],
   },
   "json-to-zod": {
+    sections: [
+      {
+        "heading": "Turn a sample into a reviewed runtime schema",
+        "paragraphs": [
+          "Paste representative JSON and inspect the generated schema together with its inferred Root type. Mixed arrays use observed schema alternatives; an empty array provides no evidence about its item type.",
+          "One example cannot define every valid response. Add missing optional fields, adjust integer and nullable assumptions, and run the schema against both valid and invalid fixtures in your application before relying on it."
+        ],
+        "toolSlugs": [
+          "json-to-typescript",
+          "json-to-json-schema"
+        ]
+      }
+    ],
     overview: [
       "Zod schemas validate unknown data at runtime and can also produce TypeScript types. XXF infers nested objects, arrays, primitive values and simple unions from one JSON example, then returns a schema and its inferred Root type.",
       "Inference cannot decide business constraints such as valid email formats, numeric ranges or whether a missing property is optional. Treat the output as a reviewable foundation rather than a final security boundary.",
@@ -227,6 +266,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["json-to-typescript-workflow"],
   },
   "json-to-json-schema": {
+    sections: [
+      {
+        "heading": "Review a generated schema before validating payloads",
+        "paragraphs": [
+          "The output declares JSON Schema Draft 2020-12. Nested objects become properties, arrays receive item schemas, and differing observed item shapes can be expressed with anyOf.",
+          "Check required keys and additionalProperties at every object level. Add descriptions, formats and allowed ranges from the authoritative API contract, then test the schema with a validator configured for the declared draft."
+        ],
+        "toolSlugs": [
+          "json-validator",
+          "json-to-zod"
+        ]
+      }
+    ],
     overview: [
       "JSON Schema can document and validate data independently of a particular programming language. This generator emits Draft 2020-12 structure, required properties and array item schemas from the example you provide.",
       "Every observed object property is marked required and additional properties are disabled in the generated starting point. Review those choices against the actual producer before publishing the schema as a contract.",
@@ -270,6 +322,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["json-vs-yaml-for-configuration"],
   },
   "yaml-to-json": {
+    sections: [
+      {
+        "heading": "Inspect resolved YAML data before sending JSON",
+        "paragraphs": [
+          "Paste one YAML document, convert it and check nested maps and sequences in the JSON output. Repair indentation or parser errors before interpreting the resulting structure.",
+          "JSON cannot preserve YAML comments, anchor names or original scalar styles. Test important identifiers, date-like values and quoted strings with the parser used by the receiving application, especially when converting configuration between systems."
+        ],
+        "toolSlugs": [
+          "json-to-yaml",
+          "json-validator"
+        ]
+      }
+    ],
     overview: [
       "Converting YAML to JSON makes the parsed structure explicit with braces, brackets and quoted property names. XXF uses a standards-based YAML parser and returns consistently indented JSON for inspection or machine use.",
       "YAML supports features that have no direct formatting equivalent in JSON, including comments, anchors and multiple scalar styles. The resolved data is preserved, but those authoring details are not.",
@@ -344,6 +409,18 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["convert-json-and-csv-safely"],
   },
   "json-to-xml": {
+    sections: [
+      {
+        "heading": "Map JSON data to the XML structure your system expects",
+        "paragraphs": [
+          "Nested objects are represented as nested elements and array values become repeated elements. The builder recognizes properties prefixed with @_ as attribute mappings. Inspect the result before assuming it matches a service contract.",
+          "XML and JSON have different data models. Supply a deliberate document root, valid element names and the attribute structure your destination requires. Converting XML back to JSON can help inspect the mapping but does not establish a lossless round trip."
+        ],
+        "toolSlugs": [
+          "xml-to-json"
+        ]
+      }
+    ],
     overview: [
       "XML models elements and attributes differently from JSON objects and arrays. This converter builds a well-formed XML document from nested JSON and repeats elements for array members.",
       "The generated structure is suitable as a starting point for feeds and legacy integrations, but the receiving system may require a particular root element, namespaces or attribute conventions.",
@@ -354,6 +431,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["map-json-and-xml-without-losing-meaning"],
   },
   "xml-to-json": {
+    sections: [
+      {
+        "heading": "Inspect XML data without assuming a reversible mapping",
+        "paragraphs": [
+          "Convert a representative document and check repeated elements, attributes and text values. The parser can infer scalar types and trims text values, so compare identifiers and whitespace-sensitive content with the original.",
+          "Mixed text and nested elements, namespace meaning and application-specific wrappers need deliberate review. This tool is a data converter, not an XSD validator or proof that an XML document satisfies a service contract."
+        ],
+        "toolSlugs": [
+          "json-to-xml",
+          "json-formatter"
+        ]
+      }
+    ],
     overview: [
       "XML documents can combine nested elements, repeated nodes, attributes and text content. XXF parses that structure into readable JSON and prefixes attributes with @ so they remain distinct from child elements.",
       "The conversion exposes data conveniently for JavaScript work, but XML ordering, namespaces and mixed-content semantics may require a dedicated model in strict integrations.",
@@ -364,6 +454,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["map-json-and-xml-without-losing-meaning"],
   },
   "json-to-html-table": {
+    sections: [
+      {
+        "heading": "Create a plain HTML table from JSON records",
+        "paragraphs": [
+          "Paste an array of objects. Each record becomes a row, and the combined keys become column headers. The generated table includes thead, tbody and column-header scope attributes.",
+          "Cell and header text is HTML-escaped rather than interpreted as active markup. Add a meaningful caption and check accessibility and layout in the final page. Review very wide records before placing the table in a mobile layout."
+        ],
+        "toolSlugs": [
+          "json-to-markdown-table",
+          "html-entities"
+        ]
+      }
+    ],
     overview: [
       "A semantic HTML table needs a header row, consistent columns and escaped cell content. XXF derives the complete set of headers from an array of JSON records and emits thead, tbody and scoped th markup.",
       "Nested values are shown as compact JSON strings rather than silently flattened. The generated markup contains no site-specific styling so it can enter an existing design system cleanly.",
@@ -374,6 +477,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["convert-json-and-csv-safely"],
   },
   "json-to-markdown-table": {
+    sections: [
+      {
+        "heading": "Prepare JSON records for a README table",
+        "paragraphs": [
+          "Use an array of similarly shaped objects with short, descriptive keys. The converter collects keys across records, writes a header separator row and displays nested objects as compact JSON cell text.",
+          "Data-cell pipes are escaped and line breaks become HTML br tags, whose rendering depends on the destination. Check headers, existing Markdown and HTML-like content in a preview; table generation is not Markdown sanitization."
+        ],
+        "toolSlugs": [
+          "json-to-html-table",
+          "json-to-csv"
+        ]
+      }
+    ],
     overview: [
       "Markdown tables are convenient for READMEs, issue reports and technical notes. This converter uses object keys as headers and escapes pipes and line breaks so common Markdown renderers keep each value in the intended cell.",
       "Nested objects and arrays are represented as compact JSON strings. Review very wide tables because documentation is often clearer when complex records are split into smaller focused tables.",
@@ -384,6 +500,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["convert-json-and-csv-safely"],
   },
   "url-encoder-decoder": {
+    sections: [
+      {
+        "heading": "Encode values before adding them to a query string",
+        "paragraphs": [
+          "Use Encode for an individual query value or path component, including spaces and Unicode text. Keep the surrounding URL structure outside the input so its separators remain meaningful.",
+          "Decode one layer at a time. Malformed percent sequences or invalid encoded UTF-8 can raise an error. Repeatedly decoding an already decoded value can change an embedded address or parameter unexpectedly."
+        ],
+        "toolSlugs": [
+          "url-parser",
+          "base64-encoder-decoder"
+        ]
+      }
+    ],
     overview: [
       "Percent encoding protects reserved characters when text becomes one component of a URL. This tool applies component encoding, which is appropriate for a query value or path segment rather than an entire address.",
       "Unicode text is converted safely, and decoding reverses valid percent sequences. Keeping the scheme, host and structural separators outside the input avoids encoding characters that define the URL itself.",
@@ -424,6 +553,18 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["frontend-encoding-cheat-sheet"],
   },
   "html-entities": {
+    sections: [
+      {
+        "heading": "Choose HTML escaping for the destination context",
+        "paragraphs": [
+          "Use Encode when angle brackets, ampersands or quotation marks should appear as text rather than be interpreted as markup. Use Decode to inspect the readable content of existing character entities.",
+          "HTML text escaping does not validate URL schemes, JavaScript or CSS values. Review the destination context and avoid repeatedly encoding the same string. Use a dedicated URL encoder for query values."
+        ],
+        "toolSlugs": [
+          "url-encoder-decoder"
+        ]
+      }
+    ],
     overview: [
       "HTML entities let reserved markup characters appear as text. The encoder protects ampersands, angle brackets and quotes, while the decoder turns named or numeric entities back into readable characters.",
       "Entity encoding is context-specific. Escaping text for an HTML text node is not automatically sufficient for JavaScript, CSS, URL or every attribute context.",
@@ -434,6 +575,19 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["frontend-encoding-cheat-sheet"],
   },
   "jwt-decoder": {
+    sections: [
+      {
+        "heading": "Inspect JWT claims without treating them as verified identity",
+        "paragraphs": [
+          "Paste the token value without an HTTP Bearer prefix. The tool decodes the header and payload and displays the signature segment as text; it does not use that segment to verify the token.",
+          "Time claims such as exp, nbf and iat use NumericDate seconds. Inspect those values with the timestamp converter when debugging dates, then enforce the complete token validation policy in the receiving application."
+        ],
+        "toolSlugs": [
+          "unix-timestamp-converter",
+          "base64-encoder-decoder"
+        ]
+      }
+    ],
     overview: [
       "A JSON Web Token usually contains a Base64URL-encoded header and payload plus a signature. Decoding exposes the readable claims for debugging, but it does not verify who created the token or whether its contents can be trusted.",
       "XXF decodes locally so the token is not sent to an inspection service. Even so, avoid copying live credentials unnecessarily and revoke any secret accidentally shared elsewhere.",
@@ -444,6 +598,18 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["debug-jwt-tokens-safely"],
   },
   "unix-timestamp-converter": {
+    sections: [
+      {
+        "heading": "Check epoch units and date-string timezones",
+        "paragraphs": [
+          "Paste an epoch value and compare the ISO, UTC, local, seconds and milliseconds fields. The report shows one instant in multiple forms; changing the displayed timezone does not change that instant.",
+          "Unit detection uses a magnitude heuristic, not an explicit unit selector. Ambiguous date strings can also be parsed differently by browser environments. Prefer an ISO date-time with Z or an explicit offset when comparing logs."
+        ],
+        "toolSlugs": [
+          "jwt-decoder"
+        ]
+      }
+    ],
     overview: [
       "Unix timestamps represent an instant as seconds or milliseconds from the Unix epoch. XXF detects common numeric lengths and reports ISO 8601, UTC, local time and both epoch units together.",
       "The side-by-side output helps reveal the classic thousand-fold seconds-versus-milliseconds error and separates an absolute instant from the timezone used to display it.",
@@ -454,6 +620,18 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["unix-timestamps-without-timezone-bugs"],
   },
   "color-converter": {
+    sections: [
+      {
+        "heading": "Use supported color syntax and compare rounded values",
+        "paragraphs": [
+          "Enter a HEX value such as #6c5ce7, an RGB value such as rgb(108, 92, 231), or comma-separated HSL with percentage saturation and lightness. RGB channels must be within 0 to 255; use valid HSL component ranges.",
+          "The conversion describes a color, not its accessibility on a background. Check contrast separately in the final design and preserve the original value if rounded HSL output is only for reference."
+        ],
+        "toolSlugs": [
+          "css-formatter-minifier"
+        ]
+      }
+    ],
     overview: [
       "HEX, RGB and HSL describe the same sRGB color through different coordinate systems. XXF normalizes an accepted input and reports all three forms with a visual preview for quick CSS work.",
       "HSL values are rounded for readability, so repeated conversions can introduce small numerical differences even when the displayed color remains effectively the same.",
@@ -464,6 +642,16 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["format-and-minify-css-safely"],
   },
   "uuid-generator": {
+    sections: [
+      {
+        "heading": "Generate random IDs for fixtures and application records",
+        "paragraphs": [
+          "Choose the number of values and generate a batch. Copy or download the newline-separated output for test fixtures or records that accept UUID v4 identifiers.",
+          "Random UUIDs are designed to make accidental collisions extremely unlikely, not mathematically impossible. Keep uniqueness constraints in persistent storage. A UUID is an identifier and should not by itself grant access to a record."
+        ],
+        "toolSlugs": []
+      }
+    ],
     overview: [
       "UUID version 4 identifiers contain random bits and are useful when independent systems need identifiers without coordinating a central sequence. XXF uses the browser's cryptographic randomUUID implementation and can create up to 100 values at once.",
       "A UUID reduces collision risk but does not prove identity, ownership or authenticity. Treat generated values as identifiers rather than secrets.",
@@ -474,6 +662,18 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["sha256-hashes-and-random-uuids"],
   },
   "sha256-hash": {
+    sections: [
+      {
+        "heading": "Compare exact text bytes with a SHA-256 digest",
+        "paragraphs": [
+          "Paste the text to hash and review the lowercase hexadecimal output. A SHA-256 digest contains 256 bits, represented here as 64 hexadecimal characters.",
+          "Keep whitespace and line endings consistent when comparing results from another tool. A digest is not encryption or a password-storage scheme, and matching a published digest is useful only when its source is trustworthy."
+        ],
+        "toolSlugs": [
+          "base64-encoder-decoder"
+        ]
+      }
+    ],
     overview: [
       "SHA-256 produces a fixed 256-bit digest from an arbitrary byte sequence. XXF encodes the input as UTF-8, runs the browser Web Crypto implementation and returns a lowercase hexadecimal digest.",
       "A matching hash can confirm that two exact text inputs are identical, but even a trailing newline or different Unicode normalization changes the result completely.",
@@ -604,6 +804,18 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     guideSlugs: ["understand-m3u8-hls-playback"],
   },
   "css-formatter-minifier": {
+    sections: [
+      {
+        "heading": "Format a small snippet while preserving a source copy",
+        "paragraphs": [
+          "Choose Format to split a compact style block into readable lines, or Minify to remove comments and reduce whitespace. This is useful for simple snippets you can review directly.",
+          "The text transformation does not understand the full CSS grammar. Keep the original and inspect quoted content, functions, custom properties and embedded data URLs before using the result. For a complete stylesheet, use a parser-based formatter or optimizer in your project."
+        ],
+        "toolSlugs": [
+          "color-converter"
+        ]
+      }
+    ],
     overview: [
       "CSS formatting adds line breaks and indentation for inspection, while minification removes comments and unnecessary whitespace for delivery. XXF offers both directions without sending a stylesheet to a remote service.",
       "The transformation uses regular expressions rather than a CSS parser. Simple snippets are convenient to inspect, but quoted strings, data URLs and custom properties can change; use a parser-based build tool for production stylesheets.",
