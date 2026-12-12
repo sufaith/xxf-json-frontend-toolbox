@@ -9,6 +9,17 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-12",
+    title: "Task guides and targeted troubleshooting",
+    summary: "Connected practical guides to the tools and added symptom-based checks for common workflow failures.",
+    changes: [
+      "Published guides for MP4-to-HLS hosting, side-by-side photos and QR screenshots",
+      "Linked all 16 guides from the homepage and added three task starting points",
+      "Added 18 troubleshooting cases across JSON, CSV, TypeScript, images, HLS and QR screenshots",
+      "Added guide-library shortcuts to the relevant troubleshooting sections",
+    ],
+  },
+  {
     date: "2026-11-27",
     title: "Decode QR codes from images without uploading them",
     summary: "Added a browser-local QR Code Decoder for saved images and screenshots.",

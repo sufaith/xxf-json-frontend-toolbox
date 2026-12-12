@@ -29,6 +29,13 @@ export default function GuidesPage() {
         <div className="guide-index__facts"><span>{guides.length} guides</span><span>{guideTopics.length} topics</span><span>Primary references included</span></div>
       </header>
 
+      <section className="guide-troubleshooting-index shell" aria-labelledby="guide-troubleshooting-title">
+        <span className="kicker">Find the next check</span>
+        <h2 id="guide-troubleshooting-title">What went wrong?</h2>
+        <p>Jump to a specific symptom, then follow the checks in its full guide.</p>
+        <ul>{guides.filter((guide) => guide.troubleshooting).map((guide) => <li key={guide.slug}><Link href={`/guides/${guide.slug}/#troubleshooting`}>{guide.troubleshooting?.shortcut} →</Link></li>)}</ul>
+      </section>
+
       <nav className="guide-topic-nav shell" aria-label="Guide topics">{guideTopics.map((topic) => <a href={`#topic-${topic.toLowerCase().replaceAll(" ", "-")}`} key={topic}>{topic}</a>)}</nav>
       <div className="guide-index__topics shell">
         {guideTopics.map((topic) => (

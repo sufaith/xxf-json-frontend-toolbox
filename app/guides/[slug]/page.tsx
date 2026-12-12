@@ -39,8 +39,18 @@ export default async function GuidePage({ params }: Props) {
         <header className="article-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides/">Guides</Link><span>/</span><span>Article</span></nav><span className="article-topic">{guide.topic}</span><h1>{guide.title}</h1><p>{guide.description}</p><div className="article-meta"><span>{guide.readTime}</span><span>Updated {guide.updated}</span><Link href="/authors/sufaith/">By Sufaith</Link></div></header>
         <div className="article-body">
           {guide.summary && <aside className="article-summary" aria-label="Quick answer"><strong>Quick answer</strong><p>{guide.summary}</p></aside>}
-          <nav className="article-contents" aria-label="Article contents"><strong>In this guide</strong><ol>{guide.sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading}</a></li>)}</ol></nav>
+          <nav className="article-contents" aria-label="Article contents"><strong>In this guide</strong><ol>{guide.sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading}</a></li>)}{guide.troubleshooting && <li><a href="#troubleshooting">{guide.troubleshooting.heading}</a></li>}</ol></nav>
           {guide.sections.map((section) => <section id={`section-${guide.sections.indexOf(section) + 1}`} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.codeBlocks?.map((block) => <figure className="article-code" key={block.label}><figcaption>{block.label}</figcaption><pre><code>{block.code}</code></pre></figure>)}{section.toolLinks && <nav className="article-workflow-links" aria-label={`${section.heading} tools`}>{section.toolLinks.map((link) => <Link key={link.slug} href={`/tools/${link.slug}/`}>{link.label} →</Link>)}</nav>}{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}
+          {guide.troubleshooting && <section id="troubleshooting" className="article-troubleshooting" aria-labelledby="troubleshooting-title">
+            <h2 id="troubleshooting-title">{guide.troubleshooting.heading}</h2>
+            <p>Match the observed symptom, check the source and make one targeted change before trying again.</p>
+            {guide.troubleshooting.cases.map((item) => <div className="article-troubleshooting__case" key={item.symptom}>
+              <h3>{item.symptom}</h3>
+              <p><strong>Check first:</strong> {item.check}</p>
+              <p><strong>Next step:</strong> {item.action}</p>
+              <Link href={`/tools/${item.tool}/`}>{item.label} →</Link>
+            </div>)}
+          </section>}
           <section className="article-references"><span className="kicker">Primary references</span><h2>Read the specification</h2><div>{guide.references.map((reference) => <a href={reference.url} target="_blank" rel="noreferrer" key={reference.url}><span>{reference.publisher}</span><strong>{reference.title}</strong><b>↗</b></a>)}</div></section>
           <div className="article-tool-cta"><div><h3>Put the guide into practice</h3><p>Open the related browser tools and test the workflow with a synthetic sample</p></div><div className="article-tool-links">{relatedTools.map((tool) => tool && <Link className="primary-button" href={`/tools/${tool.slug}/`} key={tool.slug}>{tool.name} <span>↗</span></Link>)}</div></div>
           <nav className="article-related-guides" aria-label="Related guides"><h2>Continue reading</h2>{relatedGuides.map((item) => item && <Link key={item.slug} href={`/guides/${item.slug}/`}><strong>{item.title}</strong><span>{item.description}</span></Link>)}<Link href={`/guides/#topic-${guide.topic.toLowerCase().replaceAll(" ", "-")}`}>All {guide.topic} guides →</Link></nav>

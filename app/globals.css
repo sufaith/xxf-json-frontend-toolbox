@@ -1577,3 +1577,14 @@ button, select { cursor: pointer; }
 .home-task-routes p { color:var(--muted); line-height:1.6; }
 .home-task-routes a { display:block; margin-top:14px; line-height:1.5; text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:700px) { .home-task-routes { grid-template-columns:1fr; } }
+
+.article-troubleshooting__case { padding:24px 0; border-top:1px solid var(--line); }
+.article-troubleshooting__case h3 { margin:0 0 12px; font-size:22px; line-height:1.4; letter-spacing:-.025em; }
+.article-troubleshooting__case a { color:var(--violet); text-decoration:underline; text-underline-offset:3px; line-height:1.6; }
+.guide-troubleshooting-index { padding-block:32px; }
+.guide-troubleshooting-index h2 { font-size:32px; margin-block:12px; letter-spacing:-.04em; }
+.guide-troubleshooting-index > p { color:var(--muted); line-height:1.7; }
+.guide-troubleshooting-index ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 32px; padding:0; list-style:none; }
+.guide-troubleshooting-index li { padding:16px 0; border-bottom:1px solid var(--line); }
+.guide-troubleshooting-index a { display:block; line-height:1.6; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:700px) { .guide-troubleshooting-index ul { grid-template-columns:1fr; } }

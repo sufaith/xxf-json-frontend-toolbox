@@ -1,4 +1,5 @@
 import { taskGuides } from "./task-guides";
+import { guideTroubleshooting, type GuideTroubleshooting } from "./guide-troubleshooting";
 import { guideUpdates } from "./guide-updates";
 import { guideWorkflows, type GuideSection } from "./guide-workflows";
 
@@ -7,6 +8,7 @@ export type Guide = {
   title: string;
   summary?: string;
   relatedGuides?: string[];
+  troubleshooting?: GuideTroubleshooting;
   description: string;
   readTime: string;
   updated: string;
@@ -568,6 +570,15 @@ for (const guide of guides) {
   if (followUp) {
     guide.relatedGuides = [followUp, ...(guide.relatedGuides ?? [])];
     guide.updated = "2026-12-12";
+  }
+}
+
+for (const guide of guides) {
+  guide.troubleshooting = guideTroubleshooting[guide.slug];
+  if (guide.troubleshooting) {
+    guide.updated = "2026-12-12";
+    const words = [guide.summary ?? "", ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)]), guide.troubleshooting.heading, ...guide.troubleshooting.cases.flatMap((item) => [item.symptom, item.check, item.action])].join(" ").split(/\s+/).length;
+    guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
   }
 }
 

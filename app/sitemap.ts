@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "https://xxf.app/site-map/", lastModified, changeFrequency: "monthly", priority: 0.5 },
     { url: "https://xxf.app/editorial-policy/", lastModified, changeFrequency: "monthly", priority: 0.55 },
     { url: "https://xxf.app/authors/sufaith/", lastModified, changeFrequency: "monthly", priority: 0.55 },
-    { url: "https://xxf.app/updates/", lastModified, changeFrequency: "monthly", priority: 0.62 },
+    { url: "https://xxf.app/updates/", lastModified: new Date("2026-12-12T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.62 },
     ...["about", "contact", "privacy", "terms"].map((page) => ({ url: `https://xxf.app/${page}/`, lastModified, changeFrequency: "yearly" as const, priority: 0.35 })),
   ];
 }

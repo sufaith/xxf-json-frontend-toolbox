@@ -212,7 +212,7 @@ test("sixteen editorial guides include primary references and relevant tools", a
     assert.match(source, /aria-label="Article contents"/);
     assert.match(source, /class="article-code"/);
     const fresh = ['convert-mp4-to-m3u8-and-host-hls', 'combine-photos-side-by-side', 'read-qr-code-from-screenshot'];
-    const updated = [...fresh, 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
+    const updated = [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
     assert.ok(source.includes(`"datePublished":"${fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
@@ -606,5 +606,23 @@ test("every guide is directly discoverable from home and has contextual next ste
     assert.ok(!destinations.includes(slug), `${slug} does not recommend itself`);
     assert.ok(destinations.every((destination) => slugs.includes(destination)), `${slug} has no missing related guides`);
     assert.match(article, /class="article-workflow-links"/);
+  }
+});
+
+
+test("troubleshooting shortcuts resolve to visible checks with useful tool actions", async () => {
+  const hub = await html("guides/index.html");
+  const shortcuts = [...hub.matchAll(/href="(\/guides\/([^/]+)\/#troubleshooting)"/g)];
+  assert.equal(shortcuts.length, 6);
+  for (const [, , slug] of shortcuts) {
+    const source = await html(`guides/${slug}/index.html`);
+    assert.match(source, /href="#troubleshooting"/);
+    assert.match(source, /id="troubleshooting"/);
+    assert.equal((source.match(/class="article-troubleshooting__case"/g) ?? []).length, 3);
+    const section = source.split('id="troubleshooting"')[1].split('</section>')[0];
+    assert.equal((section.match(/href="\/tools\//g) ?? []).length, 3);
+    for (const [, tool] of section.matchAll(/href="\/tools\/([^/]+)\/"/g)) {
+      assert.ok((await html(`tools/${tool}/index.html`)).includes('WebApplication'));
+    }
   }
 });

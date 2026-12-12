@@ -48,6 +48,7 @@ const taskRoutes = [
     "text": "Create the playlist, host every segment and test the final URL.",
     "guide": "convert-mp4-to-m3u8-and-host-hls",
     "tool": "video-to-m3u8",
+    "guideLabel": "MP4 to M3U8 conversion and hosting guide",
     "label": "Convert a local video"
   },
   {
@@ -55,6 +56,7 @@ const taskRoutes = [
     "text": "Choose a layout, check crops and export a JPG or PNG.",
     "guide": "combine-photos-side-by-side",
     "tool": "photo-collage-maker",
+    "guideLabel": "Side-by-side photo and grid guide",
     "label": "Open Photo Collage Maker"
   },
   {
@@ -62,6 +64,7 @@ const taskRoutes = [
     "text": "Decode a saved screenshot and inspect its text without a camera.",
     "guide": "read-qr-code-from-screenshot",
     "tool": "qr-code-decoder",
+    "guideLabel": "Read a QR code from a screenshot",
     "label": "Open QR Code Decoder"
   }
 ];
@@ -161,7 +164,7 @@ export default function Home() {
 
       <section className="home-value-section shell" aria-labelledby="task-routes-title">
         <div className="section-heading"><div><span className="kicker">Choose your next step</span><h2 id="task-routes-title">Start with a task</h2></div></div>
-        <div className="home-task-routes">{taskRoutes.map((route) => <article key={route.guide}><h3>{route.title}</h3><p>{route.text}</p><Link href={`/guides/${route.guide}/`}>Read the step-by-step guide →</Link><Link href={`/tools/${route.tool}/`}>{route.label} →</Link></article>)}</div>
+        <div className="home-task-routes">{taskRoutes.map((route) => <article key={route.guide}><h3>{route.title}</h3><p>{route.text}</p><Link href={`/guides/${route.guide}/`}>{route.guideLabel} →</Link><Link href={`/tools/${route.tool}/`}>{route.label} →</Link></article>)}</div>
       </section>
 
       <section className="home-value-section shell" aria-labelledby="why-xxf-title">
