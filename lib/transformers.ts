@@ -386,8 +386,12 @@ export async function runTool(slug: string, input: string, options: TransformOpt
       return direction === 0 ? escapeHtml(input) : decodeHtml(input);
     case "jwt-decoder": {
       const segments = input.trim().split(".");
-      if (segments.length < 2) throw new Error("A JWT must contain a header and payload separated by periods.");
-      return JSON.stringify({ header: decodeJwtSegment(segments[0]), payload: decodeJwtSegment(segments[1]), signature: segments[2] || "" }, null, indent);
+      if (segments.length === 5) throw new Error("Encrypted JWE tokens have five segments. This tool cannot decrypt them.");
+      if (segments.length !== 3 || !segments[0] || !segments[1]) throw new Error("Paste a three-part JWT: header.payload.signature, without a Bearer prefix.");
+      const header = decodeJwtSegment(segments[0]);
+      const payload = decodeJwtSegment(segments[1]);
+      if (header === null || typeof header !== "object" || Array.isArray(header) || payload === null || typeof payload !== "object" || Array.isArray(payload)) throw new Error("JWT header and claims payload must be JSON objects.");
+      return JSON.stringify({ header, payload, signature: segments[2] }, null, indent);
     }
     case "unix-timestamp-converter":
       return timestampReport(input);

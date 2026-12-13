@@ -9,6 +9,17 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-13",
+    title: "Readable JWT time claims",
+    summary: "Added a local time-claim review to JWT Decoder while keeping signature verification explicitly separate.",
+    changes: [
+      "Show exp, nbf and iat as UTC dates with a comparison against the device clock at decode time",
+      "Explain missing, nonnumeric and out-of-range dates and allow the comparison to be refreshed",
+      "Reject encrypted five-part JWE input with a specific explanation",
+      "Updated the JWT guide with a reproducible fixed-clock example",
+    ],
+  },
+  {
     date: "2026-12-12",
     title: "Task guides and targeted troubleshooting",
     summary: "Connected practical guides to the tools and added symptom-based checks for common workflow failures.",

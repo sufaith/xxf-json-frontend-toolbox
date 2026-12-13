@@ -580,7 +580,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
         "heading": "Inspect JWT claims without treating them as verified identity",
         "paragraphs": [
           "Paste the token value without an HTTP Bearer prefix. The tool decodes the header and payload and displays the signature segment as text; it does not use that segment to verify the token.",
-          "Time claims such as exp, nbf and iat use NumericDate seconds. Inspect those values with the timestamp converter when debugging dates, then enforce the complete token validation policy in the receiving application."
+          "The time-claim cards show exp, nbf and iat as UTC dates and compare them with your device clock at decode time. Missing, nonnumeric and out-of-range claims are shown explicitly. Use Recheck time claims to refresh the comparison; no clock-skew allowance or signature verification is applied."
         ],
         "toolSlugs": [
           "unix-timestamp-converter",
@@ -592,7 +592,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       "A JSON Web Token usually contains a Base64URL-encoded header and payload plus a signature. Decoding exposes the readable claims for debugging, but it does not verify who created the token or whether its contents can be trusted.",
       "XXF decodes locally so the token is not sent to an inspection service. Even so, avoid copying live credentials unnecessarily and revoke any secret accidentally shared elsewhere.",
     ],
-    steps: ["Paste the complete three-part token", "Decode and inspect the algorithm, issuer, audience and time claims", "Verify the signature and claim rules in trusted server-side code before authorization"],
+    steps: ["Paste the complete three-part token", "Decode the header and payload, then inspect the exp, nbf and iat cards below the JSON", "Verify the signature and claim rules in trusted server-side code before authorization"],
     useCases: ["Debug an expired access token", "Check issuer and audience mismatches", "Inspect custom claims during an authentication integration"],
     notes: ["Decoded claims are untrusted until signature verification succeeds", "Expiration, not-before, issuer and audience checks are separate from cryptographic verification"],
     guideSlugs: ["debug-jwt-tokens-safely"],

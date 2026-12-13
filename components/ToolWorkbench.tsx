@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OutputViewer, type JsonValue } from "@/components/OutputViewer";
+import { JwtClaimsReview } from "@/components/JwtClaimsReview";
 import { runTool } from "@/lib/transformers";
 import { toolMap, tools } from "@/lib/tools";
 
@@ -15,6 +16,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const tool = toolMap.get(initialSlug) ?? tools[0];
   const [input, setInput] = useState(tool.sample);
   const [output, setOutput] = useState("");
+  const [jwtCheckedAt, setJwtCheckedAt] = useState<number | null>(null);
+  const [jwtError, setJwtError] = useState("");
   const [direction, setDirection] = useState(0);
   const [indent, setIndent] = useState(2);
   const [mobilePanel, setMobilePanel] = useState<"input" | "output">("input");
@@ -32,17 +35,23 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const execute = useCallback(async () => {
     if (!input.trim()) {
       setOutput("");
+      setJwtCheckedAt(null);
+      setJwtError("");
       setMessage("Add input to start converting.");
       return;
     }
     try {
       const result = await runTool(tool.slug, input, { direction, indent });
       setOutput(result);
+      if (tool.slug === "jwt-decoder") setJwtCheckedAt(Date.now());
+      setJwtError("");
       setIsMinified(tool.slug === "json-minifier");
       setCollapsedPaths(new Set());
       setMessage("Converted locally — nothing was uploaded.");
     } catch (error) {
       setOutput("");
+      setJwtCheckedAt(null);
+      if (tool.slug === "jwt-decoder") setJwtError(error instanceof Error ? error.message : "The token could not be decoded.");
       setMessage(error instanceof Error ? error.message : "Conversion failed.");
     }
   }, [direction, indent, input, tool.slug]);
@@ -161,7 +170,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   }
 
   return (
-    <section className={`workbench ${compact ? "workbench--compact" : ""}`} aria-label={`${tool.name} workspace`}>
+    <section className={`workbench ${compact ? "workbench--compact" : ""} ${tool.slug === "jwt-decoder" ? "workbench--jwt" : ""}`} aria-label={`${tool.name} workspace`}>
       <div className="mobile-editor-tabs" aria-label="Editor panel">
         <button type="button" className={mobilePanel === "input" ? "is-active" : ""} aria-pressed={mobilePanel === "input"} onClick={() => setMobilePanel("input")}>Input</button>
         <button type="button" className={mobilePanel === "output" ? "is-active" : ""} aria-pressed={mobilePanel === "output"} onClick={() => setMobilePanel("output")}>Output {output ? <span>●</span> : null}</button>
@@ -243,6 +252,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
         </div>
       </div>
 
+      {tool.slug === "jwt-decoder" && <JwtClaimsReview value={parsedOutput.isJson ? parsedOutput.value : null} checkedAt={jwtCheckedAt} error={jwtError} onRefresh={() => void execute()} />}
       <div id={`status-${tool.slug}`} className="sr-only" role="status" aria-live="polite">{message}</div>
     </section>
   );

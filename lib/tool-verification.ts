@@ -134,7 +134,7 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "jwt-decoder": {
     level: "Automated",
-    method: "Decode the included three-segment token and verify its header, claims and readable timestamps.",
+    method: "Decode the synthetic token, compare fixed-clock exp and nbf boundaries, and test missing, fractional, nonnumeric and out-of-range time claims.",
     invariant: "Only the Base64URL header and payload are interpreted; no verification success is claimed.",
     boundary: "Authorization requires signature, issuer, audience, algorithm and time validation with trusted keys.",
   },

@@ -102,7 +102,7 @@ test("all 31 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, slug === "qr-code-decoder" ? /Reviewed November 27, 2026/ : /Reviewed October 6, 2026/);
+    assert.match(source, slug === "jwt-decoder" ? /Reviewed December 13, 2026/ : slug === "qr-code-decoder" ? /Reviewed November 27, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 31 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, slug === "qr-code-decoder" ? /Checked 2026-11-27/ : /Checked 2026-10-06/);
+    assert.match(source, slug === "jwt-decoder" ? /Checked 2026-12-13/ : slug === "qr-code-decoder" ? /Checked 2026-11-27/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -212,7 +212,7 @@ test("sixteen editorial guides include primary references and relevant tools", a
     assert.match(source, /aria-label="Article contents"/);
     assert.match(source, /class="article-code"/);
     const fresh = ['convert-mp4-to-m3u8-and-host-hls', 'combine-photos-side-by-side', 'read-qr-code-from-screenshot'];
-    const updated = [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
+    const updated = slug === 'debug-jwt-tokens-safely' ? '2026-12-13' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
     assert.ok(source.includes(`"datePublished":"${fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
@@ -625,4 +625,14 @@ test("troubleshooting shortcuts resolve to visible checks with useful tool actio
       assert.ok((await html(`tools/${tool}/index.html`)).includes('WebApplication'));
     }
   }
+});
+
+
+test("JWT page exposes time-claim guidance and never claims signature verification", async () => {
+  const source = await html("tools/jwt-decoder/index.html");
+  assert.match(source, /JWT Decoder Online — Header, Payload &amp; Expiry/);
+  assert.match(source, /JWT expiry and time claims/);
+  assert.match(source, /Signature not verified/);
+  assert.match(source, /no clock-skew allowance/);
+  assert.match(source, /Decode a token to inspect its time claims/);
 });

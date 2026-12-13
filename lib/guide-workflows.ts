@@ -136,6 +136,15 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       ],
       bullets: ["Keep real bearer tokens out of bug reports", "Treat every displayed claim as untrusted", "Verify signatures in the consuming application", "Check issuer, audience and time constraints after verification"],
     },
+    {
+      heading: "Check exp, nbf and iat without assuming validity",
+      paragraphs: [
+        "The JWT Decoder now shows a UTC date for each NumericDate time claim. At an exp value equal to the reference clock, the expiry has passed; at an nbf value equal to that clock, the not-before time has passed. The example below fixes the reference time so these comparisons can be reproduced without depending on the current date.",
+        "The cards use the device clock when decoding, with no clock-skew allowance. Recheck time claims to update the comparison. A missing claim, a numeric string and a value outside the supported date display range each receive a separate explanation. These checks neither verify the signature nor decide the application's issuer, audience or claim policy.",
+      ],
+      codeBlocks: [{ label: "Synthetic time-claim boundary example · fixed reference clock", code: 'Reference clock (Unix seconds): 1767225600\nexp: 1767225600 → Expiry has passed\nnbf: 1767225600 → Not-before time has passed\niat: 1767225599 → Issued-at time has passed' }],
+      toolLinks: [{ slug: "jwt-decoder", label: "Decode JWT time claims locally" }],
+    },
   ],
   "map-json-and-xml-without-losing-meaning": [
     {
