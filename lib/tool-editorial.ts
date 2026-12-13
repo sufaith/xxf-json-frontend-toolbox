@@ -1,6 +1,7 @@
 export type ToolEditorial = {
   overview: string[];
-  sections?: Array<{ heading: string; paragraphs: string[]; toolSlugs: string[] }>;
+  sections?: Array<{ id?: string; heading: string; paragraphs: string[]; toolSlugs: string[]; codeBlocks?: Array<{ label: string; code: string }> }>;
+  references?: Array<{ title: string; publisher: string; url: string }>;
   steps: string[];
   useCases: string[];
   notes: string[];
@@ -11,26 +12,50 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "qr-code-decoder": {
     sections: [
       {
-        "heading": "Read a QR code from a screenshot or saved picture",
-        "paragraphs": [
-          "Choose the original image when possible. If the code is inside a larger screenshot, crop around it while retaining the blank border. Copy an image to the clipboard and paste with Ctrl+V or Command+V, or drop a saved file into the panel.",
-          "The result is text. A website address, Wi-Fi configuration or plain-text message stays visible for review; decoding does not open a link or connect your device to a network."
-        ],
-        "toolSlugs": [
-          "url-parser"
-        ]
+            "id": "decode-qr-image",
+            "heading": "Decode a QR code from an image or screenshot",
+            "paragraphs": [
+                  "Save the original picture or take a screenshot, then choose, drop or paste it into the image panel. Keep the complete code and the blank border around it. A screenshot on the same device works without a camera or a second phone.",
+                  "Use the included sample to try the workflow: its decoded text is https://xxf.app/. Results stay as text for review; the decoder does not open links or verify who owns a destination."
+            ],
+            "toolSlugs": [
+                  "url-parser"
+            ]
       },
       {
-        "heading": "Check the result before following a decoded link",
-        "paragraphs": [
-          "Decoding shows what a QR code contains; it does not verify the destination or its owner. Look at the hostname before using a recovered address, especially when the image came from an unfamiliar message.",
-          "If the address contains an encoded return URL or campaign parameters, inspect those parts in the URL Parser. Keep credential-bearing or private links out of the server-side Redirect Checker."
-        ],
-        "toolSlugs": [
-          "url-parser"
-        ]
+            "id": "decode-wifi-qr",
+            "heading": "Decode a Wi-Fi QR code from a saved image",
+            "paragraphs": [
+                  "A Wi-Fi QR code can contain a network name and password as readable configuration text. Decode its image to inspect the payload locally. In the example below, T is the authentication type, S is the network name and P is the password.",
+                  "This reads information already stored in the QR code. It does not decrypt a protected network, recover an absent password or connect your device. Treat the result as sensitive when sharing screenshots or copied text."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Synthetic Wi-Fi payload · example network only",
+                        "code": "WIFI:T:WPA;S:Example;P:pass123;;"
+                  }
+            ]
+      },
+      {
+            "id": "fix-qr-decoding",
+            "heading": "Fix a QR image that will not decode",
+            "paragraphs": [
+                  "Try a sharper original instead of a compressed thumbnail. Crop unrelated content while retaining the quiet border, and use an image containing one complete QR code. Cropping cannot repair missing or blurred modules.",
+                  "Choose PNG, JPEG, WebP, GIF or BMP under 20 MB and at most 40 million pixels. Animated files use the initial frame. This tool returns one QR code; it does not read other barcode formats. Inspect the hostname before using a recovered link."
+            ],
+            "toolSlugs": [
+                  "url-parser"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Wi-Fi network configuration in QR codes",
+            "publisher": "ZXing",
+            "url": "https://github.com/zxing/zxing/wiki/Barcode-Contents#wi-fi-network-config-android-ios-11"
+      }
+],
     overview: [
       "A QR code can hold a URL, plain text, Wi-Fi configuration or another short payload. Decode a saved image to inspect that content before using it in another application.",
       "XXF reads the image locally in your browser and shows the decoded payload as text. Choose a file, drop a screenshot or paste a copied image; no account or camera permission is required.",
@@ -79,24 +104,48 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "redirect-checker": {
     sections: [
       {
-        "heading": "Check HTTP-to-HTTPS and www redirects",
-        "paragraphs": [
-          "Test the old public URL as well as the final canonical URL. For example, compare an HTTP address with its HTTPS destination to find an extra hostname hop or a redirect back to the original URL.",
-          "Review the status code at each hop, not only the final destination. A permanent move commonly uses 301 or 308; temporary routing commonly uses 302 or 307. The correct choice depends on the intended behavior."
-        ],
-        "toolSlugs": []
+            "id": "check-301",
+            "heading": "Check a 301 redirect and the final URL",
+            "paragraphs": [
+                  "Enter the old public URL, including http:// or https://, and run the check. Inspect the first status code and each following address. A 301 reports a permanent move; confirm that the final URL is the intended replacement page.",
+                  "The illustrative chain below has one redirect followed by a successful response. A final 200 alone does not establish that the content is correct. Compare HTTP and HTTPS, www and non-www, and old and new paths when reviewing a migration."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Illustrative chain · not a live network result",
+                        "code": "https://example.com/old-page\n  301 → https://example.com/new-page\nhttps://example.com/new-page\n  200"
+                  }
+            ]
       },
       {
-        "heading": "Compare desktop and mobile redirect chains",
-        "paragraphs": [
-          "Repeat the same public URL with the supplied desktop and mobile user-agent profiles. A changed chain can reveal user-agent-dependent routing, but it is not a full simulation of a physical phone or its network location.",
-          "A final 200 response alone does not prove that the destination is the intended page. Inspect its address and content in a browser before changing a server rule. Use the URL Parser to examine long query strings locally."
-        ],
-        "toolSlugs": [
-          "url-parser"
-        ]
+            "id": "check-redirect-chain",
+            "heading": "Trace redirect chains, temporary redirects and loops",
+            "paragraphs": [
+                  "Read every hop instead of looking only at the final destination. Repeated URLs can indicate a loop; an unnecessary intermediate hostname or old path can add a hop. Confirm the intended routing before removing a redirect.",
+                  "301 and 308 indicate permanent redirects, while 302 and 307 indicate temporary redirects. This checker follows HTTP requests with GET, so its results cannot confirm how a server handles a redirected POST request. JavaScript navigation and HTML meta refresh require a browser check."
+            ],
+            "toolSlugs": []
+      },
+      {
+            "id": "compare-redirect-clients",
+            "heading": "Compare desktop and mobile redirect chains",
+            "paragraphs": [
+                  "Repeat the same public URL with the available desktop and mobile user-agent profiles. Different chains can reveal routing based on the user agent. This is not a complete simulation of a phone, crawler or network location.",
+                  "Cookies, login state, location and browser-side code can change the result. Use public URLs without credentials or access tokens; private and local-network targets are blocked. To inspect parameters without requesting a destination, use the local URL Parser."
+            ],
+            "toolSlugs": [
+                  "url-parser"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "301 Moved Permanently",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301"
+      }
+],
     overview: [
       "Redirect problems often hide behind a final page that appears normal. A chain may include temporary redirects, an unnecessary www hop, a mobile-only destination or a loop that search crawlers and browsers handle differently.",
       "The checker requests the address through XXF's restricted redirect endpoint and records each HTTP hop. The desktop and mobile user-agent choices help expose routing rules that depend on the requesting browser.",
@@ -502,17 +551,64 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "url-encoder-decoder": {
     sections: [
       {
-        "heading": "Encode values before adding them to a query string",
-        "paragraphs": [
-          "Use Encode for an individual query value or path component, including spaces and Unicode text. Keep the surrounding URL structure outside the input so its separators remain meaningful.",
-          "Decode one layer at a time. Malformed percent sequences or invalid encoded UTF-8 can raise an error. Repeatedly decoding an already decoded value can change an embedded address or parameter unexpectedly."
-        ],
-        "toolSlugs": [
-          "url-parser",
-          "base64-encoder-decoder"
-        ]
+            "id": "encode-url-value",
+            "heading": "URL-encode spaces, symbols and UTF-8 text",
+            "paragraphs": [
+                  "Choose Encode and paste one query value or path segment. A space becomes %20, a literal plus becomes %2B and an ampersand becomes %26. Unicode characters are represented as percent-encoded UTF-8 bytes.",
+                  "Keep the scheme, hostname and URL separators outside the input. Encoding an entire address also encodes its structural characters. Use the URL Parser to inspect a complete URL and its individual parameters."
+            ],
+            "toolSlugs": [
+                  "url-parser"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input · Encode",
+                        "code": "A B+C&上海"
+                  },
+                  {
+                        "label": "Expected encoded component",
+                        "code": "A%20B%2BC%26%E4%B8%8A%E6%B5%B7"
+                  }
+            ]
+      },
+      {
+            "id": "decode-percent-encoding",
+            "heading": "Decode percent encoding without changing literal plus signs",
+            "paragraphs": [
+                  "Choose Decode to reverse one layer of valid percent encoding. The example returns a space from %20 and a literal plus from %2B. A plus sign already present in the input remains a plus.",
+                  "Form-style query decoding treats + as a space, which is a different convention. If you are inspecting a complete query string from a form or campaign link, use the URL Parser rather than replacing every plus sign by hand."
+            ],
+            "toolSlugs": [
+                  "url-parser"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input · Decode",
+                        "code": "hello%20world%2Bone"
+                  },
+                  {
+                        "label": "Expected decoded text",
+                        "code": "hello world+one"
+                  }
+            ]
+      },
+      {
+            "id": "fix-url-decoding-errors",
+            "heading": "Fix malformed percent encoding and double-encoded values",
+            "paragraphs": [
+                  "An incomplete escape or invalid UTF-8 sequence cannot be decoded. For example, %E0%A4%A is malformed. Restore the complete original component rather than dropping percent signs or silently discarding bytes. The workspace shows an error and clears the previous output.",
+                  "Decode only the number of layers your application expects. Decoding %2520 once produces the literal text %20; decoding it a second time produces a space. Repeated decoding can change a nested address or a value that intentionally contains percent text."
+            ],
+            "toolSlugs": []
       }
-    ],
+],
+    references: [
+      {
+            "title": "decodeURIComponent()",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/decodeURIComponent"
+      }
+],
     overview: [
       "Percent encoding protects reserved characters when text becomes one component of a URL. This tool applies component encoding, which is appropriate for a query value or path segment rather than an entire address.",
       "Unicode text is converted safely, and decoding reverses valid percent sequences. Keeping the scheme, host and structural separators outside the input avoids encoding characters that define the URL itself.",

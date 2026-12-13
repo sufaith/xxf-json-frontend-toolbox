@@ -1604,3 +1604,11 @@ button, select { cursor: pointer; }
 .jwt-claims-review__refresh button { border:1px solid var(--ink); border-radius:8px; background:white; padding:9px 13px; font-weight:600; }
 .tool-page-workbench .workbench--jwt .editor-panel textarea, .tool-page-workbench .workbench--jwt .output-viewer { height:clamp(300px,45svh,720px); }
 @media(max-width:700px) { .jwt-claims-review { padding:18px; } .jwt-claims-review dl { grid-template-columns:1fr; } }
+
+.tool-task-links { margin: 1.25rem 0; padding: .75rem 1rem; border: 1px solid #d9e3e8; border-radius: 12px; background: #f5f9fa; }
+.tool-task-links ul { margin: 0; padding-left: 1.2rem; }
+.tool-task-links li + li { margin-top: .5rem; }
+.tool-intent-example { margin: 1rem 0; min-width: 0; }
+.tool-intent-example figcaption { font-size: .85rem; color: #536573; margin-bottom: .4rem; }
+.tool-intent-example pre { max-width: 100%; overflow-x: auto; white-space: pre; padding: 1rem; border-radius: 10px; background: #f1f5f7; }
+.workbench__error { margin: .5rem 0 1rem; padding: .8rem 1rem; border: 1px solid #efb5ad; border-radius: 10px; color: #9a2b21; background: #fff2ef; }

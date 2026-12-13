@@ -102,7 +102,7 @@ test("all 31 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, slug === "jwt-decoder" ? /Reviewed December 13, 2026/ : slug === "qr-code-decoder" ? /Reviewed November 27, 2026/ : /Reviewed October 6, 2026/);
+    assert.match(source, ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 31 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, slug === "jwt-decoder" ? /Checked 2026-12-13/ : slug === "qr-code-decoder" ? /Checked 2026-11-27/ : /Checked 2026-10-06/);
+    assert.match(source, ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -635,4 +635,16 @@ test("JWT page exposes time-claim guidance and never claims signature verificati
   assert.match(source, /Signature not verified/);
   assert.match(source, /no clock-skew allowance/);
   assert.match(source, /Decode a token to inspect its time claims/);
+});
+
+test('common task shortcuts resolve to concrete examples on low-click tool pages', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const slug of ['redirect-checker', 'qr-code-decoder', 'url-encoder-decoder']) {
+    const source = await readFile(new URL(`../out/tools/${slug}/index.html`, import.meta.url), 'utf8');
+    for (const section of toolEditorial[slug].sections) {
+      assert.ok(source.includes(`href="#${section.id}"`), `${slug}: task link`);
+      assert.equal(source.split(`id="${section.id}"`).length - 1, 1, `${slug}: unique task target`);
+    }
+    assert.match(source, /Content updated <time dateTime="2026-12-13"/);
+  }
 });

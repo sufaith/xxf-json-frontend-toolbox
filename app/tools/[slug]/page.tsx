@@ -67,11 +67,12 @@ export default async function ToolPage({ params }: Props) {
   if (!verification) notFound();
   const related = getRelatedTools(tool);
   const relatedGuides = editorial.guideSlugs.map((guideSlug) => guideMap.get(guideSlug)).filter((guide): guide is Guide => Boolean(guide));
-  const references = Array.from(new Map(relatedGuides.flatMap((guide) => guide.references).map((reference) => [reference.url, reference])).values()).slice(0, 4);
+  const references = Array.from(new Map([...(editorial.references ?? []), ...relatedGuides.flatMap((guide) => guide.references)].map((reference) => [reference.url, reference])).values()).slice(0, 4);
   const shouldLoadAds = !mediaWorkbenchSlugs.has(tool.slug);
   const isQrDecoder = tool.kind === "qr-code-decoder";
-  const reviewedDate = tool.slug === "jwt-decoder" ? "2026-12-13" : isQrDecoder ? "2026-11-27" : "2026-10-06";
-  const reviewedLabel = tool.slug === "jwt-decoder" ? "December 13, 2026" : isQrDecoder ? "November 27, 2026" : "October 6, 2026";
+  const reviewedToday = ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder"].includes(tool.slug);
+  const reviewedDate = reviewedToday ? "2026-12-13" : "2026-10-06";
+  const reviewedLabel = reviewedToday ? "December 13, 2026" : "October 6, 2026";
   const isPhotoCollage = tool.slug === "photo-collage-maker";
   const isImageCompressor = tool.slug === "image-compressor";
   const isUrlParser = tool.kind === "url-parser";
@@ -99,7 +100,7 @@ export default async function ToolPage({ params }: Props) {
         author: { "@id": "https://xxf.app/authors/sufaith/#person" },
         reviewedBy: { "@id": organizationId },
         citation: references.map((reference) => reference.url),
-        datePublished: isQrDecoder ? reviewedDate : "2026-08-02",
+        datePublished: isQrDecoder ? "2026-11-27" : "2026-08-02",
         lastReviewed: reviewedDate,
         publishingPrinciples: "https://xxf.app/editorial-policy/",
         dateModified: tool.contentUpdated ?? reviewedDate,
@@ -195,6 +196,7 @@ export default async function ToolPage({ params }: Props) {
           <nav className="tool-breadcrumbs" aria-label="Breadcrumb"><Link href="/">All tools</Link><span>/</span><span>{tool.category}</span><span>/</span><span>{tool.name}</span></nav>
           <span className="kicker">Practical guide</span>
           <h2 id="tool-guide-title">How to use {tool.name}</h2>
+          {editorial.sections?.some((section) => section.id) && <nav className="tool-task-links" aria-label="Common tasks"><ul>{editorial.sections.filter((section) => section.id).map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>)}</ul></nav>}
           {editorial.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
 
           <h3>A reliable workflow</h3>
@@ -223,9 +225,10 @@ export default async function ToolPage({ params }: Props) {
           </ul>
 
           {editorial.sections?.map((section) => (
-            <section key={section.heading} aria-label={section.heading}>
+            <section key={section.heading} id={section.id} aria-label={section.heading}>
               <h3>{section.heading}</h3>
               {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {section.codeBlocks?.map((block) => <figure className="tool-intent-example" key={block.label}><figcaption>{block.label}</figcaption><pre><code>{block.code}</code></pre></figure>)}
               {section.toolSlugs.length > 0 && <p>Continue with: {section.toolSlugs.map((slug, index) => {
                 const linkedTool = toolMap.get(slug);
                 return linkedTool ? <span key={slug}>{index > 0 && " · "}<Link href={`/tools/${slug}/`}>{linkedTool.name}</Link></span> : null;

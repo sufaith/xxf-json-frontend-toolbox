@@ -69,3 +69,15 @@ test('documented limitations remain accurate for current converters', async () =
   assert.equal(uuid.split('\n').length, 2);
   for(const value of uuid.split('\n')) assert.match(value,/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
 });
+
+test('URL task examples reproduce percent encoding and decoding boundaries', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const sections = toolEditorial['url-encoder-decoder'].sections;
+  for (const [id, direction] of [['encode-url-value', 0], ['decode-percent-encoding', 1]]) {
+    const [input, expected] = sections.find(section => section.id === id).codeBlocks;
+    assert.equal(await runTool('url-encoder-decoder', input.code, { direction }), expected.code);
+  }
+  assert.equal(await runTool('url-encoder-decoder', 'a+b%2Bc', { direction: 1 }), 'a+b+c');
+  assert.equal(await runTool('url-encoder-decoder', '%2520', { direction: 1 }), '%20');
+  await assert.rejects(runTool('url-encoder-decoder', '%E0%A4%A', { direction: 1 }), URIError);
+});

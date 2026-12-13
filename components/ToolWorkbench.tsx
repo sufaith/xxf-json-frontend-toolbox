@@ -17,7 +17,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const [input, setInput] = useState(tool.sample);
   const [output, setOutput] = useState("");
   const [jwtCheckedAt, setJwtCheckedAt] = useState<number | null>(null);
-  const [jwtError, setJwtError] = useState("");
+  const [conversionError, setConversionError] = useState("");
   const [direction, setDirection] = useState(0);
   const [indent, setIndent] = useState(2);
   const [mobilePanel, setMobilePanel] = useState<"input" | "output">("input");
@@ -36,7 +36,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
     if (!input.trim()) {
       setOutput("");
       setJwtCheckedAt(null);
-      setJwtError("");
+      setConversionError("");
       setMessage("Add input to start converting.");
       return;
     }
@@ -44,14 +44,14 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       const result = await runTool(tool.slug, input, { direction, indent });
       setOutput(result);
       if (tool.slug === "jwt-decoder") setJwtCheckedAt(Date.now());
-      setJwtError("");
+      setConversionError("");
       setIsMinified(tool.slug === "json-minifier");
       setCollapsedPaths(new Set());
       setMessage("Converted locally — nothing was uploaded.");
     } catch (error) {
       setOutput("");
       setJwtCheckedAt(null);
-      if (tool.slug === "jwt-decoder") setJwtError(error instanceof Error ? error.message : "The token could not be decoded.");
+      setConversionError(error instanceof Error ? error.message : "Conversion failed.");
       setMessage(error instanceof Error ? error.message : "Conversion failed.");
     }
   }, [direction, indent, input, tool.slug]);
@@ -176,6 +176,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
         <button type="button" className={mobilePanel === "output" ? "is-active" : ""} aria-pressed={mobilePanel === "output"} onClick={() => setMobilePanel("output")}>Output {output ? <span>●</span> : null}</button>
       </div>
 
+      {tool.slug === "url-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Could not convert this value: {conversionError}. Check for incomplete percent escapes or invalid UTF-8 and restore the original input.</p>}
+
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
           <div className="editor-panel__head">
@@ -252,7 +254,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
         </div>
       </div>
 
-      {tool.slug === "jwt-decoder" && <JwtClaimsReview value={parsedOutput.isJson ? parsedOutput.value : null} checkedAt={jwtCheckedAt} error={jwtError} onRefresh={() => void execute()} />}
+      {tool.slug === "jwt-decoder" && <JwtClaimsReview value={parsedOutput.isJson ? parsedOutput.value : null} checkedAt={jwtCheckedAt} error={conversionError} onRefresh={() => void execute()} />}
       <div id={`status-${tool.slug}`} className="sr-only" role="status" aria-live="polite">{message}</div>
     </section>
   );

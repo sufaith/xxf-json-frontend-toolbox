@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-13",
+    title: "Redirect, QR image and URL encoding task examples",
+    summary: "Expanded three tool guides around specific tasks and made URL decoding errors visible in the workspace.",
+    changes: [
+      "Added examples for 301 checks, redirect chains and desktop/mobile comparisons",
+      "Explained screenshot and Wi-Fi QR decoding with a synthetic configuration payload",
+      "Added reproducible UTF-8 and percent-decoding examples, including plus signs and malformed input",
+      "Linked common tasks directly to their explanations and refreshed page titles and descriptions",
+    ],
+  },
+  {
+    date: "2026-12-13",
     title: "Readable JWT time claims",
     summary: "Added a local time-claim review to JWT Decoder while keeping signature verification explicitly separate.",
     changes: [

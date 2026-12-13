@@ -105,7 +105,7 @@ export function QrCodeDecoderWorkbench() {
   return (
     <section className="utility-workbench qr-workbench" aria-label="QR Code Decoder workspace">
       <header className="utility-workbench__hero">
-        <div><h1>QR Code Decoder</h1><p>Read a QR code from an image or screenshot. Your image stays in this browser.</p></div>
+        <div><h1>QR Code Decoder</h1><p>Read links, text and Wi-Fi QR payloads from an image or screenshot. Your image stays in this browser.</p></div>
         <div className="utility-workbench__hero-actions">
           <button type="button" className="ghost-button" onClick={() => void loadSample()}>Use sample</button>
           <button type="button" className="ghost-button" onClick={clear}>Clear</button>
