@@ -70,7 +70,7 @@ export default async function ToolPage({ params }: Props) {
   const references = Array.from(new Map([...(editorial.references ?? []), ...relatedGuides.flatMap((guide) => guide.references)].map((reference) => [reference.url, reference])).values()).slice(0, 4);
   const shouldLoadAds = !mediaWorkbenchSlugs.has(tool.slug);
   const isQrDecoder = tool.kind === "qr-code-decoder";
-  const reviewedToday = ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder"].includes(tool.slug);
+  const reviewedToday = ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json"].includes(tool.slug);
   const reviewedDate = reviewedToday ? "2026-12-13" : "2026-10-06";
   const reviewedLabel = reviewedToday ? "December 13, 2026" : "October 6, 2026";
   const isPhotoCollage = tool.slug === "photo-collage-maker";

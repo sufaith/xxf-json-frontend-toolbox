@@ -81,3 +81,28 @@ test('URL task examples reproduce percent encoding and decoding boundaries', asy
   assert.equal(await runTool('url-encoder-decoder', '%2520', { direction: 1 }), '%20');
   await assert.rejects(runTool('url-encoder-decoder', '%E0%A4%A', { direction: 1 }), URIError);
 });
+
+test('CSV export and HTML escaping examples preserve documented text values', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const section of toolEditorial['csv-to-json'].sections.filter(section => section.codeBlocks)) {
+    const [input, expected] = section.codeBlocks;
+    assert.equal(await runTool('csv-to-json', input.code), expected.code, section.id);
+  }
+  const [input, expected] = toolEditorial['html-entities'].sections.find(section => section.id === 'encode-html-text').codeBlocks;
+  assert.equal(await runTool('html-entities', input.code), expected.code);
+  await assert.rejects(runTool('csv-to-json', 'a,b\n1,2,3'), /fields/i);
+});
+
+test('JSON validator examples distinguish syntax errors from valid value types', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const sections = toolEditorial['json-validator'].sections;
+  const [invalid, corrected] = sections.find(section => section.id === 'fix-json-syntax').codeBlocks;
+  await assert.rejects(runTool('json-validator', invalid.code));
+  assert.match(await runTool('json-validator', corrected.code), /Valid JSON/);
+  const [input, expected] = sections.find(section => section.id === 'validate-json-arrays').codeBlocks;
+  assert.equal(await runTool('json-validator', input.code), expected.code);
+  assert.match(await runTool('json-validator', '{"age":"twenty"}'), /Valid JSON/);
+  for (const invalid of ['{"a":1}{"a":2}', "{'a':1}", '{"a":/* comment */1}']) {
+    await assert.rejects(runTool('json-validator', invalid));
+  }
+});

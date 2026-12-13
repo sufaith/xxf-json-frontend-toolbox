@@ -178,6 +178,9 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
 
       {tool.slug === "url-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Could not convert this value: {conversionError}. Check for incomplete percent escapes or invalid UTF-8 and restore the original input.</p>}
 
+      {tool.slug === "json-validator" && conversionError && <p className="workbench__error" role="alert">Invalid JSON: {conversionError}. Fix the first syntax error and validate again.</p>}
+      {tool.slug === "csv-to-json" && conversionError && <p className="workbench__error" role="alert">Could not parse this CSV: {conversionError}. Check the header row, quoted fields and number of columns.</p>}
+
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
           <div className="editor-panel__head">

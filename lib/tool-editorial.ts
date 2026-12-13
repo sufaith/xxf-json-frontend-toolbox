@@ -182,25 +182,63 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-validator": {
     sections: [
       {
-            "heading": "Fix the first JSON syntax error first",
+            "id": "fix-json-syntax",
+            "heading": "Find and fix the first JSON syntax error",
             "paragraphs": [
-                  "Check for missing commas, unmatched braces or brackets, single-quoted strings and unescaped quotation marks. The browser parser reports where it stopped; the cause can appear just before that position.",
-                  "When the parser supplies a character position, XXF estimates a line and column. Fix that error and validate again before investigating another location. It does not automatically repair invalid input."
+                  "Paste the exact JSON text. Check for missing commas, unmatched braces, unescaped quotation marks, comments and single-quoted keys. The parser reports where it stopped; the cause may be just before that location.",
+                  "The first example fails because the final property has a trailing comma. Remove it, then validate again. Parser wording varies by browser; XXF estimates line and column when the parser supplies a character position. It does not automatically repair the input."
             ],
             "toolSlugs": [
                   "json-formatter"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Invalid JSON · trailing comma",
+                        "code": "{\"ready\":true,}"
+                  },
+                  {
+                        "label": "Corrected JSON",
+                        "code": "{\"ready\":true}"
+                  }
             ]
       },
       {
-            "heading": "Syntax validation and schema validation",
+            "id": "validate-json-arrays",
+            "heading": "Validate a JSON array and inspect its structure",
             "paragraphs": [
-                  "A JSON value can be syntactically valid while containing the wrong fields or types. After syntax passes, compare the root type and structure with the contract expected by the receiving application.",
-                  "Generate a JSON Schema or Zod draft from a representative sample when defining that contract. Review required fields and constraints, then validate real data with an appropriate runtime validator."
+                  "A complete JSON value can be an object, array, string, number, boolean or null. This validator checks syntax rather than requiring an object at the root. Two separate objects pasted one after another are not one valid document; wrap related records in an array when appropriate.",
+                  "After parsing succeeds, inspect the report for the root type, maximum depth and value counts. In this example the root array is depth zero and each element is depth one. These counts describe the parsed structure, not an API contract."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input · valid JSON array",
+                        "code": "[\"Ada\",null,2]"
+                  },
+                  {
+                        "label": "Expected validation report",
+                        "code": "✓ Valid JSON\n\nRoot type: array\nMaximum depth: 1\nObjects: 0\nArrays: 1\nStrings: 1\nNumbers: 1\nBooleans: 0\nNull values: 1"
+                  }
+            ]
+      },
+      {
+            "id": "json-syntax-vs-schema",
+            "heading": "Separate JSON syntax checking from schema validation",
+            "paragraphs": [
+                  "A green syntax report means the complete text can be parsed. It does not establish that a required field exists, a number is within range or a string has the format expected by your application. For example, {\"age\":\"twenty\"} is valid JSON even when an API requires a numeric age.",
+                  "Start with syntax, then apply a reviewed schema and application rules. The JSON Schema and Zod generators can draft a contract from a representative sample; their output needs review and a runtime validator before it can check real payloads."
             ],
             "toolSlugs": [
                   "json-to-json-schema",
                   "json-to-zod"
             ]
+      }
+],
+    references: [
+      {
+            "title": "JSON.parse syntax errors and examples",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/JSON_bad_parse"
       }
 ],
     overview: [
@@ -427,27 +465,67 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "csv-to-json": {
     sections: [
       {
-        "heading": "Prepare a CSV header row before converting",
-        "paragraphs": [
-          "Start with one header row followed by data rows. For example, name,role followed by Ada,Engineer becomes an object with name and role properties. Make header names unique so the output has unambiguous fields.",
-          "Quoted commas, escaped quotes and quoted line breaks belong inside a cell. Avoid manually splitting rows on commas; let the CSV parser handle the delimiters and inspect any reported parsing error."
-        ],
-        "toolSlugs": [
-          "json-formatter"
-        ]
+            "id": "harvest-csv-to-json",
+            "heading": "Convert a Harvest CSV export to JSON",
+            "paragraphs": [
+                  "Export an available time report as CSV from Harvest, then open the CSV as UTF-8 text and paste its header row and data here. XXF converts the supplied CSV; it does not connect to a Harvest account or call its API. Check the export options available for your account and report.",
+                  "The synthetic time-entry example below illustrates the conversion rather than promising a fixed Harvest export layout. Your actual column names become JSON property names. Hours remain strings, including decimal formatting, until your application explicitly converts them."
+            ],
+            "toolSlugs": [
+                  "json-validator"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Synthetic CSV · illustrative columns",
+                        "code": "Project,Hours,Notes\nDemo,1.50,\"Review, edits\""
+                  },
+                  {
+                        "label": "Expected JSON array",
+                        "code": "[\n  {\n    \"Project\": \"Demo\",\n    \"Hours\": \"1.50\",\n    \"Notes\": \"Review, edits\"\n  }\n]"
+                  }
+            ]
       },
       {
-        "heading": "Keep CSV strings distinct from application types",
-        "paragraphs": [
-          "CSV does not carry a universal type schema. A cell containing 00123 remains a string here, which can protect an identifier from losing its leading zeros. Convert a field to a number only when its meaning requires it.",
-          "After conversion, check the record count and a few rows containing empty or quoted values. Validate field requirements in your application before importing the result into a database or API."
-        ],
-        "toolSlugs": [
-          "json-validator",
-          "json-to-csv"
-        ]
+            "id": "csv-quotes-and-line-breaks",
+            "heading": "Preserve quoted commas, line breaks and leading zeros",
+            "paragraphs": [
+                  "CSV fields containing commas or line breaks must be quoted. A literal quote inside a quoted field is doubled. Let the parser handle those rules instead of splitting each line on commas yourself.",
+                  "This example preserves the identifier 00123 as a string and a line break inside the note. Blank rows are skipped, while empty cells are retained. Check a few rows with quoted, empty and multiline cells before importing the JSON elsewhere."
+            ],
+            "toolSlugs": [
+                  "json-formatter"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input CSV · one record with a multiline cell",
+                        "code": "id,note\n00123,\"Line 1\nLine 2\""
+                  },
+                  {
+                        "label": "Expected JSON array",
+                        "code": "[\n  {\n    \"id\": \"00123\",\n    \"note\": \"Line 1\\nLine 2\"\n  }\n]"
+                  }
+            ]
+      },
+      {
+            "id": "fix-csv-import",
+            "heading": "Check CSV headers, row widths and output types",
+            "paragraphs": [
+                  "Use a first row of nonempty, unique headers and keep each record aligned with those columns. A title above the table, a missing quote or an extra delimiter can change the interpretation. The workspace displays parsing errors and clears the previous result so an old conversion is not mistaken for the current input.",
+                  "CSV cells remain strings here, including true, dates and numeric-looking values. JSON syntax validation will not enforce the types needed by an API. Export an Excel workbook as CSV first; XLSX binary data is not accepted by this text converter."
+            ],
+            "toolSlugs": [
+                  "json-validator",
+                  "json-to-csv"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Exporting data",
+            "publisher": "Harvest Help Center",
+            "url": "https://support.getharvest.com/hc/en-us/articles/31625325401229-Exporting-data"
+      }
+],
     overview: [
       "CSV looks simple until fields contain commas, quotes or line breaks. XXF uses a CSV parser with header detection and quoted-field support, then returns one JSON object per data row.",
       "CSV has no universal type metadata, so imported cell values remain strings unless your application applies an explicit schema afterward. Empty rows are skipped while empty cells are preserved.",
@@ -651,16 +729,72 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "html-entities": {
     sections: [
       {
-        "heading": "Choose HTML escaping for the destination context",
-        "paragraphs": [
-          "Use Encode when angle brackets, ampersands or quotation marks should appear as text rather than be interpreted as markup. Use Decode to inspect the readable content of existing character entities.",
-          "HTML text escaping does not validate URL schemes, JavaScript or CSS values. Review the destination context and avoid repeatedly encoding the same string. Use a dedicated URL encoder for query values."
-        ],
-        "toolSlugs": [
-          "url-encoder-decoder"
-        ]
+            "id": "decode-html-entities",
+            "heading": "Decode named, decimal and hexadecimal HTML entities",
+            "paragraphs": [
+                  "Choose Decode to turn character references back into readable text. Named references begin with a name, such as &amp;, while decimal and hexadecimal references identify a character by number. The example below combines all three forms.",
+                  "Copy the converted text after reviewing it. Decoding reveals characters; it does not remove HTML tags or sanitize a document. The result is displayed as text in this workspace."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input · Decode",
+                        "code": "&amp; &#169; &#x1F680;"
+                  },
+                  {
+                        "label": "Expected decoded text",
+                        "code": "& © 🚀"
+                  }
+            ]
+      },
+      {
+            "id": "encode-html-text",
+            "heading": "Encode ampersands, quotes and angle brackets",
+            "paragraphs": [
+                  "Choose Encode for raw text that needs these characters represented as HTML entities. This encoder replaces &, <, >, double quotes and single quotes. It does not convert every non-ASCII character into a numeric reference.",
+                  "HTML character references and URL percent encoding serve different contexts. A question mark can be written as &#63; in HTML, while %3F is URL percent encoding. Use the URL Encoder / Decoder when working with a URL component."
+            ],
+            "toolSlugs": [
+                  "url-encoder-decoder"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input · Encode",
+                        "code": "Tom & \"Ada\" <3"
+                  },
+                  {
+                        "label": "Expected encoded text",
+                        "code": "Tom &amp; &quot;Ada&quot; &lt;3"
+                  }
+            ]
+      },
+      {
+            "id": "fix-double-encoded-html",
+            "heading": "Recognize double-encoded HTML without decoding repeatedly",
+            "paragraphs": [
+                  "If &lt; is encoded again, the ampersand becomes &amp;, giving &amp;lt;. One Decode pass restores the literal entity text, not the final angle bracket. Decide how many encoding layers your source actually contains before converting again.",
+                  "Use framework escaping for normal text rendering. When accepting intentional HTML markup, use an appropriate sanitizer and review the destination context. Entity encoding alone does not validate URL schemes, JavaScript, CSS or arbitrary markup."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input · Decode one layer",
+                        "code": "&amp;lt;b&amp;gt;"
+                  },
+                  {
+                        "label": "Expected after one pass",
+                        "code": "&lt;b&gt;"
+                  }
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Named character references",
+            "publisher": "WHATWG HTML Standard",
+            "url": "https://html.spec.whatwg.org/multipage/named-characters.html"
+      }
+],
     overview: [
       "HTML entities let reserved markup characters appear as text. The encoder protects ampersands, angle brackets and quotes, while the decoder turns named or numeric entities back into readable characters.",
       "Entity encoding is context-specific. Escaping text for an HTML text node is not automatically sufficient for JavaScript, CSS, URL or every attribute context.",

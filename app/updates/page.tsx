@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-13",
+    title: "HTML entities, JSON syntax and CSV export workflows",
+    summary: "Added worked examples for three more tools and visible error guidance for JSON and CSV input.",
+    changes: [
+      "Explained named and numeric HTML entities, escaping and double-encoded text",
+      "Added invalid JSON and array examples and clarified syntax versus schema checks",
+      "Documented CSV exports, quoted multiline fields and string preservation, including a Harvest CSV workflow",
+      "Updated titles and descriptions and linked common tasks to their examples",
+    ],
+  },
+  {
+    date: "2026-12-13",
     title: "Redirect, QR image and URL encoding task examples",
     summary: "Expanded three tool guides around specific tasks and made URL decoding errors visible in the workspace.",
     changes: [
