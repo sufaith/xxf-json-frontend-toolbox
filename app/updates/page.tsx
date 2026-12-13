@@ -9,6 +9,17 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-14",
+    title: "XML roots, recursive key sorting and CSV export examples",
+    summary: "Improved three tool guides and corrected XML output that could contain multiple document roots.",
+    changes: [
+      "Add a root wrapper where needed, map top-level array entries to item elements and check generated XML structure",
+      "Document recursive key sorting, preserved array positions and canonicalization limits",
+      "Add CSV examples for later-row fields, multiline cells, nested values and spreadsheet import types",
+      "Refresh titles, descriptions, task links and visible error guidance",
+    ],
+  },
+  {
     date: "2026-12-13",
     title: "YAML exports, Markdown headers and JSON Schema drafts",
     summary: "Expanded three conversion guides and fixed Markdown table headers and line-break handling.",

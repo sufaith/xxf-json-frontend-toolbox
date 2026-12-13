@@ -196,6 +196,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
 
       {["json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">Could not convert input: {conversionError} {tool.slug === "json-to-markdown-table" ? "Paste an array of JSON objects and fix any syntax errors." : "Paste valid JSON and fix the first syntax error."}</p>}
 
+      {["json-to-xml", "json-key-sorter", "json-to-csv"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">Could not convert input: {conversionError} {tool.slug === "json-to-csv" ? "Paste an array of JSON objects." : "Check the input and correct the reported problem."}</p>}
+
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
           <div className="editor-panel__head">

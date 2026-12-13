@@ -216,3 +216,38 @@ test('JSON Schema examples expose required keys, closed objects and array infere
   assert.equal(generated.additionalProperties,false);
   await assert.rejects(runTool('json-to-json-schema','{"id":1,}'));
 });
+
+test('XML task examples produce one document root and reject incompatible keys', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const { XMLParser, XMLValidator } = await import('fast-xml-parser');
+  for (const section of toolEditorial['json-to-xml'].sections.filter(section=>section.codeBlocks)) {
+    const [input, expected] = section.codeBlocks;
+    const result=await runTool('json-to-xml',input.code);
+    assert.equal(result,expected.code,section.id);
+    assert.equal(XMLValidator.validate(result),true);
+  }
+  const parser=new XMLParser();
+  assert.deepEqual(parser.parse(await runTool('json-to-xml','{"id":1,"name":"Ada"}')), {root:{id:1,name:'Ada'}});
+  assert.deepEqual(parser.parse(await runTool('json-to-xml','{"item":[1,2]}')), {root:{item:[1,2]}});
+  for (const input of ['{}','[]','{"root":[]}','true','null','"text"']) assert.equal(XMLValidator.validate(await runTool('json-to-xml',input)),true,input);
+  for (const input of ['{"bad key":1}','{"123":1}','{"root":{"bad key":1}}']) await assert.rejects(runTool('json-to-xml',input), /Cannot build an XML document/);
+});
+
+test('JSON sorting examples preserve array order and disclose integer-key serialization', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const section of toolEditorial['json-key-sorter'].sections) {
+    const [input, expected]=section.codeBlocks;
+    assert.equal(await runTool('json-key-sorter',input.code),expected.code,section.id);
+    assert.deepEqual(JSON.parse(expected.code),JSON.parse(input.code));
+  }
+  await assert.rejects(runTool('json-key-sorter','{"a":1,}'));
+});
+
+test('CSV export examples retain later-row fields and quote nested or multiline cells', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const section of toolEditorial['json-to-csv'].sections.filter(section=>section.codeBlocks)) {
+    const [input,expected]=section.codeBlocks;
+    assert.equal(await runTool('json-to-csv',input.code),expected.code,section.id);
+  }
+  await assert.rejects(runTool('json-to-csv','{"items":[{"id":1}]}'), /array of JSON objects/);
+});

@@ -71,8 +71,8 @@ export default async function ToolPage({ params }: Props) {
   const shouldLoadAds = !mediaWorkbenchSlugs.has(tool.slug);
   const isQrDecoder = tool.kind === "qr-code-decoder";
   const reviewedToday = ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(tool.slug);
-  const reviewedDate = reviewedToday ? "2026-12-13" : "2026-10-06";
-  const reviewedLabel = reviewedToday ? "December 13, 2026" : "October 6, 2026";
+  const reviewedDate = verification.reviewed ?? (reviewedToday ? "2026-12-13" : "2026-10-06");
+  const reviewedLabel = new Date(`${reviewedDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   const isPhotoCollage = tool.slug === "photo-collage-maker";
   const isImageCompressor = tool.slug === "image-compressor";
   const isUrlParser = tool.kind === "url-parser";

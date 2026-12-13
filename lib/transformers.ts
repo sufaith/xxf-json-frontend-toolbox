@@ -1,4 +1,4 @@
-import { XMLBuilder, XMLParser } from "fast-xml-parser";
+import { XMLBuilder, XMLParser, XMLValidator } from "fast-xml-parser";
 import * as yaml from "js-yaml";
 import Papa from "papaparse";
 
@@ -376,8 +376,14 @@ export async function runTool(slug: string, input: string, options: TransformOpt
     }
     case "json-to-xml": {
       const value = parseJson(input);
-      const source = value && typeof value === "object" && !Array.isArray(value) ? value : { root: value };
-      return new XMLBuilder({ ignoreAttributes: false, format: true, suppressEmptyNode: false }).build(source);
+      const keys = value && typeof value === "object" && !Array.isArray(value) ? Object.keys(value) : [];
+      const rootKey = keys[0];
+      const hasNamedRoot = keys.length === 1 && !rootKey.startsWith("@_") && rootKey !== "#text" && !Array.isArray((value as Record<string, JsonValue>)[rootKey]);
+      const source = hasNamedRoot ? value : { root: Array.isArray(value) ? { item: value } : value };
+      const xml = new XMLBuilder({ ignoreAttributes: false, format: true, suppressEmptyNode: false }).build(source);
+      const validation = XMLValidator.validate(xml);
+      if (validation !== true) throw new Error(`Cannot build an XML document: ${validation.err.msg} Rename incompatible JSON keys or provide a valid root element.`);
+      return xml;
     }
     case "xml-to-json":
       return JSON.stringify(new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@", trimValues: true }).parse(input), null, indent);

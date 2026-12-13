@@ -1,4 +1,5 @@
 export type ToolVerification = {
+  reviewed?: string;
   level: "Automated" | "Manual" | "Network";
   method: string;
   invariant: string;
@@ -43,6 +44,7 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "Minification is not encryption, redaction or HTTP compression.",
   },
   "json-key-sorter": {
+    reviewed: "2026-12-14",
     level: "Automated",
     method: "Sort the included nested object and verify object keys recursively while preserving array positions.",
     invariant: "Array item order stays stable while keys inside every object are ordered.",
@@ -79,6 +81,7 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "Comments, anchor names and authoring style disappear after parsing.",
   },
   "json-to-csv": {
+    reviewed: "2026-12-14",
     level: "Automated",
     method: "Convert the included two-record array and verify headers, row count, quoting and line endings.",
     invariant: "Each source record becomes one row and every selected property becomes a column.",
@@ -91,6 +94,7 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "CSV provides no universal number, date or boolean type metadata.",
   },
   "json-to-xml": {
+    reviewed: "2026-12-14",
     level: "Automated",
     method: "Convert the included catalog and verify its document root and repeated product elements.",
     invariant: "Nested objects become elements and array members become repeated elements.",

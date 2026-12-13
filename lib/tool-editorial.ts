@@ -326,19 +326,75 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-key-sorter": {
     sections: [
       {
-        "heading": "Reduce key-order noise in JSON comparisons",
-        "paragraphs": [
-          "Sort two representative objects before comparing them when the only unwanted difference is property order. Review array positions separately: array order often carries meaning and remains unchanged here.",
-          "This is a convenience for human-readable diffs, not a universal canonical representation. JSON parsing can also discard duplicate keys or round large numbers, and integer-like keys follow JavaScript enumeration rules."
-        ],
-        "toolSlugs": [
-          "json-formatter",
-          "json-minifier"
-        ]
+            "id": "sort-nested-json-keys",
+            "heading": "Sort JSON object keys recursively for readable comparisons",
+            "paragraphs": [
+                  "Paste a valid JSON value containing objects. The sorter orders object properties recursively, including objects inside arrays, then writes indented JSON. Use the same indentation when comparing outputs from two fixtures or API samples.",
+                  "In the example, a moves before z and nested object keys are sorted too. The two records inside list remain in their original positions. Sorting helps remove key-order noise from human-readable diffs; it does not decide whether two application payloads are equivalent."
+            ],
+            "toolSlugs": [
+                  "json-formatter",
+                  "json-minifier"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\"z\":1,\"a\":{\"z\":2,\"b\":3},\"list\":[{\"z\":4,\"a\":5},{\"b\":6,\"a\":7}]}"
+                  },
+                  {
+                        "label": "Expected sorted JSON",
+                        "code": "{\n  \"a\": {\n    \"b\": 3,\n    \"z\": 2\n  },\n  \"list\": [\n    {\n      \"a\": 5,\n      \"z\": 4\n    },\n    {\n      \"a\": 7,\n      \"b\": 6\n    }\n  ],\n  \"z\": 1\n}"
+                  }
+            ]
+      },
+      {
+            "id": "preserve-json-array-order",
+            "heading": "Preserve array order while sorting keys inside each item",
+            "paragraphs": [
+                  "Array positions can represent priority, time or display order. This tool does not alphabetize strings or reorder records inside an array. It only sorts keys within objects encountered during the traversal.",
+                  "A root array is accepted too. Compare array values and their positions separately after sorting. If you need records ordered by a field such as id, apply an explicit domain-specific array sort rather than relying on object key sorting."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "[{\"b\":2,\"a\":1},{\"d\":4,\"c\":3}]"
+                  },
+                  {
+                        "label": "Expected output",
+                        "code": "[\n  {\n    \"a\": 1,\n    \"b\": 2\n  },\n  {\n    \"c\": 3,\n    \"d\": 4\n  }\n]"
+                  }
+            ]
+      },
+      {
+            "id": "json-sort-vs-canonicalization",
+            "heading": "Understand numeric keys, locale ordering and canonical JSON",
+            "paragraphs": [
+                  "The sorter uses locale-aware comparison, while JavaScript serialization emits integer-like property names in numeric order. As the example shows, 2 appears before 10. Non-ASCII and punctuation ordering can also depend on locale rules.",
+                  "This is not an RFC 8785 canonicalizer for cryptographic signatures. JSON parsing can round large numbers or retain only the last occurrence of a duplicate key. Use the exact canonicalization and number-handling rules required by the system you are integrating with."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\"10\":\"ten\",\"2\":\"two\",\"b\":1,\"a\":2}"
+                  },
+                  {
+                        "label": "Expected output",
+                        "code": "{\n  \"2\": \"two\",\n  \"10\": \"ten\",\n  \"a\": 2,\n  \"b\": 1\n}"
+                  }
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "JSON Canonicalization Scheme",
+            "publisher": "RFC Editor \u00b7 RFC 8785",
+            "url": "https://www.rfc-editor.org/rfc/rfc8785"
+      }
+],
     overview: [
-      "Sorting object keys creates deterministic JSON that is easier to compare across builds and environments. XXF sorts keys recursively while preserving the order of array items, where position often carries meaning.",
+      "Sorting object keys reduces property-order noise when comparing JSON fixtures in the same environment. XXF sorts keys recursively while preserving the order of array items, where position often carries meaning.",
       "The result is best used for fixtures, snapshots and human review. Applications should not rely on object-property order as a business rule, even though modern runtimes preserve a defined enumeration order in many cases.",
     ],
     steps: ["Paste a valid JSON value containing one or more objects", "Sort keys and choose the preferred indentation", "Compare the output before replacing a fixture or snapshot"],
@@ -654,23 +710,63 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-to-csv": {
     sections: [
       {
-            "heading": "Prepare a JSON array for spreadsheet export",
+            "id": "export-json-csv",
+            "heading": "Convert JSON records to CSV while keeping fields across rows",
             "paragraphs": [
-                  "The input must be an array of objects, such as [{\"name\":\"Ada\",\"score\":12},{\"name\":\"Lin\",\"score\":9}]. If an API wraps the records in a data or items property, copy that array rather than the entire response object.",
-                  "Each object becomes a row. Check the header row, the number of records and cells containing commas, quotes or line breaks before importing the CSV into a spreadsheet."
+                  "Paste an array of JSON objects. Each object becomes one CSV row, and headers include keys found across all records in first-seen order. A field appearing only in a later record still receives a column.",
+                  "The example quotes the comma inside a note and keeps the active column from the second record. Missing and null values both produce empty cells. If the API wraps records in data or items, copy the records array rather than the entire response object."
             ],
             "toolSlugs": [
-                  "json-validator",
-                  "csv-to-json"
+                  "csv-to-json",
+                  "json-validator"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "[{\"name\":\"Ada\",\"note\":\"a,b\"},{\"name\":\"Lin\",\"active\":true}]"
+                  },
+                  {
+                        "label": "Expected CSV",
+                        "code": "name,note,active\r\nAda,\"a,b\",\r\nLin,,true"
+                  }
             ]
       },
       {
-            "heading": "Preserve identifiers and review nested values",
+            "id": "csv-nested-and-multiline",
+            "heading": "Inspect nested JSON and multiline values inside CSV cells",
             "paragraphs": [
-                  "CSV has no reliable type information. Excel and other spreadsheet applications may change long identifiers, leading zeros and date-like strings during import. Select text columns explicitly when those values must stay exact.",
-                  "Nested values are stored in a single cell rather than expanded into columns. Null and missing properties both produce blank cells. Review formula-like text from untrusted records before opening the export in a spreadsheet."
+                  "Nested objects and arrays become compact JSON text inside a cell rather than separate columns. Quotes inside that text are doubled for CSV, and a field containing a line break is quoted as a single cell.",
+                  "The example keeps the identifier 00123, one nested meta object and a two-line note. Use a CSV-aware importer instead of splitting text on commas or line breaks. Flatten the records explicitly before conversion when you need a field such as meta.role in its own column."
             ],
-            "toolSlugs": []
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "[{\"id\":\"00123\",\"meta\":{\"role\":\"admin\"},\"note\":\"Line 1\\nLine 2\"}]"
+                  },
+                  {
+                        "label": "Expected CSV",
+                        "code": "id,meta,note\r\n00123,\"{\"\"role\"\":\"\"admin\"\"}\",\"Line 1\nLine 2\""
+                  }
+            ]
+      },
+      {
+            "id": "import-csv-excel",
+            "heading": "Import CSV into Excel or Google Sheets with deliberate column types",
+            "paragraphs": [
+                  "Download the CSV and use your spreadsheet’s delimited-text import flow. Select text types for identifiers, leading zeros and date-like strings when their exact representation matters. CSV quoting does not force a spreadsheet to keep a value as text.",
+                  "CSV does not preserve JSON types or distinguish null from an absent property. Review formula-like text from untrusted records before opening it in a spreadsheet; quoting a field is not formula neutralization. Test a representative sample before sharing the full export."
+            ],
+            "toolSlugs": [
+                  "csv-to-json"
+            ]
+      }
+],
+    references: [
+      {
+            "title": "Convert JSON to CSV with unparse",
+            "publisher": "Papa Parse documentation",
+            "url": "https://www.papaparse.com/docs#unparse"
       }
 ],
     overview: [
@@ -758,16 +854,65 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-to-xml": {
     sections: [
       {
-        "heading": "Map JSON data to the XML structure your system expects",
-        "paragraphs": [
-          "Nested objects are represented as nested elements and array values become repeated elements. The builder recognizes properties prefixed with @_ as attribute mappings. Inspect the result before assuming it matches a service contract.",
-          "XML and JSON have different data models. Supply a deliberate document root, valid element names and the attribute structure your destination requires. Converting XML back to JSON can help inspect the mapping but does not establish a lossless round trip."
-        ],
-        "toolSlugs": [
-          "xml-to-json"
-        ]
+            "id": "convert-json-xml-root",
+            "heading": "Convert JSON into one XML document root",
+            "paragraphs": [
+                  "XML documents need one root element. A single named JSON root with a non-array value is retained. When the input has multiple top-level fields, an array or a scalar, this converter adds a root wrapper instead of emitting several document roots.",
+                  "For a top-level array, each value becomes an item element inside root, as shown below. Use an explicit named wrapper in the JSON when your destination requires a particular element name. Empty arrays produce no repeated item elements."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON · top-level array",
+                        "code": "[{\"id\":1},{\"id\":2}]"
+                  },
+                  {
+                        "label": "Expected XML",
+                        "code": "<root>\n  <item>\n    <id>1</id>\n  </item>\n  <item>\n    <id>2</id>\n  </item>\n</root>\n"
+                  }
+            ]
+      },
+      {
+            "id": "map-xml-attributes",
+            "heading": "Map nested objects, repeated elements and attributes",
+            "paragraphs": [
+                  "Nested objects become nested elements, and arrays inside a named property become repeated elements. A property prefixed with @_ maps to an attribute in this converter. In the example, @_version becomes the version attribute of catalog.",
+                  "XML-sensitive text is escaped: A&B becomes A&amp;B in the serialized markup. Inspect the resulting structure against your integration contract. Attribute placement, namespace meaning and schema-specific ordering cannot be inferred from arbitrary JSON."
+            ],
+            "toolSlugs": [
+                  "xml-to-json"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\"catalog\":{\"@_version\":\"1\",\"product\":[{\"id\":1,\"name\":\"A&B\"},{\"id\":2,\"name\":\"Nova\"}]}}"
+                  },
+                  {
+                        "label": "Expected XML",
+                        "code": "<catalog version=\"1\">\n  <product>\n    <id>1</id>\n    <name>A&amp;B</name>\n  </product>\n  <product>\n    <id>2</id>\n    <name>Nova</name>\n  </product>\n</catalog>\n"
+                  }
+            ]
+      },
+      {
+            "id": "fix-json-xml-conversion",
+            "heading": "Fix invalid JSON keys and review XML mapping limits",
+            "paragraphs": [
+                  "JSON allows keys that cannot be used directly as XML element names. Keys such as bad key or 123 can produce invalid markup. The converter checks the generated XML structure and shows an error instead of returning that result; rename incompatible keys and try again.",
+                  "This is a generic data mapping, not XSD validation or proof of namespace correctness. XML does not preserve JSON type information automatically, and a reverse conversion can infer different types or lose authoring distinctions. Review the receiving system’s root, attributes and data rules before sending the document."
+            ],
+            "toolSlugs": [
+                  "json-validator",
+                  "xml-to-json"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Well-formed XML documents",
+            "publisher": "W3C XML 1.0 specification",
+            "url": "https://www.w3.org/TR/xml/#sec-well-formed"
+      }
+],
     overview: [
       "XML models elements and attributes differently from JSON objects and arrays. This converter builds a well-formed XML document from nested JSON and repeats elements for array members.",
       "The generated structure is suitable as a starting point for feeds and legacy integrations, but the receiving system may require a particular root element, namespaces or attribute conventions.",
