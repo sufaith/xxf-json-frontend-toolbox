@@ -434,17 +434,65 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-to-json-schema": {
     sections: [
       {
-        "heading": "Review a generated schema before validating payloads",
-        "paragraphs": [
-          "The output declares JSON Schema Draft 2020-12. Nested objects become properties, arrays receive item schemas, and differing observed item shapes can be expressed with anyOf.",
-          "Check required keys and additionalProperties at every object level. Add descriptions, formats and allowed ranges from the authoritative API contract, then test the schema with a validator configured for the declared draft."
-        ],
-        "toolSlugs": [
-          "json-validator",
-          "json-to-zod"
-        ]
+            "id": "generate-json-schema",
+            "heading": "Generate JSON Schema Draft 2020-12 from a JSON sample",
+            "paragraphs": [
+                  "Paste representative JSON data, not a schema document or JavaScript object literal. The generator emits a Draft 2020-12 schema with observed property types and nested structure. Copy or download the draft, then review it before using it as a contract.",
+                  "In this example, id is inferred as a number and label as a string. Both keys are required and extra properties are disabled in the generated starting point. Those are generator choices, not universal defaults of JSON Schema."
+            ],
+            "toolSlugs": [
+                  "json-validator"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\"id\":1,\"label\":\"demo\"}"
+                  },
+                  {
+                        "label": "Expected generated schema",
+                        "code": "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"title\": \"Root\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"id\": {\n      \"type\": \"number\"\n    },\n    \"label\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"id\",\n    \"label\"\n  ],\n  \"additionalProperties\": false\n}"
+                  }
+            ]
+      },
+      {
+            "id": "review-required-properties",
+            "heading": "Review required keys and additionalProperties before validation",
+            "paragraphs": [
+                  "Remove a key from required when your contract allows it to be absent, and adjust additionalProperties when unknown fields should be accepted. Review these settings at each nested object level, not only at the root.",
+                  "This page generates a starting schema; it is not an interactive schema editor or a schema-validation service. Edit the downloaded draft in your preferred editor and test representative valid and invalid payloads with a validator configured for Draft 2020-12. The JSON Validator tool checks syntax, not schema compliance."
+            ],
+            "toolSlugs": [
+                  "json-to-zod",
+                  "json-validator"
+            ]
+      },
+      {
+            "id": "infer-schema-arrays",
+            "heading": "Interpret mixed arrays, empty arrays and null samples",
+            "paragraphs": [
+                  "Different observed array item types produce anyOf alternatives. An empty array provides no evidence about its members, so its generated items schema is empty. A null sample produces type null rather than revealing other allowed values.",
+                  "The example below shows only the relevant properties fragment from the generated schema. Add domain rules such as formats, numeric ranges, string patterns and allowed values from an authoritative contract; one sample cannot reveal them reliably."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\"values\":[1,\"one\"],\"empty\":[],\"missing\":null}"
+                  },
+                  {
+                        "label": "Relevant generated properties fragment",
+                        "code": "{\n  \"values\": {\n    \"type\": \"array\",\n    \"items\": {\n      \"anyOf\": [\n        {\n          \"type\": \"number\"\n        },\n        {\n          \"type\": \"string\"\n        }\n      ]\n    }\n  },\n  \"empty\": {\n    \"type\": \"array\",\n    \"items\": {}\n  },\n  \"missing\": {\n    \"type\": \"null\"\n  }\n}"
+                  }
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Object properties, required fields and additional properties",
+            "publisher": "Understanding JSON Schema",
+            "url": "https://json-schema.org/understanding-json-schema/reference/object"
+      }
+],
     overview: [
       "JSON Schema can document and validate data independently of a particular programming language. This generator emits Draft 2020-12 structure, required properties and array item schemas from the example you provide.",
       "Every observed object property is marked required and additional properties are disabled in the generated starting point. Review those choices against the actual producer before publishing the schema as a contract.",
@@ -457,27 +505,65 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-to-yaml": {
     sections: [
       {
-        "heading": "Convert nested JSON into readable YAML configuration",
-        "paragraphs": [
-          "Paste strict JSON with double-quoted property names and no trailing commas. The converter serializes objects, arrays and scalar values as YAML so configuration is easier to edit or document.",
-          "Check indentation and quoted strings before saving the output. A syntax conversion does not verify that a deployment tool recognizes the fields or accepts their values."
-        ],
-        "toolSlugs": [
-          "yaml-to-json",
-          "json-validator"
-        ]
+            "id": "convert-json-to-yml",
+            "heading": "Convert nested JSON objects and arrays to YAML / YML",
+            "paragraphs": [
+                  "Paste strict JSON with double-quoted keys and strings, then inspect the generated YAML. Objects become mappings and arrays become sequences. Copy or download the result as a YAML file; .yaml and .yml are filename extensions for the same format.",
+                  "The example shows a nested sequence, a boolean, a null value and an identifier that must remain a string. Quoting the identifier in YAML helps retain its string type. Check the parsed result with the YAML implementation used by your application."
+            ],
+            "toolSlugs": [
+                  "yaml-to-json"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\"service\":\"web\",\"ports\":[80,443],\"enabled\":true,\"name\":\"00123\",\"blank\":null}"
+                  },
+                  {
+                        "label": "Expected YAML",
+                        "code": "service: web\nports:\n  - 80\n  - 443\nenabled: true\nname: '00123'\nblank: null\n"
+                  }
+            ]
       },
       {
-        "heading": "Review strings that resemble booleans, dates or numbers",
-        "paragraphs": [
-          "YAML parsers and schema versions can interpret some unquoted scalar values differently. Compare important strings with the original JSON and test them with the parser used by your application.",
-          "Keep a copy of the JSON source. Converting back is useful for inspecting resolved data, but it cannot recover YAML comments or the original formatting choices."
-        ],
-        "toolSlugs": [
-          "yaml-to-json"
-        ]
+            "id": "json-properties-vs-java-properties",
+            "heading": "Distinguish JSON properties from Java .properties files",
+            "paragraphs": [
+                  "This converter accepts JSON, not Java .properties text such as server.port=8080. Convert or model that configuration as JSON first. It does not parse Java property-file escaping, continuation lines or other property-file syntax.",
+                  "A dotted JSON key remains a literal key; it is not automatically expanded into nested YAML. In the example, server.port and the port inside server are different keys. Choose the shape required by your application before converting."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON · literal and nested keys",
+                        "code": "{\"server.port\":8080,\"server\":{\"port\":9090}}"
+                  },
+                  {
+                        "label": "Expected YAML",
+                        "code": "server.port: 8080\nserver:\n  port: 9090\n"
+                  }
+            ]
+      },
+      {
+            "id": "review-generated-yaml",
+            "heading": "Review configuration types and validate the generated YAML",
+            "paragraphs": [
+                  "A format conversion does not create a complete Kubernetes, CI or application configuration. Supply the required fields, review identifiers and scalar values, then validate the output with the application that will consume it.",
+                  "JSON has no comments to preserve, so add any authoring notes after conversion. Use YAML to JSON to compare resolved data with the original input; that round trip cannot preserve YAML comments or original formatting. Fix invalid JSON before converting rather than treating a JavaScript object literal as JSON."
+            ],
+            "toolSlugs": [
+                  "json-validator",
+                  "yaml-to-json"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "YAML serialization options",
+            "publisher": "JS-YAML documentation",
+            "url": "https://github.com/nodeca/js-yaml"
+      }
+],
     overview: [
       "YAML is often easier for people to edit in deployment and automation files, while JSON is common at API boundaries. This converter parses the JSON first and emits readable YAML without aliases or references.",
       "Objects, arrays, numbers, booleans and null values are represented with corresponding YAML types. Review quoted strings when downstream YAML parsers use different schema rules.",
@@ -740,17 +826,66 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-to-markdown-table": {
     sections: [
       {
-        "heading": "Prepare JSON records for a README table",
-        "paragraphs": [
-          "Use an array of similarly shaped objects with short, descriptive keys. The converter collects keys across records, writes a header separator row and displays nested objects as compact JSON cell text.",
-          "Data-cell pipes are escaped and line breaks become HTML br tags, whose rendering depends on the destination. Check headers, existing Markdown and HTML-like content in a preview; table generation is not Markdown sanitization."
-        ],
-        "toolSlugs": [
-          "json-to-html-table",
-          "json-to-csv"
-        ]
+            "id": "generate-readme-table",
+            "heading": "Convert JSON records to a Markdown table for a README",
+            "paragraphs": [
+                  "Paste an array containing at least one JSON object with a property to define columns. The converter collects keys across all records in first-seen order, writes the header and separator rows, and leaves cells empty when a record has no value for a column.",
+                  "A single object or an API response wrapper is not the expected input. If your records are inside data or items, copy that array first. Preview the generated table in your README or target Markdown editor before publishing."
+            ],
+            "toolSlugs": [
+                  "json-to-html-table",
+                  "json-to-csv"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "[{\"Name\":\"Ada\",\"Role\":\"Engineer\"},{\"Name\":\"Lin\",\"Active\":true}]"
+                  },
+                  {
+                        "label": "Expected Markdown",
+                        "code": "| Name | Role | Active |\n| --- | --- | --- |\n| Ada | Engineer |  |\n| Lin |  | true |"
+                  }
+            ]
+      },
+      {
+            "id": "escape-markdown-table",
+            "heading": "Keep pipes and line breaks inside headers and cells",
+            "paragraphs": [
+                  "A literal pipe can split a Markdown row into extra cells. This converter escapes pipes in both property-name headers and data cells. Line breaks, including CRLF and standalone CR, become <br> so they do not create an extra table row.",
+                  "The example demonstrates a pipe in a header and a value, plus a multiline header and cell. Rendering of <br> depends on the destination. Existing Markdown or HTML can still be interpreted there; table generation is not sanitization."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "[{\"Name|label\":\"Ada|Lin\",\"Note\\ntext\":\"one\\r\\ntwo\"},{\"Name|label\":\"Nova\",\"Extra\":true}]"
+                  },
+                  {
+                        "label": "Expected Markdown",
+                        "code": "| Name\\|label | Note<br>text | Extra |\n| --- | --- | --- |\n| Ada\\|Lin | one<br>two |  |\n| Nova |  | true |"
+                  }
+            ]
+      },
+      {
+            "id": "review-nested-markdown-values",
+            "heading": "Review nested objects, empty values and wide tables",
+            "paragraphs": [
+                  "Nested objects and arrays become compact JSON strings in a cell. Missing values and null values both appear as empty text here, so the table cannot communicate that distinction on its own. Add explicit display labels to your records if the distinction matters.",
+                  "For deeply nested or very wide records, consider a JSON example or a smaller set of columns rather than a hard-to-read table. GitHub-style table support varies across renderers; review links, inline markup and HTML-like text in the destination preview."
+            ],
+            "toolSlugs": [
+                  "json-formatter",
+                  "json-to-csv"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Tables extension",
+            "publisher": "GitHub Flavored Markdown specification",
+            "url": "https://github.github.com/gfm/#tables-extension-"
+      }
+],
     overview: [
       "Markdown tables are convenient for READMEs, issue reports and technical notes. This converter uses object keys as headers and escapes pipes and line breaks so common Markdown renderers keep each value in the intended cell.",
       "Nested objects and arrays are represented as compact JSON strings. Review very wide tables because documentation is often clearer when complex records are split into smaller focused tables.",

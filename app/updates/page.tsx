@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-13",
+    title: "YAML exports, Markdown headers and JSON Schema drafts",
+    summary: "Expanded three conversion guides and fixed Markdown table headers and line-break handling.",
+    changes: [
+      "Added JSON-to-YAML examples and clarified dotted keys versus Java property files",
+      "Escape pipes in Markdown headers and normalize LF, CRLF and CR cell line breaks",
+      "Explained Draft 2020-12 generation, required keys, extra fields and array inference limits",
+      "Added visible conversion errors and refreshed titles, descriptions and task links",
+    ],
+  },
+  {
+    date: "2026-12-13",
     title: "Unicode Base64, TypeScript drafts and YAML conversion checks",
     summary: "Expanded task examples and made conversion errors visible for three more tools.",
     changes: [

@@ -181,3 +181,38 @@ test('YAML examples preserve strings, resolve aliases and reject lossy number co
   await assert.rejects(runTool('yaml-to-json','key: 1\nkey: 2'), /duplicat/i);
   await assert.rejects(runTool('yaml-to-json','a: 1\n---\nb: 2'), /single document/i);
 });
+
+test('JSON to YAML examples preserve scalar types and literal dotted keys', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const section of toolEditorial['json-to-yaml'].sections.filter(section => section.codeBlocks)) {
+    const [input, expected] = section.codeBlocks;
+    assert.equal(await runTool('json-to-yaml', input.code), expected.code, section.id);
+    assert.deepEqual(JSON.parse(await runTool('yaml-to-json',expected.code)),JSON.parse(input.code));
+  }
+  await assert.rejects(runTool('json-to-yaml','server.port=8080'));
+});
+
+test('Markdown examples preserve columns and escape header pipes and every newline form', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const section of toolEditorial['json-to-markdown-table'].sections.filter(section=>section.codeBlocks)) {
+    const [input, expected] = section.codeBlocks;
+    assert.equal(await runTool('json-to-markdown-table',input.code),expected.code,section.id);
+  }
+  const input = JSON.stringify([{'A\rB':'one\rtwo','C\r\nD':'three\r\nfour'}]);
+  assert.equal(await runTool('json-to-markdown-table',input),'| A<br>B | C<br>D |\n| --- | --- |\n| one<br>two | three<br>four |');
+  for (const input of ['[]','[{}]']) await assert.rejects(runTool('json-to-markdown-table',input), /define table columns/);
+  await assert.rejects(runTool('json-to-markdown-table','{"name":"Ada"}'), /array of JSON objects/);
+});
+
+test('JSON Schema examples expose required keys, closed objects and array inference limits', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const sections = toolEditorial['json-to-json-schema'].sections;
+  const [input, expected] = sections[0].codeBlocks;
+  assert.equal(await runTool('json-to-json-schema', input.code),expected.code);
+  const [arrayInput, fragments] = sections[2].codeBlocks;
+  const generated = JSON.parse(await runTool('json-to-json-schema',arrayInput.code));
+  assert.deepEqual(generated.properties,JSON.parse(fragments.code));
+  assert.deepEqual(generated.required,['values','empty','missing']);
+  assert.equal(generated.additionalProperties,false);
+  await assert.rejects(runTool('json-to-json-schema','{"id":1,}'));
+});

@@ -198,14 +198,15 @@ function jsonToHtml(value: JsonValue) {
 }
 
 function markdownCell(value: JsonValue | undefined) {
-  return displayCell(value).replaceAll("|", "\\|").replaceAll("\n", "<br>");
+  return displayCell(value).replaceAll("|", "\\|").replace(/\r\n?|\n/g, "<br>");
 }
 
 function jsonToMarkdown(value: JsonValue) {
   const records = tableRecords(value);
   const headers = unique(records.flatMap((record) => Object.keys(record)));
+  if (!headers.length) throw new Error("Add at least one JSON object with a property to define table columns.");
   return [
-    `| ${headers.join(" | ")} |`,
+    `| ${headers.map((header) => markdownCell(header)).join(" | ")} |`,
     `| ${headers.map(() => "---").join(" | ")} |`,
     ...records.map((record) => `| ${headers.map((header) => markdownCell(record[header])).join(" | ")} |`),
   ].join("\n");

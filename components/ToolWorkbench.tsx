@@ -194,6 +194,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       {tool.slug === "json-to-typescript" && conversionError && <p className="workbench__error" role="alert">Could not generate TypeScript: {conversionError}. Paste valid JSON and fix the first syntax error.</p>}
       {tool.slug === "yaml-to-json" && conversionError && <p className="workbench__error" role="alert">Could not convert YAML: {conversionError}</p>}
 
+      {["json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">Could not convert input: {conversionError} {tool.slug === "json-to-markdown-table" ? "Paste an array of JSON objects and fix any syntax errors." : "Paste valid JSON and fix the first syntax error."}</p>}
+
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
           <div className="editor-panel__head">
