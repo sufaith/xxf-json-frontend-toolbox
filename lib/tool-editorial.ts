@@ -349,27 +349,56 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-to-typescript": {
     sections: [
       {
-        "heading": "Start with a representative API response",
-        "paragraphs": [
-          "Paste actual JSON data rather than a JavaScript object literal. Include nested values and realistic array members, then review the generated property names and types against the API documentation.",
-          "One response cannot reveal absent fields or all future values. Rename interfaces for your domain, decide optional and nullable fields explicitly, and compile the declarations as part of your project."
-        ],
-        "toolSlugs": [
-          "json-validator"
-        ]
+            "id": "generate-typescript-interface",
+            "heading": "Generate TypeScript interfaces from a JSON object",
+            "paragraphs": [
+                  "Paste valid JSON from a representative API response. The generator emits a Root interface for an object and additional interfaces for nested objects. Arrays contain the types observed in the sample; primitive JSON roots use a type alias instead.",
+                  "The example includes a nested user, a string array, a null field and an empty array. Review the names and compile the declarations in your project before using them. A JSON sample describes values that were observed, not every value the API may return."
+            ],
+            "toolSlugs": [
+                  "json-validator"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\"user\":{\"id\":1,\"name\":\"Ada\"},\"tags\":[\"reader\"],\"avatar\":null,\"items\":[]}"
+                  },
+                  {
+                        "label": "Expected TypeScript declarations",
+                        "code": "export interface Root {\n  user: User;\n  tags: string[];\n  avatar: null;\n  items: unknown[];\n}\n\nexport interface User {\n  id: number;\n  name: string;\n}"
+                  }
+            ]
       },
       {
-        "heading": "Add runtime validation when the response is untrusted",
-        "paragraphs": [
-          "An interface helps the TypeScript compiler but does not check the JSON returned by a server. A changed response can still violate your assumptions at runtime.",
-          "Use a Zod schema draft or JSON Schema as a starting point for validation. Review required fields, formats and allowed ranges rather than assuming they can be inferred from a single sample."
-        ],
-        "toolSlugs": [
-          "json-to-zod",
-          "json-to-json-schema"
-        ]
+            "id": "review-null-and-array-types",
+            "heading": "Review null, empty arrays and optional fields",
+            "paragraphs": [
+                  "A field containing null is inferred as null, and an empty array becomes unknown[]. Supply meaningful array members and compare multiple real responses before deciding on element types, optional properties and nullable unions.",
+                  "For example, the generated avatar: null declaration may need a reviewed domain type such as string | null if the API also returns an image URL. The generator cannot discover absent properties or infer optionality from a single object. Mixed object arrays can also produce repeated interface names that need manual consolidation."
+            ],
+            "toolSlugs": []
+      },
+      {
+            "id": "typescript-vs-runtime-validation",
+            "heading": "Use interfaces for static types and validate runtime data separately",
+            "paragraphs": [
+                  "Generated interfaces help the TypeScript compiler but do not validate JSON received over the network. A server can return an unexpected string, missing property or invalid value even when the code compiles.",
+                  "Use a reviewed Zod or JSON Schema contract and a runtime validator when checking external data. Fix JSON syntax first: single-quoted JavaScript object literals, comments and trailing commas are not accepted as JSON input."
+            ],
+            "toolSlugs": [
+                  "json-to-zod",
+                  "json-to-json-schema",
+                  "json-validator"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Object Types",
+            "publisher": "TypeScript Handbook",
+            "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+      }
+],
     overview: [
       "A real JSON response is a useful starting point for TypeScript types because it exposes nested objects, arrays and primitive values. The generator builds readable interfaces from the supplied sample and uses unions when array members have different observed shapes.",
       "Generated declarations describe only the evidence in that sample. Fields absent from the sample cannot be discovered, and a null value does not reveal the non-null type it may hold later.",
@@ -461,20 +490,75 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "yaml-to-json": {
     sections: [
       {
-        "heading": "Inspect resolved YAML data before sending JSON",
-        "paragraphs": [
-          "Paste one YAML document, convert it and check nested maps and sequences in the JSON output. Repair indentation or parser errors before interpreting the resulting structure.",
-          "JSON cannot preserve YAML comments, anchor names or original scalar styles. Test important identifiers, date-like values and quoted strings with the parser used by the receiving application, especially when converting configuration between systems."
-        ],
-        "toolSlugs": [
-          "json-to-yaml",
-          "json-validator"
-        ]
+            "id": "convert-yaml-document",
+            "heading": "Convert one YAML configuration document to JSON",
+            "paragraphs": [
+                  "Paste one YAML document and inspect the JSON output before copying or downloading it. Mappings become JSON objects, sequences become arrays, and scalar values follow the YAML parser’s type rules. No source text is uploaded.",
+                  "Quote identifiers that must remain strings. In the example, \"00123\" keeps its leading zeros, while true and 3 become a boolean and a number. Do not assume that syntactically valid configuration satisfies the rules of the application that will consume it."
+            ],
+            "toolSlugs": [
+                  "json-validator"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input YAML",
+                        "code": "name: \"00123\"\nenabled: true\nretries: 3\ntags: [web, api]"
+                  },
+                  {
+                        "label": "Expected JSON",
+                        "code": "{\n  \"name\": \"00123\",\n  \"enabled\": true,\n  \"retries\": 3,\n  \"tags\": [\n    \"web\",\n    \"api\"\n  ]\n}"
+                  }
+            ]
+      },
+      {
+            "id": "yaml-anchors-and-block-strings",
+            "heading": "Resolve YAML aliases and preserve block-string line breaks",
+            "paragraphs": [
+                  "Aliases refer to values defined by anchors. JSON contains the resolved data rather than the anchor names, comments or original YAML formatting. The example produces the same retries value in defaults and worker.",
+                  "A literal block scalar introduced with | keeps line breaks, which appear as escaped newline characters inside a JSON string. Keep the YAML source if comments, scalar style or anchor names are part of your authoring workflow; converting back from JSON cannot recover those details."
+            ],
+            "toolSlugs": [
+                  "json-to-yaml"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input YAML · anchor and alias",
+                        "code": "defaults: &defaults\n  retries: 3\nworker: *defaults"
+                  },
+                  {
+                        "label": "Expected JSON",
+                        "code": "{\n  \"defaults\": {\n    \"retries\": 3\n  },\n  \"worker\": {\n    \"retries\": 3\n  }\n}"
+                  },
+                  {
+                        "label": "Block-string input",
+                        "code": "message: |\n  first line\n  second line"
+                  },
+                  {
+                        "label": "Expected block-string JSON",
+                        "code": "{\n  \"message\": \"first line\\nsecond line\\n\"\n}"
+                  }
+            ]
+      },
+      {
+            "id": "fix-yaml-conversion",
+            "heading": "Fix YAML parsing errors and values JSON cannot represent",
+            "paragraphs": [
+                  "Check indentation, unmatched quotes and duplicate mapping keys when the parser reports an error. Paste a single document with a value; comments alone contain no data. A stream containing multiple documents separated by --- is not accepted by this converter. The visible error explains why conversion stopped and the previous result is cleared.",
+                  "JSON cannot represent non-finite numbers. YAML values such as .inf, -.inf and .nan now produce an explicit error instead of becoming null. Quote those values when you intend literal strings. Cyclic aliases also cannot be serialized as ordinary JSON; use a finite JSON-compatible data structure."
+            ],
+            "toolSlugs": []
       }
-    ],
+],
+    references: [
+      {
+            "title": "Loading a YAML document",
+            "publisher": "JS-YAML documentation",
+            "url": "https://github.com/nodeca/js-yaml#load-string---options-"
+      }
+],
     overview: [
       "Converting YAML to JSON makes the parsed structure explicit with braces, brackets and quoted property names. XXF uses a standards-based YAML parser and returns consistently indented JSON for inspection or machine use.",
-      "YAML supports features that have no direct formatting equivalent in JSON, including comments, anchors and multiple scalar styles. The resolved data is preserved, but those authoring details are not.",
+      "YAML supports features that have no direct formatting equivalent in JSON, including comments, anchors and multiple scalar styles. Inspect the resolved data and scalar types; those authoring details are not preserved, and values JSON cannot represent need correction before conversion.",
     ],
     steps: ["Paste a complete YAML document", "Convert and resolve any reported syntax error", "Review inferred scalar types before using the JSON in another system"],
     useCases: ["Inspect CI or deployment configuration as explicit data", "Feed a YAML example into JSON-oriented tooling", "Check how quoted and unquoted scalar values are interpreted"],
@@ -749,22 +833,51 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "base64-encoder-decoder": {
     sections: [
       {
-            "heading": "Encode Unicode text without corrupting characters",
+            "id": "encode-utf8-base64",
+            "heading": "Encode Unicode text to Base64 and decode it back",
             "paragraphs": [
-                  "Choose Encode to convert the text to UTF-8 bytes and represent those bytes as standard Base64. Choose Decode to return the decoded bytes as text. Chinese characters and emoji need this byte conversion; treating them as single-byte characters can corrupt them.",
-                  "Copy only the encoded value when decoding. A data URL can include a prefix such as data:text/plain;base64, which is metadata rather than part of the Base64 payload."
+                  "Choose Encode for plain text, or Decode for standard Base64 containing UTF-8 text. Chinese characters and emoji are converted through UTF-8 bytes so they can round-trip without treating each character as a single byte.",
+                  "Use the example below in both directions: encoding the text produces the Base64 value, and decoding that value returns the original text. Use sample loads plain text in Encode mode and its encoded value in Decode mode. Copy or download the converted text locally."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input text · Encode",
+                        "code": "你好 🚀"
+                  },
+                  {
+                        "label": "Expected Base64",
+                        "code": "5L2g5aW9IPCfmoA="
+                  }
+            ]
+      },
+      {
+            "id": "fix-base64-decoding",
+            "heading": "Fix invalid Base64 and non-text payloads",
+            "paragraphs": [
+                  "Copy the encoded value rather than a data URL prefix such as data:text/plain;base64,. Invalid characters or damaged padding can prevent Base64 decoding. For example, %%% is not standard Base64; restore the complete original value instead of guessing missing characters.",
+                  "Successful Base64 decoding only produces bytes. This tool then requires those bytes to be valid UTF-8 text. For example, /w== represents a byte that is not valid UTF-8 on its own and produces an error. Use a binary-file decoder for images or PDFs; this workspace displays text and clears the previous result when conversion fails."
             ],
             "toolSlugs": []
       },
       {
-            "heading": "Base64, Base64URL and JWT are different inputs",
+            "id": "base64-vs-base64url",
+            "heading": "Choose Base64, Base64URL or JWT decoding for the input",
             "paragraphs": [
-                  "Standard Base64 uses + and /, with = padding when needed. Base64URL uses different characters so the value can travel in URLs. Do not assume the two encodings or their padding rules are interchangeable.",
-                  "A JWT also includes separate segments and a signature. Use the JWT Decoder for its structure, and verify the signature in your application before trusting its claims."
+                  "Standard Base64 uses + and /, while Base64URL uses - and _ in those positions. This text converter expects standard Base64. A complete JWT contains separate dot-separated segments and should be inspected in JWT Decoder instead.",
+                  "Base64 is reversible encoding, not encryption or a password-protection method. Percent-encoded URL components also use a different representation. Choose URL Encoder / Decoder for values containing percent escapes rather than treating them as Base64."
             ],
             "toolSlugs": [
-                  "jwt-decoder"
+                  "jwt-decoder",
+                  "url-encoder-decoder"
             ]
+      }
+],
+    references: [
+      {
+            "title": "atob() and Base64 decoding",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/atob"
       }
 ],
     overview: [

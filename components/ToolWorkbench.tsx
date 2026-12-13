@@ -160,6 +160,13 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
     });
   }
 
+  async function loadSample() {
+    const sample = tool.slug === "base64-encoder-decoder" && direction === 1
+      ? await runTool(tool.slug, tool.sample, { direction: 0 })
+      : tool.sample;
+    setInput(sample);
+  }
+
   async function toggleFullscreen() {
     try {
       if (document.fullscreenElement === outputPanelRef.current) await document.exitFullscreen();
@@ -183,6 +190,10 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
 
       {["uuid-generator", "sha256-hash"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">{conversionError}</p>}
 
+      {tool.slug === "base64-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Base64 conversion failed: {conversionError}. Use standard Base64 containing UTF-8 text, without a data URL prefix.</p>}
+      {tool.slug === "json-to-typescript" && conversionError && <p className="workbench__error" role="alert">Could not generate TypeScript: {conversionError}. Paste valid JSON and fix the first syntax error.</p>}
+      {tool.slug === "yaml-to-json" && conversionError && <p className="workbench__error" role="alert">Could not convert YAML: {conversionError}</p>}
+
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
           <div className="editor-panel__head">
@@ -193,7 +204,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
             </div>
             <div className="editor-panel__head-tools">
               <div className="editor-panel__actions">
-                <button className="ghost-button" type="button" onClick={() => setInput(tool.sample)}>Use sample</button>
+                <button className="ghost-button" type="button" onClick={() => void loadSample()}>Use sample</button>
                 <button className="ghost-button" type="button" onClick={() => setInput("")}>Clear</button>
                 {tool.slug === "uuid-generator" && <button className="ghost-button" type="button" onClick={() => void execute()}>Regenerate UUIDs</button>}
                 {tool.reverseSlug && <Link className="ghost-button" href={`/tools/${tool.reverseSlug}/`}>Reverse tool ↔</Link>}

@@ -146,3 +146,38 @@ test('UUID batches enforce whole-number limits and regenerate valid v4 identifie
     await assert.rejects(runTool('uuid-generator', count), /whole-number UUID count from 1 to 100/);
   }
 });
+
+test('Base64 Unicode example round-trips and rejects malformed or non-UTF-8 input', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const [input, expected] = toolEditorial['base64-encoder-decoder'].sections[0].codeBlocks;
+  assert.equal(await runTool('base64-encoder-decoder', input.code), expected.code);
+  assert.equal(await runTool('base64-encoder-decoder', expected.code, {direction:1}), input.code);
+  assert.equal(await runTool('base64-encoder-decoder', '5L2g5aW9\nIPCfmoA=', {direction:1}), input.code);
+  for (const value of ['%%%', '/w==']) await assert.rejects(runTool('base64-encoder-decoder',value,{direction:1}));
+});
+
+test('TypeScript worked example includes nested interfaces and sample-only boundaries', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const [input, expected] = toolEditorial['json-to-typescript'].sections[0].codeBlocks;
+  assert.equal(await runTool('json-to-typescript',input.code), expected.code);
+  assert.match(await runTool('json-to-typescript','[1,"two",null]'), /Root = \(number \| string \| null\)\[\]/);
+  await assert.rejects(runTool('json-to-typescript','{"ready":true,}'));
+});
+
+test('YAML examples preserve strings, resolve aliases and reject lossy number conversion', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const section of toolEditorial['yaml-to-json'].sections.filter(section=>section.codeBlocks)) {
+    for (let i=0;i<section.codeBlocks.length;i+=2) {
+      const [input, expected] = section.codeBlocks.slice(i,i+2);
+      assert.equal(await runTool('yaml-to-json',input.code), expected.code, section.id);
+    }
+  }
+  for (const yaml of ['value: .inf','value: -.inf','nested: [.nan]']) {
+    await assert.rejects(runTool('yaml-to-json',yaml), /JSON cannot represent NaN or Infinity/);
+  }
+  assert.equal(await runTool('yaml-to-json','value: ".inf"'), '{\n  "value": ".inf"\n}');
+  assert.equal(await runTool('yaml-to-json','null'), 'null');
+  await assert.rejects(runTool('yaml-to-json','# comments only'));
+  await assert.rejects(runTool('yaml-to-json','key: 1\nkey: 2'), /duplicat/i);
+  await assert.rejects(runTool('yaml-to-json','a: 1\n---\nb: 2'), /single document/i);
+});

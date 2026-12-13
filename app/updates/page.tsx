@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-13",
+    title: "Unicode Base64, TypeScript drafts and YAML conversion checks",
+    summary: "Expanded task examples and made conversion errors visible for three more tools.",
+    changes: [
+      "Added Unicode Base64 round trips and direction-aware sample input",
+      "Documented nested TypeScript interfaces, nulls, empty arrays and runtime validation limits",
+      "Added YAML scalar, alias and block-string examples and reject non-finite numbers instead of silently converting them to null",
+      "Updated titles, descriptions, common-task links and source references",
+    ],
+  },
+  {
+    date: "2026-12-13",
     title: "URL inspection, exact text hashing and fresh UUID batches",
     summary: "Expanded three task guides and fixed empty-text hashing and UUID batch controls.",
     changes: [

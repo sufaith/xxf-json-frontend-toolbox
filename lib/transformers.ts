@@ -353,8 +353,14 @@ export async function runTool(slug: string, input: string, options: TransformOpt
       return JSON.stringify({ $schema: "https://json-schema.org/draft/2020-12/schema", title: "Root", ...schemaFor(parseJson(input)) }, null, indent);
     case "json-to-yaml":
       return yaml.dump(parseJson(input), { noRefs: true, lineWidth: 100, sortKeys: false });
-    case "yaml-to-json":
-      return JSON.stringify(yaml.load(input), null, indent);
+    case "yaml-to-json": {
+      const parsed = yaml.load(input);
+      if (parsed === undefined) throw new Error("Add a YAML document with a value; comments alone contain no data.");
+      return JSON.stringify(parsed, (_key, value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) throw new Error("JSON cannot represent NaN or Infinity. Quote the YAML value if you intend a string.");
+        return value;
+      }, indent);
+    }
     case "json-to-csv": {
       const records = tableRecords(parseJson(input)).map((record) =>
         Object.fromEntries(Object.entries(record).map(([key, value]) => [key, displayCell(value)])),
