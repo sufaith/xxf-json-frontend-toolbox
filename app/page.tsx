@@ -9,7 +9,7 @@ import { tools } from "@/lib/tools";
 export const metadata: Metadata = {
   title: "Free Online JSON, Image & Video Tools",
   description:
-    `Use ${tools.length} free online tools to format JSON, convert data, compress images, make photo collages and work with HLS video. No account required.`,
+    `Use ${tools.length} free online tools to format and compare JSON, convert data, compress images, make photo collages and work with HLS video. No account required.`,
   twitter: { card: "summary_large_image", title: "Free Online JSON, Image & Video Tools — XXF Tools", description: `Explore ${tools.length} free tools for JSON, images, encoding and HLS video.`, images: ["/og.jpg"] },
   alternates: { canonical: "/" },
   openGraph: {
@@ -43,6 +43,14 @@ const homeFaqs = [
 ];
 
 const taskRoutes = [
+  {
+    title: "Compare JSON revisions",
+    text: "Inspect value changes and decode escaped strings at the correct layer.",
+    guide: "compare-json-and-handle-escaped-strings",
+    tool: "json-diff",
+    guideLabel: "JSON comparison and escaped-string guide",
+    label: "Open JSON Diff"
+  },
   {
     "title": "Convert MP4 for HLS playback",
     "text": "Create the playlist, host every segment and test the final URL.",
@@ -118,7 +126,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-12",
+        dateModified: "2026-12-14",
       },
       {
         "@type": "ItemList",

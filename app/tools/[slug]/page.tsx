@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSenseScript } from "@/components/AdSenseScript";
 import { ImageCompressorWorkbench } from "@/components/ImageCompressorWorkbench";
+import { JsonDiffWorkbench } from "@/components/JsonDiffWorkbench";
 import { M3u8PlayerWorkbench } from "@/components/M3u8PlayerWorkbench";
 import { PhotoCollageWorkbench } from "@/components/PhotoCollageWorkbench";
 import { QrCodeDecoderWorkbench } from "@/components/QrCodeDecoderWorkbench";
@@ -100,7 +101,7 @@ export default async function ToolPage({ params }: Props) {
         author: { "@id": "https://xxf.app/authors/sufaith/#person" },
         reviewedBy: { "@id": organizationId },
         citation: references.map((reference) => reference.url),
-        datePublished: isQrDecoder ? "2026-11-27" : "2026-08-02",
+        datePublished: tool.published ?? (isQrDecoder ? "2026-11-27" : "2026-08-02"),
         lastReviewed: reviewedDate,
         publishingPrinciples: "https://xxf.app/editorial-policy/",
         dateModified: tool.contentUpdated ?? reviewedDate,
@@ -188,7 +189,7 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className={isQrDecoder ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+        {tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">
@@ -209,6 +210,7 @@ export default async function ToolPage({ params }: Props) {
             <span>Scenario</span>
             <p>{example.scenario}</p>
             {tool.sample && <div className="worked-example__input"><small>Included sample input</small><pre><code>{tool.sample}</code></pre></div>}
+            {tool.comparisonSample && <div className="worked-example__input"><small>Included updated JSON</small><pre><code>{tool.comparisonSample}</code></pre></div>}
             {toolResults[tool.slug] && <div className="worked-example__input"><small>Expected output · default settings</small><pre><code>{toolResults[tool.slug]}</code></pre></div>}
             <span>What to notice</span>
             <p>{example.observation}</p>

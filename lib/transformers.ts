@@ -344,6 +344,12 @@ export async function runTool(slug: string, input: string, options: TransformOpt
       return inspectJson(parseJson(input));
     case "json-minifier":
       return JSON.stringify(parseJson(input));
+    case "json-escape-unescape": {
+      if (direction === 0) return JSON.stringify(input);
+      const decoded = parseJson(input);
+      if (typeof decoded !== "string") throw new Error("Unescape requires a complete double-quoted JSON string, not an object, array or other value.");
+      return decoded;
+    }
     case "json-key-sorter":
       return JSON.stringify(deepSort(parseJson(input)), null, indent);
     case "json-to-typescript":

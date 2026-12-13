@@ -1,3 +1,5 @@
+import { extraJsonVerification } from "./extra-json-content.ts";
+
 export type ToolVerification = {
   reviewed?: string;
   level: "Automated" | "Manual" | "Network";
@@ -7,6 +9,7 @@ export type ToolVerification = {
 };
 
 export const toolVerification: Record<string, ToolVerification> = {
+  ...extraJsonVerification,
   "qr-code-decoder": {
     level: "Automated",
     method: "Decode the committed sample image and generated UTF-8, rotated and inverted QR fixtures, then confirm that a blank image returns no result.",

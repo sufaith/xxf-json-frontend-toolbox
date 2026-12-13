@@ -1,6 +1,8 @@
 import type { Guide } from "./guides";
+import { jsonComparisonGuide } from "./extra-json-content.ts";
 
 export const taskGuides: Guide[] = [
+  jsonComparisonGuide,
   {
     "slug": "convert-mp4-to-m3u8-and-host-hls",
     "title": "How to Convert MP4 to M3U8 and Host the HLS Files",

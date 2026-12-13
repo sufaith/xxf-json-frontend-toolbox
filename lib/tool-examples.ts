@@ -1,9 +1,12 @@
+import { extraJsonExamples } from "./extra-json-content.ts";
+
 export type ToolExample = {
   scenario: string;
   observation: string;
 };
 
 export const toolExamples: Record<string, ToolExample> = {
+  ...extraJsonExamples,
   "qr-code-decoder": {
     scenario: "Select Use sample to decode the included QR image for https://xxf.app/",
     observation: "The decoded text is exactly https://xxf.app/. Copy or download the result; the page never navigates to the decoded address. Clear removes both the image preview and its result",

@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-14",
+    title: "JSON comparison, string escaping and searchable tools",
+    summary: "Added two local JSON utilities and search across all 33 tools by name, task and English or Chinese keywords.",
+    changes: [
+      "Compare JSON values with added, removed and changed paths, optional unordered arrays and downloadable reports",
+      "Escape plain text into a JSON string or decode quoted strings with visible syntax feedback",
+      "Find tools by keywords and category, including Chinese task names",
+      "Published a worked JSON comparison guide and linked the new workflow from the homepage",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "JSON minification and practical image export controls",
     summary: "Expanded three tool guides and made image controls match the documented workflows.",
     changes: [

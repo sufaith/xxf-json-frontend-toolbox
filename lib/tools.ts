@@ -1,3 +1,5 @@
+import { extraJsonTools } from "./extra-json-content.ts";
+
 export type ToolCategory = "JSON" | "Data" | "Frontend" | "Encoding" | "Image" | "Video";
 
 export type ToolDefinition = {
@@ -9,17 +11,19 @@ export type ToolDefinition = {
   seoDescription: string;
   seoTitle?: string;
   contentUpdated?: string;
+  published?: string;
   keywords: string[];
   inputLabel: string;
   outputLabel: string;
   action: string;
   sample: string;
+  comparisonSample?: string;
   fileExtension: string;
   reverseSlug?: string;
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder";
+  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff";
 };
 
 const sharedPrivacy = {
@@ -29,6 +33,7 @@ const sharedPrivacy = {
 };
 
 export const tools: ToolDefinition[] = [
+  ...extraJsonTools,
   {
     slug: "qr-code-decoder",
     seoTitle: "QR Code Decoder Online — Images, Screenshots & Wi-Fi",

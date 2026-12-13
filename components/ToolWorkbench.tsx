@@ -33,7 +33,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const copyFeedbackTimerRef = useRef<number | null>(null);
 
   const execute = useCallback(async () => {
-    if (!input.trim() && tool.slug !== "sha256-hash") {
+    if (!input.trim() && !["sha256-hash", "json-escape-unescape"].includes(tool.slug)) {
       setOutput("");
       setJwtCheckedAt(null);
       setConversionError("");
@@ -161,7 +161,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   }
 
   async function loadSample() {
-    const sample = tool.slug === "base64-encoder-decoder" && direction === 1
+    const sample = ["base64-encoder-decoder", "json-escape-unescape"].includes(tool.slug) && direction === 1
       ? await runTool(tool.slug, tool.sample, { direction: 0 })
       : tool.sample;
     setInput(sample);
@@ -199,6 +199,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       {["json-to-xml", "json-key-sorter", "json-to-csv"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">Could not convert input: {conversionError} {tool.slug === "json-to-csv" ? "Paste an array of JSON objects." : "Check the input and correct the reported problem."}</p>}
 
       {tool.slug === "json-minifier" && conversionError && <p className="workbench__error" role="alert">Could not minify JSON: {conversionError} Fix the first syntax error and try again.</p>}
+      {tool.slug === "json-escape-unescape" && conversionError && <p className="workbench__error" role="alert">Could not decode this JSON string: {conversionError} Include its surrounding double quotes and check the escape sequences.</p>}
 
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
@@ -239,7 +240,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
                     ))}
                   </div>
                 )}
-                {tool.slug.includes("json") && !tool.slug.includes("minifier") && tool.slug !== "json-validator" && (
+                {tool.slug.includes("json") && !tool.slug.includes("minifier") && !["json-validator", "json-escape-unescape"].includes(tool.slug) && (
                   <div className="segmented segmented--small" aria-label="Indentation">
                     {[2, 4].map((size) => (
                       <button key={size} className={indent === size ? "is-active" : ""} onClick={() => setIndent(size)} type="button">{size} spaces</button>

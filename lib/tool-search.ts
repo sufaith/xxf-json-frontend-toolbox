@@ -1,0 +1,47 @@
+import type { ToolDefinition, ToolCategory } from "./tools";
+
+const aliases: Record<string, string> = {
+  "json-diff": "JSON对比 对比 差异 比较 两个文件 json difference checker compare comparison",
+  "json-escape-unescape": "JSON转义 反转义 字符串 解码 引号 换行 转义 unicode",
+  "json-formatter": "JSON格式化 美化 缩进 排版 pretty print",
+  "json-validator": "JSON校验 验证 语法 检查",
+  "json-minifier": "JSON压缩 压缩 紧凑 minify",
+  "json-key-sorter": "JSON排序 键排序 排序 sort keys",
+  "json-to-typescript": "JSON转TS TypeScript 类型 接口",
+  "json-to-zod": "Zod 校验 schema",
+  "json-to-json-schema": "JSON Schema 结构 模式",
+  "json-to-yaml": "JSON转YAML 转换 配置",
+  "yaml-to-json": "YAML转JSON 转换 配置",
+  "json-to-csv": "JSON转CSV 表格 转换",
+  "csv-to-json": "CSV转JSON 表格 转换",
+  "json-to-xml": "JSON转XML 转换",
+  "xml-to-json": "XML转JSON 转换",
+  "json-to-html-table": "JSON转HTML 表格 转换",
+  "json-to-markdown-table": "JSON转Markdown 表格 转换",
+  "url-parser": "URL解析 链接 查询参数 参数 分析",
+  "redirect-checker": "重定向 跳转 301 302 链接 检测",
+  "url-encoder-decoder": "URL编码 解码 百分号 转义",
+  "base64-encoder-decoder": "Base64编码 解码 中文",
+  "html-entities": "HTML实体 转义 反转义 编码 解码",
+  "jwt-decoder": "JWT解码 令牌 token 过期",
+  "unix-timestamp-converter": "时间戳 日期 Unix 时间 转换",
+  "color-converter": "颜色 转换 HEX RGB HSL",
+  "uuid-generator": "UUID生成 随机 唯一标识",
+  "sha256-hash": "SHA256 哈希 摘要 校验",
+  "image-compressor": "图片压缩 压缩 图片 照片 缩小 JPG PNG WebP KB image compression",
+  "photo-collage-maker": "图片拼接 拼图 合并照片 拼接 合并 两张照片",
+  "qr-code-decoder": "二维码识别 二维码 解码 扫码 截图",
+  "m3u8-player": "M3U8播放 视频 播放器 HLS 在线播放",
+  "video-to-m3u8": "视频转M3U8 MP4转M3U8 视频 转码 HLS",
+  "css-formatter-minifier": "CSS格式化 CSS压缩 美化 样式",
+};
+function normalize(value: string) { return value.normalize("NFKC").toLowerCase().replace(/[-_/]+/g, " "); }
+
+export function searchTools(tools: ToolDefinition[], query: string, category: ToolCategory | "All" = "All") {
+  const terms = normalize(query).trim().split(/\s+/).filter(Boolean);
+  return tools.filter(tool => {
+    if (category !== "All" && tool.category !== category) return false;
+    const haystack = normalize([tool.name, tool.slug, tool.category, tool.description, ...tool.keywords, aliases[tool.slug] ?? ""].join(" "));
+    return terms.every(term => haystack.includes(term));
+  });
+}

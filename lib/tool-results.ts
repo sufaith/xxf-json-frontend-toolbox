@@ -1,5 +1,6 @@
 // Reproducible output for each deterministic default sample, checked against runTool.
 export const toolResults: Record<string, string> = {
+  "json-escape-unescape": JSON.stringify('Hello "Ada"\nC:\\projects\\demo'),
   "json-formatter": "{\n  \"project\": \"XXF\",\n  \"ready\": true,\n  \"tools\": [\n    \"format\",\n    \"convert\",\n    \"ship\"\n  ],\n  \"encoded\": \">\",\n  \"meta\": {\n    \"version\": 1,\n    \"private\": true\n  }\n}",
   "json-validator": "✓ Valid JSON\n\nRoot type: object\nMaximum depth: 2\nObjects: 2\nArrays: 1\nStrings: 2\nNumbers: 3\nBooleans: 0\nNull values: 0",
   "json-minifier": "{\"name\":\"compact\",\"enabled\":true,\"tags\":[\"api\",\"frontend\"]}",

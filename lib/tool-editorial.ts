@@ -1,3 +1,5 @@
+import { extraJsonEditorial } from "./extra-json-content.ts";
+
 export type ToolEditorial = {
   overview: string[];
   sections?: Array<{ id?: string; heading: string; paragraphs: string[]; toolSlugs: string[]; codeBlocks?: Array<{ label: string; code: string }> }>;
@@ -9,6 +11,7 @@ export type ToolEditorial = {
 };
 
 export const toolEditorial: Record<string, ToolEditorial> = {
+  ...extraJsonEditorial,
   "qr-code-decoder": {
     sections: [
       {
