@@ -90,6 +90,10 @@ function featureLayout(count: number, side: "left" | "top"): Rect[] {
 
 function layoutPresets(count: number) {
   if (count === 1) return [{ id: "full", label: "Full", cells: balancedRows(1, 1) }];
+  if (count === 2) return [
+    { id: "columns", label: "Columns", cells: balancedColumns(2, 2) },
+    { id: "rows", label: "Rows", cells: balancedRows(2, 2) },
+  ];
   const squareRows = Math.max(1, Math.round(Math.sqrt(count)));
   const variants = [
     { id: "grid", label: "Grid", cells: balancedRows(count, squareRows) },

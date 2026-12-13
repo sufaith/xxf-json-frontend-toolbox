@@ -303,17 +303,67 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-minifier": {
     sections: [
       {
-        "heading": "Compact JSON for requests, fixtures and small assets",
-        "paragraphs": [
-          "Paste valid JSON and minify it to remove indentation and insignificant whitespace. Compare the byte counts before copying or downloading the compact output. Whitespace inside a string is part of its value and is not simply removed.",
-          "Keep a readable original for maintenance. Parsing and serialization can normalize number spelling and escape sequences, so a compact result is not a lossless copy of the source text. Use the formatter to inspect the parsed output again."
-        ],
-        "toolSlugs": [
-          "json-formatter",
-          "json-validator"
-        ]
+            "id": "minify-json-online",
+            "heading": "Minify valid JSON into compact text online",
+            "paragraphs": [
+                  "Paste a complete JSON value and the tool parses it before removing formatting whitespace. Compare the input and output byte counts, then copy or download the compact result. Processing stays in this browser tab.",
+                  "The example removes indentation and spaces around separators while keeping the message text, repeated array values and their order. Keep the readable source for maintenance and use JSON Formatter when you need indentation again."
+            ],
+            "toolSlugs": [
+                  "json-formatter"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{\n  \"message\": \"keep two  spaces\",\n  \"items\": [3, 1, 3],\n  \"ready\": true\n}"
+                  },
+                  {
+                        "label": "Expected minified JSON",
+                        "code": "{\"message\":\"keep two  spaces\",\"items\":[3,1,3],\"ready\":true}"
+                  }
+            ]
+      },
+      {
+            "id": "preserve-json-string-spaces",
+            "heading": "Preserve string spaces and array order when shortening JSON",
+            "paragraphs": [
+                  "Whitespace inside a JSON string is part of its value, so it stays in the minified result. Minification does not sort object keys, remove repeated array values or change array order. Use JSON Key Sorter when key-order normalization is the task.",
+                  "This is parse-and-serialize minification, not a lossless source-text rewrite. Duplicate keys can be discarded, number spelling and escapes can be normalized, and large numbers can lose precision. Store identifiers as strings when their exact digits matter."
+            ],
+            "toolSlugs": [
+                  "json-key-sorter"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input JSON",
+                        "code": "{ \"code\": \"00123\", \"text\": \"a b\", \"values\": [3, 1, 3] }"
+                  },
+                  {
+                        "label": "Expected minified JSON",
+                        "code": "{\"code\":\"00123\",\"text\":\"a b\",\"values\":[3,1,3]}"
+                  }
+            ]
+      },
+      {
+            "id": "fix-json-minification",
+            "heading": "Fix invalid JSON and distinguish minification from Gzip",
+            "paragraphs": [
+                  "Comments, trailing commas, single-quoted keys and incomplete documents prevent strict JSON parsing. The workspace shows a visible error and clears the old output. Fix the first reported problem, then try the conversion again.",
+                  "Minification removes formatting; Gzip and Brotli are separate compression methods for transmitted bytes. Minifying JSON also does not encrypt or redact it. Measure actual transfer sizes when deciding how to optimize a website or API response."
+            ],
+            "toolSlugs": [
+                  "json-validator",
+                  "json-formatter"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "JSON.stringify()",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+      }
+],
     overview: [
       "JSON minification removes indentation and insignificant whitespace after parsing the document. The compact result can be smaller for transport or storage, but duplicate keys and numbers outside JavaScript precision limits are not preserved losslessly.",
       "Because the input is parsed first, this tool also catches invalid JSON instead of compressing broken syntax. The byte counters make the whitespace savings visible before you replace an existing asset.",
@@ -1440,22 +1490,48 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "image-compressor": {
     sections: [
       {
-            "heading": "Reduce file size with format, quality and dimensions",
+            "id": "compress-images-online",
+            "heading": "Compress JPG, PNG and WebP images in a local batch",
             "paragraphs": [
-                  "Resize an image to the dimensions needed by its destination before lowering quality. Sending a full camera-resolution photo for a small on-page preview wastes bytes even when compression is enabled.",
-                  "Compare JPEG and WebP for photographs. Use PNG when you need its supported transparency or sharp graphics, and inspect the output because lowering PNG quality in this tool can quantize colors."
-            ],
-            "toolSlugs": []
-      },
-      {
-            "heading": "Compress a batch or an exported photo collage",
-            "paragraphs": [
-                  "Add up to 20 supported files, compare the output sizes and download results separately or as a ZIP. Compression savings depend on how efficiently the original files were encoded; already optimized files may have little room to shrink.",
-                  "Keep the original images. Repeatedly recompressing a lossy output can reduce detail, and browser canvas exports may remove source metadata. For a multi-photo composition, create the collage first and compress a copy of the finished image."
+                  "Add up to 20 PNG, JPEG or WebP files, each no larger than 25 MB. Choose an output format, then compare the original and resulting sizes in the queue. Download individual results or wait for the batch and choose Download all for a ZIP.",
+                  "Smart compares supported output candidates and keeps the smallest result. At unchanged dimensions, Smart and Keep type can retain the original file when it is smaller. Compression is not guaranteed to reduce every image, especially an already optimized source."
             ],
             "toolSlugs": [
                   "photo-collage-maker"
             ]
+      },
+      {
+            "id": "resize-and-preserve-png",
+            "heading": "Resize dimensions and choose PNG color handling deliberately",
+            "paragraphs": [
+                  "Set Maximum dimension to limit the longest side while preserving the aspect ratio. Smaller inputs are not enlarged. For example, a 4000 × 3000 source limited to 1280 pixels becomes 1280 × 960; this dimension example does not predict a file size.",
+                  "PNG output below 99% quality reduces RGB color precision in this tool. Select PNG and 100% to skip that color-quantization step. Resizing, browser color handling and canvas export can still change the file or its metadata; keep the original when source fidelity matters."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Dimension example · not a file-size promise",
+                        "code": "Source: 4000 × 3000 px\nMaximum dimension: 1280 px\nResult: 1280 × 960 px"
+                  }
+            ]
+      },
+      {
+            "id": "meet-image-size-limit",
+            "heading": "Work toward a file-size limit without promising exact KB output",
+            "paragraphs": [
+                  "There is no exact target-size setting. Reduce dimensions, compare JPEG or WebP for photographs, then adjust quality and inspect the result at its intended display size. Check the measured output against the limit rather than assuming a fixed percentage reduction.",
+                  "PNG and WebP can preserve transparency, while JPEG export uses an opaque background. Check transparent edges, text and fine detail before sharing. For a multi-photo composition, finish the collage first and compress a copy of its exported image."
+            ],
+            "toolSlugs": [
+                  "photo-collage-maker"
+            ]
+      }
+],
+    references: [
+      {
+            "title": "Canvas image export formats and quality",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
       }
 ],
     overview: [
@@ -1464,28 +1540,58 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     ],
     steps: ["Drop or choose up to 20 supported images", "Select smart, WebP, JPEG or PNG output and adjust quality or dimensions", "Compare savings and previews, then download individual files or one ZIP"],
     useCases: ["Prepare product and article images for the web", "Resize oversized screenshots before sharing", "Create lighter WebP alternatives from JPEG or PNG sources"],
-    notes: ["PNG output below 99% quality quantizes RGB values in this tool; use full quality and unchanged dimensions when exact pixels matter", "Browser canvas export can remove metadata such as EXIF orientation, location and camera details"],
+    notes: ["PNG output below 99% quality quantizes RGB values in this tool; choose PNG at 100% to skip intentional color quantization and keep the original when exact source fidelity matters", "Browser canvas export can remove metadata such as EXIF orientation, location and camera details"],
     guideSlugs: ["prepare-images-for-the-web"],
   },
   "photo-collage-maker": {
     sections: [
       {
-            "heading": "Make a side-by-side comparison or photo grid",
+            "id": "combine-two-photos",
+            "heading": "Combine two photos side by side or stack them vertically",
             "paragraphs": [
-                  "Choose the photo count before selecting a preset. Use columns for side-by-side photos, rows for a vertical comparison, or a grid to give several images equal space. Featured layouts give one image more emphasis.",
-                  "Drag each photo inside its frame to keep the subject visible. A frame can crop part of the source image; the original photo is not edited by repositioning it in the collage."
+                  "Add your photos, set Photo count to 2, and choose Columns for a side-by-side comparison or Rows for a vertical composition. Both choices remain available for two-photo layouts. Set the canvas ratio before fine-tuning each crop.",
+                  "A photo fills its frame and may be cropped. Select a photo and drag it inside the frame to keep the subject visible, or use the photo controls for zoom and positioning. Repositioning the crop does not edit the original file."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Two-photo recipe",
+                        "code": "Photo count: 2\nSide by side: Columns\nVertical stack: Rows\nThen adjust each crop and preview the result"
+                  }
+            ]
+      },
+      {
+            "id": "make-photo-grid",
+            "heading": "Arrange a photo grid and adjust spacing or annotations",
+            "paragraphs": [
+                  "Choose a photo count up to 16, then compare balanced and featured layouts. Adjust borders, gaps, corner radius and background after selecting the layout. A custom grid can define a different arrangement when the presets do not fit the composition.",
+                  "Add text, arrows, boxes or circles only after checking the crops. Labels and annotations can cover subjects or become difficult to read after export. Use the actual preview to inspect spacing rather than judging only the layout thumbnail."
             ],
             "toolSlugs": []
       },
       {
-            "heading": "Choose a collage size for sharing or printing",
+            "id": "export-collage-image",
+            "heading": "Export JPG or PNG with the intended size and watermark setting",
             "paragraphs": [
-                  "Set the canvas ratio for the destination: square for a compact grid, 16:9 for a wide composition, or 9:16 for a vertical image. Add text after adjusting crops so labels do not cover important details.",
-                  "Export a JPG or PNG and inspect its pixel dimensions before printing. A paper-shaped aspect ratio alone does not guarantee enough resolution for a large print. Compress a copy when a website or message has a file-size limit."
+                  "Choose High JPG for 94% JPEG quality, Standard JPG for a smaller 76% setting, or Lossless PNG to avoid JPEG encoding artifacts. Leave the optional watermark disabled for an export without a watermark, or enable it with your own text.",
+                  "Canvas ratio and pixel dimensions are different from physical print size. The current standard ratios produce the example dimensions below; check the footer before downloading. A paper-shaped ratio alone does not guarantee enough resolution for a large print. Compress a copy if the destination has a file-size limit."
             ],
             "toolSlugs": [
                   "image-compressor"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Current standard-ratio examples",
+                        "code": "1:1 → 1400 × 1400 px\n16:9 → 1400 × 788 px\n9:16 → 1000 × 1778 px"
+                  }
             ]
+      }
+],
+    references: [
+      {
+            "title": "Canvas image export formats and quality",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob"
       }
 ],
     overview: [

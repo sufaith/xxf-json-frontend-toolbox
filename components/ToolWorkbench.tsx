@@ -198,6 +198,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
 
       {["json-to-xml", "json-key-sorter", "json-to-csv"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">Could not convert input: {conversionError} {tool.slug === "json-to-csv" ? "Paste an array of JSON objects." : "Check the input and correct the reported problem."}</p>}
 
+      {tool.slug === "json-minifier" && conversionError && <p className="workbench__error" role="alert">Could not minify JSON: {conversionError} Fix the first syntax error and try again.</p>}
+
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
           <div className="editor-panel__head">

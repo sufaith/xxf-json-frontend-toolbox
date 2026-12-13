@@ -190,7 +190,7 @@ export function ImageCompressorWorkbench() {
   const originalTotal = sources.reduce((total, source) => total + source.file.size, 0);
   const compressedTotal = readyItems.reduce((total, item) => total + item.result.blob.size, 0);
   const allReady = sources.length > 0 && readyItems.length === sources.length;
-  const totalSavings = allReady && originalTotal > 0 ? Math.max(0, Math.round((1 - compressedTotal / originalTotal) * 100)) : 0;
+  const totalSavings = allReady && originalTotal > 0 ? Math.round((1 - compressedTotal / originalTotal) * 100) : 0;
 
   function addFiles(fileList: FileList | File[]) {
     const available = Math.max(0, maxFiles - sources.length);
@@ -285,8 +285,8 @@ export function ImageCompressorWorkbench() {
           </fieldset>
           <label className="compressor-field compressor-quality">
             <span>Quality <b>{quality}%</b></span>
-            <input type="range" min="40" max="95" step="1" value={quality} onChange={(event) => setQuality(Number(event.target.value))} />
-            <small>78% balances clean detail with a smaller file.</small>
+            <input type="range" min="40" max="100" step="1" value={quality} onChange={(event) => setQuality(Number(event.target.value))} />
+            <small>PNG below 99% reduces colors; use 100% to skip that step. Compare detail after compression.</small>
           </label>
           <label className="compressor-field">
             <span>Maximum dimension</span>
@@ -334,7 +334,7 @@ export function ImageCompressorWorkbench() {
                         {result?.status === "error" ? <p className="compressor-card__error">{result.message}</p> : (
                           <div className="compressor-card__result">
                             <span>{result?.status === "processing" || !result ? "Compressing…" : `${formatBytes(ready!.blob.size)} · ${ready!.mime.replace("image/", "").toUpperCase()}`}</span>
-                            {ready && <b className={savings > 0 ? "is-saving" : ""}>{savings > 0 ? `−${savings}%` : "Best kept"}</b>}
+                            {ready && <b className={savings > 0 ? "is-saving" : ""}>{savings > 0 ? `−${savings}%` : savings < 0 ? `+${Math.abs(savings)}%` : "Same size"}</b>}
                           </div>
                         )}
                         <div className={`compressor-progress ${ready ? "is-ready" : ""}`}><span /></div>
@@ -352,7 +352,7 @@ export function ImageCompressorWorkbench() {
       <footer className="compressor-summary">
         <span className="compressor-summary__message" role="status" aria-live="polite">{message}</span>
         <div className="compressor-summary__totals">
-          {sources.length > 0 && <><span><small>Original</small><b>{formatBytes(originalTotal)}</b></span><i>→</i><span><small>Compressed</small><b>{allReady ? formatBytes(compressedTotal) : "…"}</b></span><em>{allReady ? `${totalSavings}% saved` : "Working"}</em></>}
+          {sources.length > 0 && <><span><small>Original</small><b>{formatBytes(originalTotal)}</b></span><i>→</i><span><small>Compressed</small><b>{allReady ? formatBytes(compressedTotal) : "…"}</b></span><em>{allReady ? totalSavings >= 0 ? `${totalSavings}% saved` : `${Math.abs(totalSavings)}% larger` : "Working"}</em></>}
           <button type="button" disabled={!allReady || isZipping} onClick={() => void downloadAll()}>{isZipping ? "Building ZIP…" : "Download all"}</button>
         </div>
       </footer>

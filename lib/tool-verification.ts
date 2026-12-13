@@ -38,6 +38,7 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "Syntax validity does not prove compliance with an application schema.",
   },
   "json-minifier": {
+    reviewed: "2026-12-14",
     level: "Automated",
     method: "Minify the included indented object and compare the exact compact string with the committed fixture.",
     invariant: "Only insignificant JSON whitespace is removed after parsing.",
@@ -167,12 +168,14 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "A digest alone does not authenticate its source and is unsuitable for password storage.",
   },
   "image-compressor": {
+    reviewed: "2026-12-14",
     level: "Manual",
     method: "Compare a photograph and transparent graphic at fixed dimensions, recording actual MIME type, pixels and downloaded bytes.",
     invariant: "Selected files stay in the browser and each result reports its real dimensions and size.",
     boundary: "Browser encoders, metadata and visual tolerance affect the useful output choice.",
   },
   "photo-collage-maker": {
+    reviewed: "2026-12-14",
     level: "Manual",
     method: "Load multiple local images, change layout and crop positions, add an annotation, then inspect the exported PNG or JPEG.",
     invariant: "Canvas composition and export happen locally without an upload request.",

@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-14",
+    title: "JSON minification and practical image export controls",
+    summary: "Expanded three tool guides and made image controls match the documented workflows.",
+    changes: [
+      "Added JSON minification examples, source-fidelity limits and visible syntax errors",
+      "Enabled 100% image quality so PNG output can skip intentional RGB quantization and show size increases honestly",
+      "Keep both Columns and Rows presets available for two-photo collages",
+      "Documented batch compression, dimensions, cropping, watermark choices and export formats",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "XML roots, recursive key sorting and CSV export examples",
     summary: "Improved three tool guides and corrected XML output that could contain multiple document roots.",
     changes: [

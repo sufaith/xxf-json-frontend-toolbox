@@ -251,3 +251,14 @@ test('CSV export examples retain later-row fields and quote nested or multiline 
   }
   await assert.rejects(runTool('json-to-csv','{"items":[{"id":1}]}'), /array of JSON objects/);
 });
+
+test('JSON minifier task examples keep string spaces and repeated array positions', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  for (const section of toolEditorial['json-minifier'].sections.filter(section=>section.codeBlocks)) {
+    const [input,expected]=section.codeBlocks;
+    assert.equal(await runTool('json-minifier',input.code),expected.code,section.id);
+    assert.deepEqual(JSON.parse(expected.code),JSON.parse(input.code));
+    assert.ok(Buffer.byteLength(expected.code,'utf8')<Buffer.byteLength(input.code,'utf8'));
+  }
+  await assert.rejects(runTool('json-minifier','{"ready":true,}'));
+});
