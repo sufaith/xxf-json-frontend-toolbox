@@ -33,7 +33,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const copyFeedbackTimerRef = useRef<number | null>(null);
 
   const execute = useCallback(async () => {
-    if (!input.trim()) {
+    if (!input.trim() && tool.slug !== "sha256-hash") {
       setOutput("");
       setJwtCheckedAt(null);
       setConversionError("");
@@ -181,6 +181,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       {tool.slug === "json-validator" && conversionError && <p className="workbench__error" role="alert">Invalid JSON: {conversionError}. Fix the first syntax error and validate again.</p>}
       {tool.slug === "csv-to-json" && conversionError && <p className="workbench__error" role="alert">Could not parse this CSV: {conversionError}. Check the header row, quoted fields and number of columns.</p>}
 
+      {["uuid-generator", "sha256-hash"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">{conversionError}</p>}
+
       <div className={`editor-grid editor-grid--mobile-${mobilePanel}`}>
         <div className="editor-panel">
           <div className="editor-panel__head">
@@ -193,6 +195,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
               <div className="editor-panel__actions">
                 <button className="ghost-button" type="button" onClick={() => setInput(tool.sample)}>Use sample</button>
                 <button className="ghost-button" type="button" onClick={() => setInput("")}>Clear</button>
+                {tool.slug === "uuid-generator" && <button className="ghost-button" type="button" onClick={() => void execute()}>Regenerate UUIDs</button>}
                 {tool.reverseSlug && <Link className="ghost-button" href={`/tools/${tool.reverseSlug}/`}>Reverse tool ↔</Link>}
               </div>
               <span className="editor-panel__stats">{input.length.toLocaleString()} chars · {inputBytes.toLocaleString()} B</span>

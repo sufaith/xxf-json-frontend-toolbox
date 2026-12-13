@@ -68,26 +68,76 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "url-parser": {
     sections: [
       {
-        "heading": "Inspect campaign parameters and nested return URLs",
-        "paragraphs": [
-          "Paste an absolute URL, including its scheme. The parser separates the origin and path from query parameters and the fragment, making long campaign and callback links easier to inspect.",
-          "An encoded URL inside a query value can contain another query string. Expand an eligible value to see its nested parameters instead of decoding the entire outer URL repeatedly."
-        ],
-        "toolSlugs": [
-          "url-encoder-decoder"
-        ]
+            "id": "parse-url-components",
+            "heading": "Parse a URL into host, path, query and fragment",
+            "paragraphs": [
+                  "Paste a complete address, including its http:// or https:// scheme. The details panel separates protocol, origin, host, path and hash, while the query table shows each decoded key and value. The example below keeps both tag entries instead of choosing one.",
+                  "The parser runs in this browser without installing software or requesting the destination. It analyzes an address, not a raw HTTP request or response. Use Redirect Checker when you need to observe HTTP status codes and the final address."
+            ],
+            "toolSlugs": [
+                  "redirect-checker"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input URL",
+                        "code": "https://example.com/search?q=red+shoes&tag=a&tag=b#results"
+                  },
+                  {
+                        "label": "Expected components and query entries",
+                        "code": "{\n  \"Protocol\": \"https:\",\n  \"Origin\": \"https://example.com\",\n  \"Host\": \"example.com\",\n  \"Path\": \"/search\",\n  \"Hash\": \"#results\",\n  \"query\": [\n    [\n      \"q\",\n      \"red shoes\"\n    ],\n    [\n      \"tag\",\n      \"a\"\n    ],\n    [\n      \"tag\",\n      \"b\"\n    ]\n  ]\n}"
+                  }
+            ]
       },
       {
-        "heading": "Repeated keys, encoded separators and URL fragments",
-        "paragraphs": [
-          "A URL can contain repeated keys such as tag=one&tag=two. Keep each occurrence visible: the receiving application decides whether to accept multiple values or choose one.",
-          "An encoded %26 can belong inside one value, while an unencoded & separates parameters. A fragment begins with # and is separate from the query string. Parsing describes these components; use a redirect check when you need the actual HTTP destination."
-        ],
-        "toolSlugs": [
-          "redirect-checker"
-        ]
+            "id": "inspect-query-encoding",
+            "heading": "Inspect repeated query keys, plus signs and empty values",
+            "paragraphs": [
+                  "Query values use form-style decoding: + represents a space, while %2B represents a literal plus. An encoded %26 stays inside one value; an unencoded & separates parameters. Repeated keys remain separate rows in their original order.",
+                  "In the example, q becomes C++ guide and both flag and empty have empty values. This table does not distinguish a key without an equals sign from one followed by an empty value. A fragment starts with # and is separate from the query string."
+            ],
+            "toolSlugs": [
+                  "url-encoder-decoder"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input URL",
+                        "code": "https://example.com/?q=C%2B%2B+guide&flag&empty="
+                  },
+                  {
+                        "label": "Expected query entries",
+                        "code": "[\n  [\n    \"q\",\n    \"C++ guide\"\n  ],\n  [\n    \"flag\",\n    \"\"\n  ],\n  [\n    \"empty\",\n    \"\"\n  ]\n]"
+                  }
+            ]
+      },
+      {
+            "id": "expand-nested-url",
+            "heading": "Expand an encoded URL inside a query parameter",
+            "paragraphs": [
+                  "Some links put another address in a next, return or redirect parameter. The outer query decoding reveals that address as a value. Click an expandable parameter key to inspect the nested query without repeatedly decoding the complete outer URL.",
+                  "In this example, expand next to inspect ref=demo and mode=preview. Expansion stops after three nested levels. Neither parsing nor expansion establishes that a destination is safe or that an application will accept it."
+            ],
+            "toolSlugs": [
+                  "url-encoder-decoder"
+            ],
+            "codeBlocks": [
+                  {
+                        "label": "Input URL",
+                        "code": "https://example.com/?next=https%3A%2F%2Fexample.org%2Fdone%3Fref%3Ddemo%26mode%3Dpreview"
+                  },
+                  {
+                        "label": "Decoded next value",
+                        "code": "https://example.org/done?ref=demo&mode=preview"
+                  }
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "URLSearchParams",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams"
+      }
+],
     overview: [
       "A URL can contain several independent pieces of state: the scheme, host, port, path, fragment and a query string with repeated or encoded values. Reading the whole address as one line makes tracking links and callback URLs unnecessarily hard to debug.",
       "This parser separates those components and lets you inspect query parameters individually. When a parameter contains another encoded URL, expand it to follow the nested value without repeatedly decoding the entire address.",
@@ -874,19 +924,53 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "uuid-generator": {
     sections: [
       {
-        "heading": "Generate random IDs for fixtures and application records",
-        "paragraphs": [
-          "Choose the number of values and generate a batch. Copy or download the newline-separated output for test fixtures or records that accept UUID v4 identifiers.",
-          "Random UUIDs are designed to make accidental collisions extremely unlikely, not mathematically impossible. Keep uniqueness constraints in persistent storage. A UUID is an identifier and should not by itself grant access to a record."
-        ],
-        "toolSlugs": []
+            "id": "generate-uuid-online",
+            "heading": "Generate UUID v4 or GUID values online",
+            "paragraphs": [
+                  "Enter a whole-number count from 1 to 100. The browser generates UUID v4 values locally, one per line. Click Regenerate UUIDs to replace the current batch without changing the count, then copy or download the result.",
+                  "These values are random identifiers, not a sequence derived from the input count. Each regeneration produces a fresh batch. GUID is another commonly used name for this identifier format; check the representation expected by the receiving system."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Example layout · illustrative, not a fixed output",
+                        "code": "550e8400-e29b-41d4-a716-446655440000"
+                  }
+            ]
+      },
+      {
+            "id": "check-uuid-version",
+            "heading": "Recognize UUID version, variant and formatting",
+            "paragraphs": [
+                  "The usual text form contains 32 hexadecimal digits in groups of 8-4-4-4-12, separated by hyphens. For UUID v4, the first digit of the third group is 4 and the first digit of the fourth group is 8, 9, a or b.",
+                  "The generated output is lowercase and has no braces. This tool generates version 4, not timestamp-ordered version 7, name-based version 5 or a device hardware identifier. A layout check does not establish who generated an existing UUID."
+            ],
+            "toolSlugs": []
+      },
+      {
+            "id": "use-bulk-uuids",
+            "heading": "Use bulk UUIDs for fixtures and application records",
+            "paragraphs": [
+                  "Generate a small batch for database fixtures, API examples or client-side records, and check that the output line count matches the requested count. Invalid counts such as 2.5 or 101 produce an explanation instead of silently changing the request.",
+                  "Randomness makes accidental collisions extremely unlikely, not mathematically impossible. Keep uniqueness constraints in persistent storage, and apply normal authorization rules to every record. Possession of a UUID should not by itself grant access."
+            ],
+            "toolSlugs": [
+                  "sha256-hash"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "Crypto.randomUUID()",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID"
+      }
+],
     overview: [
       "UUID version 4 identifiers contain random bits and are useful when independent systems need identifiers without coordinating a central sequence. XXF uses the browser's cryptographic randomUUID implementation and can create up to 100 values at once.",
       "A UUID reduces collision risk but does not prove identity, ownership or authenticity. Treat generated values as identifiers rather than secrets.",
     ],
-    steps: ["Enter the number of UUIDs required from 1 to 100", "Generate and review the newline-separated values", "Copy or download them for fixtures, records or local development"],
+    steps: ["Enter the number of UUIDs required from 1 to 100", "Click Regenerate UUIDs for a fresh batch and review the newline-separated values", "Copy or download them for fixtures, records or local development"],
     useCases: ["Seed database fixtures", "Create client-side identifiers before synchronization", "Prepare example resource IDs for documentation"],
     notes: ["UUIDs are not access tokens and should not be relied on for authorization", "Check whether the destination system expects lowercase, uppercase, braces or another UUID version"],
     guideSlugs: ["sha256-hashes-and-random-uuids"],
@@ -894,19 +978,66 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "sha256-hash": {
     sections: [
       {
-        "heading": "Compare exact text bytes with a SHA-256 digest",
-        "paragraphs": [
-          "Paste the text to hash and review the lowercase hexadecimal output. A SHA-256 digest contains 256 bits, represented here as 64 hexadecimal characters.",
-          "Keep whitespace and line endings consistent when comparing results from another tool. A digest is not encryption or a password-storage scheme, and matching a published digest is useful only when its source is trustworthy."
-        ],
-        "toolSlugs": [
-          "base64-encoder-decoder"
-        ]
+            "id": "calculate-sha256",
+            "heading": "Calculate a SHA-256 hash from exact UTF-8 text",
+            "paragraphs": [
+                  "Paste the text you want to hash. XXF encodes it as UTF-8 and returns a 64-character lowercase hexadecimal digest. Copy or download that text for comparison with another system using the same input bytes.",
+                  "For a reproducible check, enter abc in lowercase with no trailing newline. The output must match the example below. This tool hashes entered text; pasting a filename does not calculate that file’s binary checksum."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Input text · no newline",
+                        "code": "abc"
+                  },
+                  {
+                        "label": "Expected SHA-256 digest",
+                        "code": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+                  }
+            ]
+      },
+      {
+            "id": "hash-empty-and-whitespace",
+            "heading": "Hash an empty string and preserve whitespace",
+            "paragraphs": [
+                  "Clear the input to calculate the SHA-256 digest of an empty string. Whitespace-only text is also accepted: a space and a newline are bytes, not an empty message. The workspace does not trim the text before hashing.",
+                  "If a digest differs from a command-line result, check trailing newlines, spaces, letter case, line endings and Unicode normalization. The browser text field can normalize pasted line endings; use a byte-oriented checksum tool when the original file bytes must be preserved."
+            ],
+            "toolSlugs": [],
+            "codeBlocks": [
+                  {
+                        "label": "Expected SHA-256 digest · empty string",
+                        "code": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                  },
+                  {
+                        "label": "Expected SHA-256 digest · abc followed by one LF newline",
+                        "code": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+                  }
+            ]
+      },
+      {
+            "id": "sha256-hash-vs-encoding",
+            "heading": "Distinguish hashing from encryption and encoding",
+            "paragraphs": [
+                  "SHA-256 produces a fixed-length digest; it does not produce encrypted text that can be decrypted later. Base64 is a reversible representation of bytes, while a UUID is a random identifier. Choose the operation that matches the task.",
+                  "Use a digest to compare exact text with a trusted reference, not to prove who supplied it. A fast unsalted SHA-256 digest alone is unsuitable for storing passwords. This page does not generate HMACs, file checksums or other SHA-2 digest sizes."
+            ],
+            "toolSlugs": [
+                  "base64-encoder-decoder",
+                  "uuid-generator"
+            ]
       }
-    ],
+],
+    references: [
+      {
+            "title": "SubtleCrypto.digest()",
+            "publisher": "MDN Web Docs",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest"
+      }
+],
     overview: [
       "SHA-256 produces a fixed 256-bit digest from an arbitrary byte sequence. XXF encodes the input as UTF-8, runs the browser Web Crypto implementation and returns a lowercase hexadecimal digest.",
-      "A matching hash can confirm that two exact text inputs are identical, but even a trailing newline or different Unicode normalization changes the result completely.",
+      "Comparing digests can help detect changed text, but even a trailing newline or different Unicode normalization changes the result. A matching digest alone does not authenticate the source.",
     ],
     steps: ["Paste the exact text, including intentional whitespace", "Generate the SHA-256 digest", "Compare hashes only when both systems use the same encoding and normalization rules"],
     useCases: ["Verify a text fixture has not changed", "Create a reproducible cache key from public input", "Check a documented SHA-256 example"],

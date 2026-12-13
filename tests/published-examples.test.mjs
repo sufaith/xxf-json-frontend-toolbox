@@ -106,3 +106,43 @@ test('JSON validator examples distinguish syntax errors from valid value types',
     await assert.rejects(runTool('json-validator', invalid));
   }
 });
+
+test('URL parser worked examples preserve repeated keys and nested parameters', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const sections = toolEditorial['url-parser'].sections;
+  const [input, expected] = sections[0].codeBlocks;
+  const url = new URL(input.code);
+  assert.deepEqual({Protocol:url.protocol,Origin:url.origin,Host:url.host,Path:url.pathname,Hash:url.hash,query:Array.from(url.searchParams)}, JSON.parse(expected.code));
+  const [queryInput, queryExpected] = sections[1].codeBlocks;
+  assert.deepEqual(Array.from(new URL(queryInput.code).searchParams), JSON.parse(queryExpected.code));
+  const [nestedInput, nestedExpected] = sections[2].codeBlocks;
+  assert.equal(new URL(nestedInput.code).searchParams.get('next'), nestedExpected.code);
+});
+
+test('SHA-256 examples distinguish empty text, whitespace and exact line endings', async () => {
+  const { toolEditorial } = await import('../lib/tool-editorial.ts');
+  const { createHash } = await import('node:crypto');
+  const sections = toolEditorial['sha256-hash'].sections;
+  const [input, expected] = sections[0].codeBlocks;
+  assert.equal(await runTool('sha256-hash', input.code), expected.code);
+  const [empty, newline] = sections[1].codeBlocks;
+  assert.equal(await runTool('sha256-hash', ''), empty.code);
+  assert.equal(await runTool('sha256-hash', 'abc\n'), newline.code);
+  for (const text of [' ', '\n', 'abc\r\n', '中文 🚀']) {
+    assert.equal(await runTool('sha256-hash',text), createHash('sha256').update(text,'utf8').digest('hex'));
+  }
+});
+
+test('UUID batches enforce whole-number limits and regenerate valid v4 identifiers', async () => {
+  const pattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  for (const count of [1, 3, 100]) {
+    const batch = (await runTool('uuid-generator', String(count))).split('\n');
+    assert.equal(batch.length, count);
+    for (const uuid of batch) assert.match(uuid, pattern);
+    assert.equal(new Set(batch).size, count);
+  }
+  assert.notEqual(await runTool('uuid-generator','3'), await runTool('uuid-generator','3'));
+  for (const count of ['', '0', '-1', '101', '2.5', '3abc', 'NaN']) {
+    await assert.rejects(runTool('uuid-generator', count), /whole-number UUID count from 1 to 100/);
+  }
+});

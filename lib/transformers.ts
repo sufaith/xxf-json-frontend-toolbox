@@ -398,7 +398,9 @@ export async function runTool(slug: string, input: string, options: TransformOpt
     case "color-converter":
       return colorReport(input);
     case "uuid-generator": {
-      const count = Math.min(100, Math.max(1, Number.parseInt(input.trim(), 10) || 1));
+      const value = input.trim();
+      const count = Number(value);
+      if (!/^\d+$/.test(value) || !Number.isInteger(count) || count < 1 || count > 100) throw new Error("Enter a whole-number UUID count from 1 to 100.");
       return Array.from({ length: count }, () => crypto.randomUUID()).join("\n");
     }
     case "sha256-hash": {

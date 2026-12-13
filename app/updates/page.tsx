@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-13",
+    title: "URL inspection, exact text hashing and fresh UUID batches",
+    summary: "Expanded three task guides and fixed empty-text hashing and UUID batch controls.",
+    changes: [
+      "Added URL examples for repeated keys, plus signs, fragments and nested query values",
+      "Enabled SHA-256 calculation for empty strings and whitespace-only input",
+      "Added Regenerate UUIDs and explicit validation of whole-number counts from 1 to 100",
+      "Refreshed titles, descriptions, common-task links and worked examples",
+    ],
+  },
+  {
+    date: "2026-12-13",
     title: "HTML entities, JSON syntax and CSV export workflows",
     summary: "Added worked examples for three more tools and visible error guidance for JSON and CSV input.",
     changes: [
