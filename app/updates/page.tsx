@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-14",
+    title: "QR generation and text-list cleanup",
+    summary: "Added two practical browser tools with matching guides and homepage task links.",
+    changes: [
+      "Generate static QR codes from URLs or text and download PNG or SVG with a four-module quiet zone",
+      "Remove duplicate and blank lines, choose case rules, retain original order or sort naturally",
+      "Published QR verification and text cleanup guides with reproducible examples",
+      "Expanded homepage task links, English keywords and Chinese tool-search aliases",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "JSON comparison, string escaping and searchable tools",
     summary: "Added two local JSON utilities and search across all 33 tools by name, task and English or Chinese keywords.",
     changes: [

@@ -1,6 +1,8 @@
 import type { ToolDefinition, ToolCategory } from "./tools";
 
 const aliases: Record<string, string> = {
+  "qr-code-generator": "二维码生成 生成二维码 网址转二维码 二维码 PNG SVG create generate maker",
+  "duplicate-line-remover": "文本去重 去重 重复行 空行 删除空行 排序 自然排序 关键词列表 URL列表 deduplicate dedupe unique text lines cleaner",
   "json-diff": "JSON对比 对比 差异 比较 两个文件 json difference checker compare comparison",
   "json-escape-unescape": "JSON转义 反转义 字符串 解码 引号 换行 转义 unicode",
   "json-formatter": "JSON格式化 美化 缩进 排版 pretty print",

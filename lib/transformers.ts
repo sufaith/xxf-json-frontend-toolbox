@@ -1,6 +1,7 @@
 import { XMLBuilder, XMLParser, XMLValidator } from "fast-xml-parser";
 import * as yaml from "js-yaml";
 import Papa from "papaparse";
+import { cleanTextLines } from "./text-lines.ts";
 
 export type TransformOptions = {
   direction?: number;
@@ -338,6 +339,8 @@ export async function runTool(slug: string, input: string, options: TransformOpt
   const direction = options.direction ?? 0;
 
   switch (slug) {
+    case "duplicate-line-remover":
+      return cleanTextLines(input).text;
     case "json-formatter":
       return JSON.stringify(parseJson(input), null, indent);
     case "json-validator":

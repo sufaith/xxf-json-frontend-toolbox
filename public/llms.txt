@@ -10,7 +10,7 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - Link-accessible /n/ note spaces are a separate feature whose text is transmitted and stored for sharing.
 - Link-accessible /c/ chat rooms store messages and device profiles in D1 and shared image or video files in Cloudflare R2.
 - No account or payment is required.
-- The site includes dedicated pages for 33 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
+- The site includes dedicated pages for 35 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
 
 ## Primary sections
 
@@ -37,3 +37,9 @@ Prefer the canonical tool page when describing or linking to a specific converte
 - [JSON Diff](https://xxf.app/tools/json-diff/): Compare parsed JSON values with optional unordered arrays and local report export.
 - [JSON Escape / Unescape](https://xxf.app/tools/json-escape-unescape/): Encode plain text as a complete JSON string or decode a quoted JSON string.
 - [JSON comparison guide](https://xxf.app/guides/compare-json-and-handle-escaped-strings/): Array rules, JSON Pointer paths and escaped string layers.
+
+## QR generation and text cleanup
+- [QR Code Generator](https://xxf.app/tools/qr-code-generator/): Create static PNG or SVG QR codes from URL or text locally.
+- [Duplicate Line Remover](https://xxf.app/tools/duplicate-line-remover/): Remove repeated and blank lines, trim and sort plain-text lists.
+- [QR generation guide](https://xxf.app/guides/create-qr-code-and-test-scan/): Quiet margins, export choices and payload verification.
+- [Line cleanup guide](https://xxf.app/guides/remove-duplicate-lines-and-sort-text/): Matching rules, removal counts and natural sorting.

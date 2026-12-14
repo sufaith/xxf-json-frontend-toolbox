@@ -1,4 +1,5 @@
 import { extraJsonExamples } from "./extra-json-content.ts";
+import { practicalExamples } from "./practical-tools-content.ts";
 
 export type ToolExample = {
   scenario: string;
@@ -6,6 +7,7 @@ export type ToolExample = {
 };
 
 export const toolExamples: Record<string, ToolExample> = {
+  ...practicalExamples,
   ...extraJsonExamples,
   "qr-code-decoder": {
     scenario: "Select Use sample to decode the included QR image for https://xxf.app/",

@@ -7,6 +7,8 @@ import { JsonDiffWorkbench } from "@/components/JsonDiffWorkbench";
 import { M3u8PlayerWorkbench } from "@/components/M3u8PlayerWorkbench";
 import { PhotoCollageWorkbench } from "@/components/PhotoCollageWorkbench";
 import { QrCodeDecoderWorkbench } from "@/components/QrCodeDecoderWorkbench";
+import { QrCodeGeneratorWorkbench } from "@/components/QrCodeGeneratorWorkbench";
+import { TextLinesWorkbench } from "@/components/TextLinesWorkbench";
 import { RedirectCheckerWorkbench } from "@/components/RedirectCheckerWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { UrlParserWorkbench } from "@/components/UrlParserWorkbench";
@@ -20,7 +22,7 @@ import { getRelatedTools, toolMap, tools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const mediaWorkbenchSlugs = new Set(["qr-code-decoder", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
+const mediaWorkbenchSlugs = new Set(["qr-code-decoder", "qr-code-generator", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
 
 export const dynamicParams = false;
 
@@ -71,6 +73,7 @@ export default async function ToolPage({ params }: Props) {
   const references = Array.from(new Map([...(editorial.references ?? []), ...relatedGuides.flatMap((guide) => guide.references)].map((reference) => [reference.url, reference])).values()).slice(0, 4);
   const shouldLoadAds = !mediaWorkbenchSlugs.has(tool.slug);
   const isQrDecoder = tool.kind === "qr-code-decoder";
+  const isQrGenerator = tool.kind === "qr-code-generator";
   const reviewedToday = ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(tool.slug);
   const reviewedDate = verification.reviewed ?? (reviewedToday ? "2026-12-13" : "2026-10-06");
   const reviewedLabel = new Date(`${reviewedDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -81,7 +84,7 @@ export default async function ToolPage({ params }: Props) {
   const isVideoPlayer = tool.kind === "m3u8-player";
   const isVideoConverter = tool.kind === "video-to-m3u8";
   const isVideoTool = isVideoPlayer || isVideoConverter;
-  const isImageTool = isPhotoCollage || isImageCompressor || isQrDecoder;
+  const isImageTool = isPhotoCollage || isImageCompressor || isQrDecoder || isQrGenerator;
   const canonical = `https://xxf.app/tools/${tool.slug}/`;
   const organizationId = "https://xxf.app/#organization";
   const applicationId = `${canonical}#application`;
@@ -131,7 +134,9 @@ export default async function ToolPage({ params }: Props) {
         isAccessibleForFree: true,
         publisher: { "@id": organizationId },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
-        featureList: isQrDecoder
+        featureList: isQrGenerator
+          ? ["Local static QR generation", "PNG and SVG downloads", "PNG size and color controls", "Error correction selection", "Four-module quiet zone"]
+          : isQrDecoder
           ? ["Local QR image decoding", "Drop and paste screenshots", "Copy decoded text", "Download text", "No automatic link navigation"]
           : isUrlParser
           ? ["URL component breakdown", "Query parameter inspection", "Nested URL expansion", "Copy parameter values"]
@@ -188,8 +193,8 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seoSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <section className={isQrDecoder ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+      <section className={(isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
+        {isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">

@@ -1,4 +1,5 @@
 import { extraJsonTools } from "./extra-json-content.ts";
+import { practicalTools } from "./practical-tools-content.ts";
 
 export type ToolCategory = "JSON" | "Data" | "Frontend" | "Encoding" | "Image" | "Video";
 
@@ -23,7 +24,7 @@ export type ToolDefinition = {
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff";
+  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines";
 };
 
 const sharedPrivacy = {
@@ -33,6 +34,7 @@ const sharedPrivacy = {
 };
 
 export const tools: ToolDefinition[] = [
+  ...practicalTools,
   ...extraJsonTools,
   {
     slug: "qr-code-decoder",

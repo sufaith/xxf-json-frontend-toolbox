@@ -44,6 +44,22 @@ const homeFaqs = [
 
 const taskRoutes = [
   {
+    title: "Create and verify a QR code",
+    text: "Generate a PNG or SVG and check the exact decoded destination.",
+    guide: "create-qr-code-and-test-scan",
+    tool: "qr-code-generator",
+    guideLabel: "QR generation and scan-testing guide",
+    label: "Open QR Code Generator"
+  },
+  {
+    title: "Clean a keyword or URL list",
+    text: "Remove repeated lines, choose case rules and preserve or sort the order.",
+    guide: "remove-duplicate-lines-and-sort-text",
+    tool: "duplicate-line-remover",
+    guideLabel: "Duplicate-line cleanup and sorting guide",
+    label: "Open Duplicate Line Remover"
+  },
+  {
     title: "Compare JSON revisions",
     text: "Inspect value changes and decode escaped strings at the correct layer.",
     guide: "compare-json-and-handle-escaped-strings",
