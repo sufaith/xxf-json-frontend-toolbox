@@ -9,7 +9,7 @@ import { guideWorkflows } from '../lib/guide-workflows.ts';
 const blocks = (slug) => guideWorkflows[slug].flatMap(section => section.codeBlocks ?? []);
 
 test('published default sample outputs are reproducible', async () => {
-  assert.equal(Object.keys(toolResults).length, 24);
+  assert.equal(Object.keys(toolResults).length, 25);
   for (const [slug, expected] of Object.entries(toolResults)) {
     const tool = tools.find(tool => tool.slug === slug);
     assert.equal(await runTool(slug, tool.sample), expected, slug);

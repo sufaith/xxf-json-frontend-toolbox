@@ -44,6 +44,22 @@ const homeFaqs = [
 
 const taskRoutes = [
   {
+    title: "Test a JavaScript regex",
+    text: "Inspect matched text, UTF-16 offsets and numbered or named capture groups.",
+    guide: "test-javascript-regex-and-read-capture-groups",
+    tool: "regex-tester",
+    guideLabel: "Regex matching and capture-group guide",
+    label: "Open Regex Tester"
+  },
+  {
+    title: "Count text in the correct unit",
+    text: "Compare words, visible clusters, Unicode points and encoded bytes.",
+    guide: "count-words-unicode-characters-and-utf8-bytes",
+    tool: "word-counter",
+    guideLabel: "Word, Unicode and UTF-8 counting guide",
+    label: "Open Word & Character Counter"
+  },
+  {
     title: "Create and verify a QR code",
     text: "Generate a PNG or SVG and check the exact decoded destination.",
     guide: "create-qr-code-and-test-scan",

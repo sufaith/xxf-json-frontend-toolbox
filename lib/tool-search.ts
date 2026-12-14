@@ -1,6 +1,8 @@
 import type { ToolDefinition, ToolCategory } from "./tools";
 
 const aliases: Record<string, string> = {
+  "regex-tester": "正则测试 正则表达式 正则 匹配 捕获组 regex regexp regular expression tester",
+  "word-counter": "字数字符统计 字数统计 字符统计 字符数 单词统计 字节统计 UTF8 中文字数 word count character count text counter",
   "qr-code-generator": "二维码生成 生成二维码 网址转二维码 二维码 PNG SVG create generate maker",
   "duplicate-line-remover": "文本去重 去重 重复行 空行 删除空行 排序 自然排序 关键词列表 URL列表 deduplicate dedupe unique text lines cleaner",
   "json-diff": "JSON对比 对比 差异 比较 两个文件 json difference checker compare comparison",

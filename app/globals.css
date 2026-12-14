@@ -1676,5 +1676,20 @@ button, select { cursor: pointer; }
 .line-summary { padding: 12px 0; font-weight: 700; line-height: 1.7; }
 .practical-workbench :is(textarea,button,select,input):focus-visible { outline: 3px solid #8975cc; outline-offset: 2px; }
 @media(max-width:700px) { .practical-columns { grid-template-columns: 1fr; } .practical-settings { gap: 12px; } .line-options { align-items: start; flex-direction: column; } .line-options label:last-child { flex-direction: column; align-items: start; } }
+
+.regex-pattern { display: grid; gap: 10px; margin-bottom: 20px; font-weight: 700; }
+.regex-pattern input { width: 100%; min-width: 0; border: 1px solid #485043; border-radius: 8px; background: #20251f; color: #eff4e9; padding: 12px; font: 14px/1.6 var(--font-mono),monospace; }
+.regex-results { width: 100%; border-collapse: collapse; text-align: left; }
+.regex-results caption { padding: 12px; color: #53604c; text-align: left; font-size: 13px; }
+.regex-results :is(th,td) { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.regex-results th { background: #e8ebdf; }
+.regex-results td { min-width: 100px; max-width: 360px; }
+.regex-results pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; font: 12px/1.6 var(--font-mono),monospace; }
+.counter-locale { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; font-weight: 700; }
+.text-metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 24px 0; }
+.text-metrics > div { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: #eef1e8; padding: 16px; }
+.text-metrics dt { color: #53604c; font-size: 13px; line-height: 1.5; }
+.text-metrics dd { margin: 10px 0 0; font: 700 28px/1.2 var(--font-mono),monospace; overflow-wrap: anywhere; }
+@media(max-width:700px) { .text-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .counter-locale { align-items: start; flex-direction: column; gap: 8px; } }
 .tool-intent-example pre { max-width: 100%; overflow-x: auto; white-space: pre; padding: 1rem; border-radius: 10px; background: #f1f5f7; }
 .workbench__error { margin: .5rem 0 1rem; padding: .8rem 1rem; border: 1px solid #efb5ad; border-radius: 10px; color: #9a2b21; background: #fff2ef; }

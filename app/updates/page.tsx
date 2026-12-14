@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-14",
+    title: "JavaScript regex tests and Unicode text counts",
+    summary: "Added two local text-analysis tools with task guides and homepage links.",
+    changes: [
+      "Test regex matches and capture groups in a cancellable worker with a two-second deadline",
+      "Inspect UTF-16 match ranges and export bounded JSON match reports",
+      "Count words, graphemes, Unicode code points, UTF-16 units and UTF-8 bytes separately",
+      "Published two worked guides and expanded English keywords and Chinese search aliases",
+    ],
+  },
+  {
+    date: "2026-12-14",
     title: "QR generation and text-list cleanup",
     summary: "Added two practical browser tools with matching guides and homepage task links.",
     changes: [

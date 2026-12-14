@@ -9,6 +9,8 @@ import { PhotoCollageWorkbench } from "@/components/PhotoCollageWorkbench";
 import { QrCodeDecoderWorkbench } from "@/components/QrCodeDecoderWorkbench";
 import { QrCodeGeneratorWorkbench } from "@/components/QrCodeGeneratorWorkbench";
 import { TextLinesWorkbench } from "@/components/TextLinesWorkbench";
+import { RegexTesterWorkbench } from "@/components/RegexTesterWorkbench";
+import { TextCounterWorkbench } from "@/components/TextCounterWorkbench";
 import { RedirectCheckerWorkbench } from "@/components/RedirectCheckerWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { UrlParserWorkbench } from "@/components/UrlParserWorkbench";
@@ -134,7 +136,9 @@ export default async function ToolPage({ params }: Props) {
         isAccessibleForFree: true,
         publisher: { "@id": organizationId },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
-        featureList: isQrGenerator
+        featureList: tool.kind === "regex-tester"
+          ? ["Local JavaScript regex testing", "Numbered and named capture groups", "UTF-16 match positions", "JSON report download", "Cancellable worker with deadline"]
+          : isQrGenerator
           ? ["Local static QR generation", "PNG and SVG downloads", "PNG size and color controls", "Error correction selection", "Four-module quiet zone"]
           : isQrDecoder
           ? ["Local QR image decoding", "Drop and paste screenshots", "Copy decoded text", "Download text", "No automatic link navigation"]
@@ -194,7 +198,7 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className={(isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+        {tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">

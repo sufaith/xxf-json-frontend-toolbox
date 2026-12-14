@@ -1,5 +1,6 @@
 import { extraJsonVerification } from "./extra-json-content.ts";
 import { practicalVerification } from "./practical-tools-content.ts";
+import { textAnalysisVerification } from "./text-analysis-content.ts";
 
 export type ToolVerification = {
   reviewed?: string;
@@ -10,6 +11,7 @@ export type ToolVerification = {
 };
 
 export const toolVerification: Record<string, ToolVerification> = {
+  ...textAnalysisVerification,
   ...practicalVerification,
   ...extraJsonVerification,
   "qr-code-decoder": {

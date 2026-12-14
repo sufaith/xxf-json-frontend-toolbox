@@ -16,9 +16,9 @@ function exportedHtmlPath(pathname) {
 test("home page keeps the tool directory and adds useful editorial content below it", async () => {
   const source = await html("index.html");
   assert.match(source, /<h1>Useful browser tools, with the edges explained\.<\/h1>/i);
-  assert.match(source, /<dt>35<\/dt><dd>working tools<\/dd>/i);
-  assert.match(source, /<dt>19<\/dt><dd>original guides<\/dd>/i);
-  assert.match(source, /<dt>24<\/dt><dd>verified outputs<\/dd>/i);
+  assert.match(source, /<dt>37<\/dt><dd>working tools<\/dd>/i);
+  assert.match(source, /<dt>21<\/dt><dd>original guides<\/dd>/i);
+  assert.match(source, /<dt>25<\/dt><dd>verified outputs<\/dd>/i);
   assert.match(source, /aria-label="Tool categories"/i);
   assert.match(source, /class="category-tabs"/i);
   assert.match(source, /class="tool-card-grid"/i);
@@ -63,10 +63,10 @@ test("home page keeps the tool directory and adds useful editorial content below
   assert.doesNotMatch(source, /codex-preview|react-loading-skeleton|Starter Project/);
 });
 
-test("all 35 tool pages are statically rendered with unique SEO signals", async () => {
+test("all 37 tool pages are statically rendered with unique SEO signals", async () => {
   const directory = new URL("tools/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 35);
+  assert.equal(slugs.length, 37);
   const titles = new Set();
   const descriptions = new Set();
   for (const slug of slugs) {
@@ -102,7 +102,7 @@ test("all 35 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover"].includes(slug) ? /Reviewed December 14, 2026/ : ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
+    assert.match(source, ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 35 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover"].includes(slug) ? /Checked 2026-12-14/ : ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
+    assert.match(source, ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -135,6 +135,17 @@ test("all 35 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /Download text/);
       assert.match(source, /Links never open automatically/);
       assert.doesNotMatch(source, /pagead2\.googlesyndication\.com/);
+    } else if (slug === "regex-tester") {
+      assert.match(source,/Regex Tester workspace/);
+      assert.match(source,/Test regex/);
+      assert.match(source,/Stop test/);
+      assert.match(source,/Download match report/);
+      assert.match(source,/Regex flags/);
+    } else if (slug === "word-counter") {
+      assert.match(source,/Word and Character Counter workspace/);
+      assert.match(source,/Text count results/);
+      assert.match(source,/Characters \(graphemes\)/);
+      assert.match(source,/UTF-8 bytes/);
     } else if (slug === "qr-code-generator") {
       assert.match(source,/QR Code Generator workspace/);
       assert.match(source,/Download PNG/);
@@ -210,14 +221,14 @@ test("all 35 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /fold-icon--collapse/);
     }
   }
-  assert.equal(titles.size, 35);
-  assert.equal(descriptions.size, 35);
+  assert.equal(titles.size, 37);
+  assert.equal(descriptions.size, 37);
 });
 
-test("nineteen editorial guides include primary references and relevant tools", async () => {
+test("twenty-one editorial guides include primary references and relevant tools", async () => {
   const directory = new URL("guides/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 19);
+  assert.equal(slugs.length, 21);
   for (const slug of slugs) {
     const source = await html(`guides/${slug}/index.html`);
     assert.match(source, /TechArticle/);
@@ -231,9 +242,9 @@ test("nineteen editorial guides include primary references and relevant tools", 
     assert.match(source, /aria-label="Article contents"/);
     assert.match(source, /class="article-code"/);
     const fresh = ['convert-mp4-to-m3u8-and-host-hls', 'combine-photos-side-by-side', 'read-qr-code-from-screenshot'];
-    const updated = ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text'].includes(slug) ? '2026-12-14' : slug === 'debug-jwt-tokens-safely' ? '2026-12-13' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
+    const updated = ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text','test-javascript-regex-and-read-capture-groups','count-words-unicode-characters-and-utf8-bytes'].includes(slug) ? '2026-12-14' : slug === 'debug-jwt-tokens-safely' ? '2026-12-13' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
-    assert.ok(source.includes(`"datePublished":"${["compare-json-and-handle-escaped-strings","create-qr-code-and-test-scan","remove-duplicate-lines-and-sort-text"].includes(slug) ? "2026-12-14" : fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
+    assert.ok(source.includes(`"datePublished":"${["compare-json-and-handle-escaped-strings","create-qr-code-and-test-scan","remove-duplicate-lines-and-sort-text","test-javascript-regex-and-read-capture-groups","count-words-unicode-characters-and-utf8-bytes"].includes(slug) ? "2026-12-14" : fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
     assert.match(source, /href="\/tools\//);
     assert.match(source, /href="\/guides\/">Guides<\/a>/);
@@ -252,7 +263,7 @@ test("guide hub exposes every article by topic", async () => {
   assert.match(source, /Primary references included/);
   assert.match(source, /Editorial method/);
   assert.match(source, /Read the full review standards/);
-  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 19);
+  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 21);
   assert.match(source, /https:\/\/xxf\.app\/guides\//);
 });
 
@@ -264,7 +275,7 @@ test("crawler and app files expose the complete canonical surface", async () => 
     readFile(new URL("llms.txt", out), "utf8"),
     readFile(new URL("ads.txt", out), "utf8"),
   ]);
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 64);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 68);
   assert.doesNotMatch(sitemap, /https:\/\/xxf\.app\/animal\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/site-map\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/contact\//);
@@ -451,7 +462,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
   const canonicals = new Set();
   const adScript = /<script async(?:="")? src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-5078282844971985" crossorigin="anonymous"><\/script>/i;
 
-  assert.equal(paths.length, 64);
+  assert.equal(paths.length, 68);
   for (const pathname of paths) {
     const source = await html(exportedHtmlPath(pathname));
     const title = source.match(/<title>(.*?)<\/title>/i)?.[1];
@@ -658,13 +669,13 @@ test("JWT page exposes time-claim guidance and never claims signature verificati
 
 test('common task shortcuts resolve to concrete examples on low-click tool pages', async () => {
   const { toolEditorial } = await import('../lib/tool-editorial.ts');
-  for (const slug of ['redirect-checker', 'qr-code-decoder', 'url-encoder-decoder', 'html-entities', 'json-validator', 'csv-to-json', 'url-parser', 'sha256-hash', 'uuid-generator', 'base64-encoder-decoder', 'json-to-typescript', 'yaml-to-json', 'json-to-yaml', 'json-to-markdown-table', 'json-to-json-schema', 'json-to-xml', 'json-key-sorter', 'json-to-csv', 'json-minifier', 'image-compressor', 'photo-collage-maker', 'json-diff', 'json-escape-unescape', 'qr-code-generator', 'duplicate-line-remover']) {
+  for (const slug of ['redirect-checker', 'qr-code-decoder', 'url-encoder-decoder', 'html-entities', 'json-validator', 'csv-to-json', 'url-parser', 'sha256-hash', 'uuid-generator', 'base64-encoder-decoder', 'json-to-typescript', 'yaml-to-json', 'json-to-yaml', 'json-to-markdown-table', 'json-to-json-schema', 'json-to-xml', 'json-key-sorter', 'json-to-csv', 'json-minifier', 'image-compressor', 'photo-collage-maker', 'json-diff', 'json-escape-unescape', 'qr-code-generator', 'duplicate-line-remover', 'regex-tester', 'word-counter']) {
     const source = await readFile(new URL(`../out/tools/${slug}/index.html`, import.meta.url), 'utf8');
     for (const section of toolEditorial[slug].sections) {
       assert.ok(source.includes(`href="#${section.id}"`), `${slug}: task link`);
       assert.equal(source.split(`id="${section.id}"`).length - 1, 1, `${slug}: unique task target`);
     }
-    assert.match(source, ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover"].includes(slug) ? /Content updated <time dateTime="2026-12-14"/ : /Content updated <time dateTime="2026-12-13"/);
+    assert.match(source, ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Content updated <time dateTime="2026-12-14"/ : /Content updated <time dateTime="2026-12-13"/);
   }
 });
 
@@ -702,4 +713,23 @@ test('practical tools and guides have homepage routes, reciprocal links and curr
     assert.ok(sitemap.includes(`https://xxf.app/guides/${guide}/`));
   }
   assert.match(await html('tools/qr-code-decoder/index.html'),/href="\/tools\/qr-code-generator\/"/);
+});
+
+
+test('regex worker and text-count workflows are exported and linked from home and guides', async () => {
+  const home=await html('index.html');
+  for (const [tool,guide] of [['regex-tester','test-javascript-regex-and-read-capture-groups'],['word-counter','count-words-unicode-characters-and-utf8-bytes']]) {
+    const page=await html(`tools/${tool}/index.html`);
+    const article=await html(`guides/${guide}/index.html`);
+    assert.ok(page.includes(`href="/guides/${guide}/"`));
+    assert.ok(article.includes(`href="/tools/${tool}/"`));
+    assert.ok(home.includes(`href="/tools/${tool}/"`));
+    assert.ok(home.includes(`href="/guides/${guide}/"`));
+    assert.match(page,/"datePublished":"2026-12-14"/);
+  }
+  assert.match(await html('workers/regex-tester.js'),/export function evaluateRegex/);
+  const component=await readFile(new URL('../components/RegexTesterWorkbench.tsx',import.meta.url),'utf8');
+  assert.match(component,/new Worker\("\/workers\/regex-tester\.js"/);
+  assert.doesNotMatch(component,/new RegExp|\.exec\(/);
+  assert.match(component,/worker\.terminate\(/);
 });
