@@ -28,8 +28,9 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "redirect-checker": {
     level: "Network",
-    method: "Trace a public HTTP(S) address hop by hop with both supplied user-agent profiles and compare status and Location values.",
-    invariant: "Every displayed hop must come from an observed HTTP response, not a guessed destination.",
+    reviewed: "2026-12-16",
+    method: "Run the www example with the default profile. Compare the returned 301 and 200 with the expected host, path and query. Test mismatch and incomplete chains with fixtures.",
+    invariant: "Only a completed trace can report a destination match. A loop or stop marker has no final HTTP response.",
     boundary: "Cookie, authentication, region and JavaScript redirects can differ from this server-side request.",
   },
   "json-formatter": {

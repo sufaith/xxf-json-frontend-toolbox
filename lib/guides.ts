@@ -247,10 +247,31 @@ export const guides: Guide[] = [
     topic: "Web platform",
     relatedTools: ["redirect-checker", "url-parser"],
     references: [
+      { title: "Redirects and Google Search", publisher: "Google Search Central", url: "https://developers.google.com/search/docs/crawling-indexing/301-redirects" },
       { title: "Building Protocols with HTTP · Redirection", publisher: "RFC Editor · RFC 9205", url: "https://www.rfc-editor.org/rfc/rfc9205.html#section-4.6.1" },
       { title: "HTTP Semantics · Redirection 3xx", publisher: "RFC Editor · RFC 9110", url: "https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx" },
     ],
     sections: [
+      {
+        heading: "Replay a real www redirect",
+        paragraphs: [
+          "Select Load 301 example in the checker, then Check redirects. On December 16, 2026 the default profile returned the two responses below. The first row belongs to the old hostname. The second belongs to the destination. That makes one redirect, even though the report shows two rows.",
+          "Change only the expected URL to https://xxf.app/tools/url-parser/ and check again. The query mismatch means the actual destination kept ref=demo. For a campaign link that might be exactly what you wanted. For a retired filter parameter you might need to change the routing rule.",
+        ],
+        codeBlocks: [{ label: "Observed GET responses", code: "301  https://www.xxf.app/tools/url-parser/?ref=demo\n200  https://xxf.app/tools/url-parser/?ref=demo" }],
+        toolLinks: [{ slug: "redirect-checker", label: "Run the www example in Redirect Chain Checker" }],
+      },
+      {
+        heading: "Read the first response before the final 200",
+        paragraphs: ["A path change or a temporary redirect can be intentional. For a permanent move to one specific page, use these results to choose what to inspect next."],
+        bullets: [
+          "200 only — the old URL served a response directly. Check for a browser-side redirect if the address changes on screen.",
+          "301 → 302 → 200 — inspect the intermediate URL. If the second rule is always applied, point the old URL directly at the replacement.",
+          "301 → 404 — the move is permanent but the target page is missing. Verify its path, including the trailing slash.",
+          "301 → 200 with a path mismatch — check for a catch-all rule sending unrelated pages to the homepage.",
+          "Loop or hop limit — the trace stopped. Compare the repeated hostnames and paths before trusting any destination.",
+        ],
+      },
       {
         heading: "Start with the complete chain",
         paragraphs: [
@@ -275,7 +296,7 @@ export const guides: Guide[] = [
       {
         heading: "Finish with canonical consistency",
         paragraphs: [
-          "The final URL, canonical link, sitemap entry and internal navigation should agree. Mixed signals force crawlers and visitors through avoidable work and make future migrations harder to reason about.",
+          "Google treats a permanent redirect as a signal for choosing the destination as canonical. A temporary redirect does not send that same signal. For a lasting move, compare the destination with the canonical link, sitemap entry and internal links. Check the canonical selected by Google in Search Console separately.",
         ],
         bullets: ["Use one preferred HTTPS hostname", "Update internal links instead of relying on redirects", "Avoid redirecting missing pages to the homepage", "Retest query strings and fragments after rule changes"],
       },
@@ -548,7 +569,7 @@ for (const guide of guides) {
   guide.description = update.description;
   guide.summary = update.summary;
   guide.relatedGuides = update.relatedGuides;
-  guide.updated = guide.slug === "debug-jwt-tokens-safely" ? "2026-12-13" : "2026-12-11";
+  guide.updated = guide.slug === "diagnose-http-redirect-chains" ? "2026-12-16" : guide.slug === "debug-jwt-tokens-safely" ? "2026-12-13" : "2026-12-11";
   guide.sections.push(...guideWorkflows[guide.slug].map((section, index) => index === 0 ? { ...section, toolLinks: update.toolLinks } : section));
   const words = guide.sections.map((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)].join(" ")).join(" ").split(/\s+/).length;
   guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;

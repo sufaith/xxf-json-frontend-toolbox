@@ -120,9 +120,9 @@ export const guideUpdates: Record<string, GuideUpdate> = {
     ]
   },
   "diagnose-http-redirect-chains": {
-    "title": "How to Check Redirect Chains: 301, 302, 307 and 308",
-    "description": "Trace HTTP redirects, compare permanent and temporary status codes, test mobile routing and check that the final URL agrees with canonical links and sitemaps.",
-    "summary": "Start with the original address and record every HTTP hop. Compare status codes, destinations and method behavior. A final 200 response is only a baseline; check the page and canonical URL as well.",
+    "title": "How to Test a 301 Redirect and Find Extra Hops",
+    "description": "Follow a real www redirect, check for lost query parameters and tell a direct 301 from a chain that ends on the wrong page. Includes a curl example.",
+    "summary": "Write down the destination before you run the test. Check three things independently. Did the old URL send a 301? Did it point directly to the replacement? Did that page return the content you expected?",
     "relatedGuides": [
       "frontend-encoding-cheat-sheet",
       "understand-m3u8-hls-playback"
@@ -130,7 +130,7 @@ export const guideUpdates: Record<string, GuideUpdate> = {
     "toolLinks": [
       {
         "slug": "redirect-checker",
-        "label": "Trace a public redirect chain"
+        "label": "Test your 301 with the redirect chain checker"
       },
       {
         "slug": "url-parser",

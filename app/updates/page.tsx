@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-16",
+    title: "Redirect chain checks for site migrations",
+    summary: "Compare a live redirect with the destination you intended.",
+    changes: [
+      "Show the first redirect, hop count and final HTTP status separately",
+      "Compare the expected URL locally and flag host, path or query differences",
+      "Replay a measured www redirect and copy the observed chain",
+    ],
+  },
+  {
     date: "2026-12-14",
     title: "JavaScript regex tests and Unicode text counts",
     summary: "Added two local text-analysis tools with task guides and homepage links.",

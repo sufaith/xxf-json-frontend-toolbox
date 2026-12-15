@@ -20,8 +20,8 @@ export const toolExamples: Record<string, ToolExample> = {
     observation: "The parser separates the xxf.app origin and formatter path, then exposes three query values. Expanding next reveals the nested example.com URL and its ref parameter without altering the original address",
   },
   "redirect-checker": {
-    scenario: "Check the canonical https://xxf.app/ address with the desktop user agent",
-    observation: "A healthy canonical address should finish on the same HTTPS URL without an avoidable hostname or protocol hop. Repeat with a legacy HTTP or www address to compare the chain",
+    scenario: "Load the www URL Parser example and select Check redirects with the default profile",
+    observation: "Look for one 301 to xxf.app followed by a 200, with /tools/url-parser/ and ?ref=demo preserved",
   },
   "json-formatter": {
     scenario: "Format the included compact project object with two-space indentation",

@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const homeFaqs = [
   {
     question: "Does XXF upload the data I paste into a tool?",
-    answer: "Text and file transformations run in the current browser tab. XXF does not receive or store converter input. The redirect checker is the exception: it sends only the public URL you ask the server to inspect, and the M3U8 player requests the stream directly from its host.",
+    answer: "Text and file transformations run in the current browser tab. XXF does not receive or store converter input. The redirect checker is the exception: it sends the starting URL and user-agent profile to the server, and the M3U8 player requests the stream directly from its host.",
   },
   {
     question: "Are generated types and schemas ready for production?",
@@ -43,6 +43,14 @@ const homeFaqs = [
 ];
 
 const taskRoutes = [
+  {
+    title: "Test a 301 redirect",
+    text: "Trace each hop and compare the final path and query with your intended destination.",
+    guide: "diagnose-http-redirect-chains",
+    tool: "redirect-checker",
+    guideLabel: "How to spot extra hops and lost parameters",
+    label: "Open Redirect Chain Checker"
+  },
   {
     title: "Test a JavaScript regex",
     text: "Inspect matched text, UTF-16 offsets and numbered or named capture groups.",
@@ -158,7 +166,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-14",
+        dateModified: "2026-12-16",
       },
       {
         "@type": "ItemList",

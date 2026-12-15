@@ -76,7 +76,7 @@ export default async function ToolPage({ params }: Props) {
   const shouldLoadAds = !mediaWorkbenchSlugs.has(tool.slug);
   const isQrDecoder = tool.kind === "qr-code-decoder";
   const isQrGenerator = tool.kind === "qr-code-generator";
-  const reviewedToday = ["jwt-decoder", "redirect-checker", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(tool.slug);
+  const reviewedToday = ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(tool.slug);
   const reviewedDate = verification.reviewed ?? (reviewedToday ? "2026-12-13" : "2026-10-06");
   const reviewedLabel = new Date(`${reviewedDate}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   const isPhotoCollage = tool.slug === "photo-collage-maker";
@@ -145,7 +145,7 @@ export default async function ToolPage({ params }: Props) {
           : isUrlParser
           ? ["URL component breakdown", "Query parameter inspection", "Nested URL expansion", "Copy parameter values"]
           : isRedirectChecker
-          ? ["Redirect chain tracing", "Desktop and mobile user agents", "HTTP status inspection", "Final destination detection"]
+          ? ["Redirect chain tracing", "Desktop and mobile user agents", "HTTP status inspection", "Expected URL comparison", "Copy redirect chain"]
             : isVideoConverter
               ? ["Local video to HLS conversion", "M3U8 playlist generation", "MPEG-TS segment output", "ZIP download", "Browser-local WebAssembly processing"]
             : isVideoPlayer

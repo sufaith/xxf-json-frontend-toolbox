@@ -164,14 +164,14 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "id": "check-301",
             "heading": "Check a 301 redirect and the final URL",
             "paragraphs": [
-                  "Enter the old public URL, including http:// or https://, and run the check. Inspect the first status code and each following address. A 301 reports a permanent move; confirm that the final URL is the intended replacement page.",
-                  "The illustrative chain below has one redirect followed by a successful response. A final 200 alone does not establish that the content is correct. Compare HTTP and HTTPS, www and non-www, and old and new paths when reviewing a migration."
+                  "Select Load 301 example and then Check redirects. The starting address uses www. The expected address keeps the same path and ref=demo query on the shorter hostname.",
+                  "Try removing ?ref=demo from the expected address and run the check again. The same 301 and 200 can now produce a query mismatch. This isolates a common migration problem where visitors reach a working page but lose a campaign tag."
             ],
             "toolSlugs": [],
             "codeBlocks": [
                   {
-                        "label": "Illustrative chain · not a live network result",
-                        "code": "https://example.com/old-page\n  301 → https://example.com/new-page\nhttps://example.com/new-page\n  200"
+                        "label": "XXF default profile · observed December 16, 2026",
+                        "code": "301  https://www.xxf.app/tools/url-parser/?ref=demo\n200  https://xxf.app/tools/url-parser/?ref=demo"
                   }
             ]
       },
@@ -207,7 +207,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       "Redirect problems often hide behind a final page that appears normal. A chain may include temporary redirects, an unnecessary www hop, a mobile-only destination or a loop that search crawlers and browsers handle differently.",
       "The checker requests the address through XXF's restricted redirect endpoint and records each HTTP hop. The desktop and mobile user-agent choices help expose routing rules that depend on the requesting browser.",
     ],
-    steps: ["Enter a public http or https URL", "Choose the desktop or mobile user agent and run the check", "Review every status code, destination and the final response before changing server rules"],
+    steps: ["Enter a public HTTP or HTTPS URL and optionally the expected final URL", "Choose a user-agent profile and run Check redirects", "Compare the first status, redirect count and destination, then copy the chain for review"],
     useCases: ["Confirm an HTTP-to-HTTPS or www-to-apex migration", "Find long redirect chains that waste crawl time", "Compare desktop and mobile routing for the same landing page"],
     notes: ["Private, loopback and local-network destinations are blocked to protect the service", "A browser may still behave differently when cookies, authentication or JavaScript navigation are involved"],
     guideSlugs: ["diagnose-http-redirect-chains"],

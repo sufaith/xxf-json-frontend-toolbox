@@ -1693,3 +1693,17 @@ button, select { cursor: pointer; }
 @media(max-width:700px) { .text-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } .counter-locale { align-items: start; flex-direction: column; gap: 8px; } }
 .tool-intent-example pre { max-width: 100%; overflow-x: auto; white-space: pre; padding: 1rem; border-radius: 10px; background: #f1f5f7; }
 .workbench__error { margin: .5rem 0 1rem; padding: .8rem 1rem; border: 1px solid #efb5ad; border-radius: 10px; color: #9a2b21; background: #fff2ef; }
+
+.redirect-checker__input-row + label { margin-top: 16px; }
+.redirect-example { background: transparent; color: var(--acid); border: 1px solid #68715d; border-radius: 8px; padding: 9px 14px; font-size: 13px; cursor: pointer; }
+.redirect-example:hover, .redirect-checker__agents input:focus-visible + span { outline: 2px solid var(--acid); }
+.redirect-privacy, .redirect-checker__results .redirect-checker__note { color: #c7ccc1; font-size: 12px; line-height: 1.55; }
+.redirect-privacy { margin: 14px 0 0; }
+.redirect-summary { padding: 18px; border-bottom: 1px solid #45494d; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.redirect-summary h2 { font-size: 20px; margin: 0; }
+.redirect-summary p { margin: 5px 0; }
+.redirect-summary code { color: #d9ff83; }
+.redirect-warning { color: #ffcc8c; }
+.redirect-checker__chain .redirect-checker__url { white-space: normal; overflow-wrap: anywhere; font-size: 12px; }
+.redirect-checker__chain button, .redirect-checker__agents span, .redirect-checker__status { font-size: 11px; }
+.redirect-checker__empty { color: #565e51; font-size: 12px; }

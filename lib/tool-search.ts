@@ -23,7 +23,7 @@ const aliases: Record<string, string> = {
   "json-to-html-table": "JSON转HTML 表格 转换",
   "json-to-markdown-table": "JSON转Markdown 表格 转换",
   "url-parser": "URL解析 链接 查询参数 参数 分析",
-  "redirect-checker": "重定向 跳转 301 302 链接 检测",
+  "redirect-checker": "重定向检查 跳转链 301检测 302 307 308 链接 检测 最终网址 redirect tools",
   "url-encoder-decoder": "URL编码 解码 百分号 转义",
   "base64-encoder-decoder": "Base64编码 解码 中文",
   "html-entities": "HTML实体 转义 反转义 编码 解码",
