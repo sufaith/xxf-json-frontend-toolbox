@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { hlsSamples } from "@/lib/hls-samples";
 
-function SampleRow({ sample }: { sample: typeof hlsSamples[number] }) {
+// A static page can be visible before the copy handler is attached.
+const subscribe = () => () => {};
+const onClient = () => true;
+const onServer = () => false;
+
+function SampleRow({ sample, ready }: { sample: typeof hlsSamples[number]; ready: boolean }) {
   const url = "https://xxf.app" + sample.path;
   const [message, setMessage] = useState("");
 
@@ -23,7 +28,7 @@ function SampleRow({ sample }: { sample: typeof hlsSamples[number] }) {
       <strong>{sample.name}</strong>
       <code>{url}</code>
       <div>
-        <button type="button" aria-label={`Copy ${sample.id} URL`} onClick={copy}>Copy URL</button>
+        <button type="button" disabled={!ready} aria-label={`Copy ${sample.id} URL`} onClick={copy}>Copy URL</button>
         <Link prefetch={false} href={`/tools/m3u8-player/#sample-${sample.id}`} aria-label={`Play ${sample.id} sample`}>Try in player →</Link>
         <span role="status">{message}</span>
       </div>
@@ -32,9 +37,10 @@ function SampleRow({ sample }: { sample: typeof hlsSamples[number] }) {
 }
 
 export function HlsSampleLinks() {
+  const ready = useSyncExternalStore(subscribe, onClient, onServer);
   return (
     <ul className="hls-samples" aria-label="HLS test stream URLs">
-      {hlsSamples.map(sample => <SampleRow key={sample.id} sample={sample} />)}
+      {hlsSamples.map(sample => <SampleRow key={sample.id} sample={sample} ready={ready} />)}
     </ul>
   );
 }

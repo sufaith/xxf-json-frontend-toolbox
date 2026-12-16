@@ -1732,6 +1732,7 @@ button, select { cursor: pointer; }
 .hls-samples a, .hls-quality label { font-weight: 650; }
 .hls-samples a { text-decoration: underline; text-underline-offset: 3px; }
 .hls-samples button { border: 0; background: #202327; color: #d9ff83; border-radius: 8px; padding: 10px 14px; font: 650 13px/1.4 var(--font-mono), monospace; cursor: pointer; }
+.hls-samples button:disabled { opacity: .55; cursor: wait; }
 .hls-quality { margin: 14px 0; }
 .hls-quality select { max-width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: white; font-size: 14px; }
 .hls-quality small { color: #50574e; font-size: 12px; }

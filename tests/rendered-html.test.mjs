@@ -225,6 +225,15 @@ test("all 37 tool pages are statically rendered with unique SEO signals", async 
   assert.equal(descriptions.size, 37);
 });
 
+test("HLS sample links work without scripts and copy buttons wait for hydration", async () => {
+  const source = await html("guides/hls-test-streams/index.html");
+  for (const id of ["adaptive", "180p", "360p"]) {
+    assert.ok(source.includes(`href="/tools/m3u8-player/#sample-${id}"`));
+    const button = source.match(new RegExp(`<button[^>]*aria-label="Copy ${id} URL"[^>]*>`));
+    assert.ok(button && /\sdisabled\b/.test(button[0]));
+  }
+});
+
 test("twenty-two editorial guides include primary references and relevant tools", async () => {
   const directory = new URL("guides/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
