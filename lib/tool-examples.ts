@@ -124,12 +124,12 @@ export const toolExamples: Record<string, ToolExample> = {
     observation: "The focal frame receives more space while secondary crops can be repositioned independently. The exported file reflects the selected ratio, spacing, background and annotations",
   },
   "m3u8-player": {
-    scenario: "Load a public test master playlist that permits cross-origin browser access",
-    observation: "Safari may report native HLS while other compatible browsers use the HLS engine. A playlist can load successfully even when a later segment, codec or key prevents playback",
+    scenario: "Load the included 13-second HLS test stream and seek to 12 seconds",
+    observation: "The player shows a 320 × 180 picture. Hls.js reports three segments covering 13 seconds. The last second uses segment-002.ts",
   },
   "video-to-m3u8": {
-    scenario: "Convert a short local MP4 with a six-second segment duration",
-    observation: "The ZIP contains one M3U8 media playlist and a sequence of MPEG-TS segments with relative references. Keep every extracted file together when hosting the package",
+    scenario: "Convert the included 13-second MP4 with a six-second segment target",
+    observation: "The ZIP contains playlist.m3u8 and three TS files. The measured durations are 6, 6 and 1 seconds. Keep all four files together when hosting the package",
   },
   "css-formatter-minifier": {
     scenario: "Format the included compact card rules, then switch direction and minify the formatted result",

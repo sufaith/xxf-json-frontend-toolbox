@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { inspectVod } from "@/lib/hls-report";
 import type { FFmpeg } from "@ffmpeg/ffmpeg";
 
 const coreBaseUrl = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm";
@@ -15,6 +16,7 @@ type ConversionOutput = {
   segments: number;
   size: number;
   playlist: string;
+  timing: ReturnType<typeof inspectVod>;
 };
 
 function formatBytes(bytes: number) {
@@ -34,7 +36,7 @@ function isVideoFile(file: File) {
 export function VideoToM3u8Workbench() {
   const inputRef = useRef<HTMLInputElement>(null);
   const ffmpegRef = useRef<FFmpeg | null>(null);
-  const loadPromiseRef = useRef<Promise<FFmpeg> | null>(null);
+
   const outputUrlsRef = useRef<string[]>([]);
   const [source, setSource] = useState<File | null>(null);
   const [segmentDuration, setSegmentDuration] = useState("6");
@@ -58,7 +60,7 @@ export function VideoToM3u8Workbench() {
   }
 
   function selectFile(file: File | undefined) {
-    if (!file) return;
+    if (!file || isConverting) return;
     setError("");
     clearOutput();
     if (!isVideoFile(file)) {
@@ -66,9 +68,9 @@ export function VideoToM3u8Workbench() {
       setError("Choose a video file such as MP4, WebM, MOV, MKV or AVI.");
       return;
     }
-    if (file.size > maxBytes) {
+    if (!file.size || file.size >= maxBytes) {
       setSource(null);
-      setError("For browser conversion, choose a video smaller than 500 MB.");
+      setError("For browser conversion, choose a nonempty video under 500 MiB.");
       return;
     }
     setSource(file);
@@ -89,35 +91,38 @@ export function VideoToM3u8Workbench() {
 
   async function getEngine() {
     if (ffmpegRef.current?.loaded) return ffmpegRef.current;
-    if (loadPromiseRef.current) return loadPromiseRef.current;
-
-    const promise = (async () => {
-      setStatus("Loading the local conversion engine…");
-      const [{ FFmpeg }, { toBlobURL }] = await Promise.all([
-        import("@ffmpeg/ffmpeg"),
-        import("@ffmpeg/util"),
+    setStatus("Loading the conversion engine from jsDelivr…");
+    const { FFmpeg } = await import("@ffmpeg/ffmpeg");
+    const ffmpeg = new FFmpeg();
+    ffmpegRef.current = ffmpeg;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        ffmpeg.load({
+          classWorkerURL: new URL("/workers/ffmpeg/worker.js", window.location.origin).href,
+          coreURL: coreBaseUrl + "/ffmpeg-core.js",
+          wasmURL: coreBaseUrl + "/ffmpeg-core.wasm",
+        }),
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(() => reject(new Error("Engine timeout")), 90000);
+        }),
       ]);
-      const ffmpeg = new FFmpeg();
-      await ffmpeg.load({
-        coreURL: await toBlobURL(`${coreBaseUrl}/ffmpeg-core.js`, "text/javascript"),
-        wasmURL: await toBlobURL(`${coreBaseUrl}/ffmpeg-core.wasm`, "application/wasm"),
-      });
-      ffmpegRef.current = ffmpeg;
       setIsEngineLoaded(true);
       return ffmpeg;
-    })().catch((loadError) => {
-      loadPromiseRef.current = null;
-      throw loadError;
-    });
-    loadPromiseRef.current = promise;
-    return promise;
+    } catch {
+      ffmpeg.terminate();
+      ffmpegRef.current = null;
+      throw new Error("Could not load the FFmpeg engine. Check access to jsDelivr and retry.");
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   async function convert(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!source || isConverting) return;
     setIsConverting(true);
-    setProgress(1);
+    setProgress(0);
     setError("");
     clearOutput();
 
@@ -131,12 +136,19 @@ export function VideoToM3u8Workbench() {
       const inputName = `input.${extension}`;
       const existingFiles = await ffmpeg.listDir(".");
       await Promise.all(existingFiles
-        .filter((file) => !file.isDir && (file.name === "playlist.m3u8" || /^segment-\d+\.ts$/.test(file.name) || file.name === inputName))
+        .filter((file) => !file.isDir && (file.name === "playlist.m3u8" || /^segment-\d+\.ts$/.test(file.name) || /^input\.[a-z0-9]+$/.test(file.name)))
         .map((file) => ffmpeg.deleteFile(file.name)));
       await ffmpeg.writeFile(inputName, await fetchFile(source));
       setStatus("Converting video to HLS segments…");
+      const onProgress = ({ progress }: { progress: number }) => {
+        if (Number.isFinite(progress)) setProgress(Math.max(1, Math.min(98, Math.round(progress * 100))));
+      };
+      ffmpeg.on("progress", onProgress);
       const exitCode = await ffmpeg.exec([
         "-i", inputName,
+        "-map", "0:v:0", "-map", "0:a:0?",
+        "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2",
+        "-force_key_frames", "expr:gte(t,n_forced*" + segmentDuration + ")",
         "-c:v", "libx264",
         "-preset", "veryfast",
         "-crf", "23",
@@ -149,7 +161,7 @@ export function VideoToM3u8Workbench() {
         "-hls_flags", "independent_segments",
         "-hls_segment_filename", "segment-%03d.ts",
         "playlist.m3u8",
-      ]);
+      ]).finally(() => ffmpeg.off("progress", onProgress));
       if (exitCode !== 0) throw new Error("FFmpeg could not convert this video. Try a smaller or standard video file.");
 
       const playlistData = await ffmpeg.readFile("playlist.m3u8", "utf8");
@@ -159,6 +171,9 @@ export function VideoToM3u8Workbench() {
         .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
       if (!segmentFiles.length) throw new Error("No HLS segments were created. Try another video file.");
 
+      setStatus("Checking the playlist and packing the ZIP…");
+      setProgress(99);
+      const timing = inspectVod(playlist, segmentFiles.map(file => file.name));
       const zip = new JSZip();
       zip.file("playlist.m3u8", playlist);
       for (const segment of segmentFiles) zip.file(segment.name, await ffmpeg.readFile(segment.name));
@@ -169,7 +184,7 @@ export function VideoToM3u8Workbench() {
       const zipUrl = URL.createObjectURL(zipBlob);
       const playlistUrl = URL.createObjectURL(new Blob([playlist], { type: "application/vnd.apple.mpegurl" }));
       outputUrlsRef.current = [zipUrl, playlistUrl];
-      setOutput({ zipUrl, playlistUrl, zipName, playlistName, segments: segmentFiles.length, size: zipBlob.size, playlist });
+      setOutput({ zipUrl, playlistUrl, zipName, playlistName, segments: segmentFiles.length, size: zipBlob.size, playlist, timing });
       setProgress(100);
       setStatus("Done · your HLS package is ready.");
     } catch (conversionError) {
@@ -177,6 +192,10 @@ export function VideoToM3u8Workbench() {
       setError(conversionError instanceof Error ? conversionError.message : "The video could not be converted.");
       setStatus("Conversion stopped.");
     } finally {
+      // Release the input, output and high-water WASM heap together.
+      ffmpegRef.current?.terminate();
+      ffmpegRef.current = null;
+      setIsEngineLoaded(false);
       setIsConverting(false);
     }
   }
@@ -194,7 +213,7 @@ export function VideoToM3u8Workbench() {
     <section className="video-converter-workbench" aria-label="Video to M3U8 workspace">
       <header className="utility-workbench__hero">
         <div>
-          <h1>Video to M3U8 Converter</h1>
+          <h1>MP4 to M3U8 Converter</h1>
           <p>Convert MP4 and other local videos into an M3U8 playlist and HLS segments. Download the complete package without uploading your video.</p>
         </div>
         <span className="video-converter__engine">{isEngineLoaded ? "ENGINE READY" : "LOCAL WASM"}</span>
@@ -210,7 +229,7 @@ export function VideoToM3u8Workbench() {
             onDragLeave={(event) => { if (event.currentTarget === event.target) setIsDragging(false); }}
             onDrop={handleDrop}
           >
-            <input ref={inputRef} id="video-to-m3u8-file" type="file" accept="video/*,.mkv,.avi" onChange={handleFileChange} />
+            <input ref={inputRef} id="video-to-m3u8-file" type="file" disabled={isConverting} accept="video/*,.mkv,.avi" onChange={handleFileChange} />
             <span className="video-converter__drop-icon" aria-hidden="true">↓</span>
             <b>{source ? source.name : "Drop a video here"}</b>
             <small>{source ? `${formatBytes(source.size)} · ready to convert` : "or click to choose MP4, WebM, MOV, MKV or AVI"}</small>
@@ -218,18 +237,24 @@ export function VideoToM3u8Workbench() {
           <aside className="video-converter__settings">
             <span className="video-converter__settings-label">HLS settings</span>
             <label htmlFor="hls-segment-duration">Segment duration</label>
-            <select id="hls-segment-duration" value={segmentDuration} onChange={(event) => setSegmentDuration(event.target.value)} disabled={isConverting}>
-              <option value="4">4 seconds · low latency</option>
+            <select id="hls-segment-duration" value={segmentDuration} onChange={(event) => {
+              clearOutput();
+              setError("");
+              setSegmentDuration(event.target.value);
+              setStatus(source ? "Ready to convert with the new duration." : "Choose a video to create an HLS package.");
+            }} disabled={isConverting}>
+              <option value="4">4 seconds · shorter segments</option>
               <option value="6">6 seconds · balanced</option>
               <option value="10">10 seconds · fewer files</option>
             </select>
-            <p>Output uses H.264 video, AAC audio and MPEG-TS segments for broad HLS compatibility.</p>
+            <p>One H.264 rendition with AAC when audio is present. The final TS segment can be shorter than the target.</p>
           </aside>
         </div>
         <div className="video-converter__actions">
-          <button type="submit" className="primary-button" disabled={!source || isConverting}>{isConverting ? `Converting ${progress}%` : "Convert to M3U8"}</button>
+          <button type="submit" className="primary-button" disabled={!source || isConverting}>{isConverting ? (progress ? `Converting ${progress}%` : "Preparing…") : "Convert to M3U8"}</button>
           <button type="button" className="ghost-button" onClick={clearWorkspace} disabled={isConverting}>Clear</button>
-          <span>Runs locally · nothing is uploaded · max 500 MB</span>
+          <span>Runs locally · nothing is uploaded · under 500 MiB</span>
+          <a href="/samples/hls/xxf-test.mp4" className="video-demo-link" download>Download 13s sample MP4</a>
         </div>
       </form>
 
@@ -244,6 +269,7 @@ export function VideoToM3u8Workbench() {
             <div><span className="utility-workbench__eyebrow">Conversion complete</span><h2>{output.segments} HLS segments ready</h2></div>
             <span>{formatBytes(output.size)}</span>
           </div>
+          <p className="hls-timing">Playlist duration {output.timing.duration.toFixed(2)} s · Segments {output.timing.shortest.toFixed(2)}–{output.timing.longest.toFixed(2)} s · All TS references matched</p>
           <div className="video-converter__result-actions">
             <a className="primary-button" href={output.zipUrl} download={output.zipName}>Download HLS package</a>
             <a className="ghost-button" href={output.playlistUrl} download={output.playlistName}>Download M3U8</a>
@@ -252,7 +278,7 @@ export function VideoToM3u8Workbench() {
         </section>
       )}
 
-      <p className="video-converter__note">The ZIP contains the playlist and every referenced segment. Upload the extracted files to the same folder on your server or CDN before using the M3U8 URL.</p>
+      <p className="video-converter__note">The first conversion downloads the FFmpeg engine from jsDelivr. The ZIP contains the playlist and every referenced segment. Upload the extracted files to the same folder on your server or CDN before using the M3U8 URL.</p>
     </section>
   );
 }

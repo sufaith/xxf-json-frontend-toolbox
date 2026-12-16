@@ -252,12 +252,23 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
   ],
   "understand-m3u8-hls-playback": [
     {
-      heading: "Recognize a minimal media playlist",
+      heading: "Try a working HLS test stream",
       paragraphs: [
-        "This teaching fixture describes two six-second MPEG-TS segments and marks the presentation complete. It is a media playlist, not an adaptive master playlist. It will play only if real, compatible segment files are served at the listed paths; the text below is not a bundled video or a claim of measured playback.",
-        "A segment path is relative to the playlist location. If playlist.m3u8 lives at /video/demo/, segment-000.ts must resolve under that directory unless the playlist provides a different path. Copying only the playlist without its segments produces a valid-looking text file with unavailable media dependencies.",
+        "Choose Load 13s HLS sample and start playback. In Hls.js mode you should see three segments, a listed duration of 13 seconds and a 320 × 180 picture. The sample has a silent audio track. Native playback may only show the picture size.",
+        "Seek to 12 seconds. That part of the timeline depends on segment-002.ts. If a similar stream starts but stops at a repeatable point, use the preceding EXTINF durations to locate the corresponding file. A player may fetch it before the playhead reaches that point.",
       ],
-      codeBlocks: [{ label: "Teaching fixture · pair with real matching segments", code: '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:6\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:6.000,\nsegment-000.ts\n#EXTINF:6.000,\nsegment-001.ts\n#EXT-X-ENDLIST' }],
+      codeBlocks: [
+        { label: "Sample M3U8 URL", code: "https://xxf.app/samples/hls/playlist.m3u8" },
+        { label: "Media playlist created from the XXF MP4 sample", code: "#EXTM3U\n#EXT-X-VERSION:6\n#EXT-X-TARGETDURATION:6\n#EXT-X-MEDIA-SEQUENCE:0\n#EXT-X-PLAYLIST-TYPE:VOD\n#EXT-X-INDEPENDENT-SEGMENTS\n#EXTINF:6.000000,\nsegment-000.ts\n#EXTINF:6.000000,\nsegment-001.ts\n#EXTINF:1.000000,\nsegment-002.ts\n#EXT-X-ENDLIST" },
+      ],
+    },
+    {
+      heading: "Trace a playlist that moved to a new host",
+      paragraphs: [
+        "After a migration, use the redirect chain checker on a public URL without tokens. Compare the final host, path and query with the expected address. Then inspect the actual segment URL in the browser. A redirect to an HTML login page can end with a 200 and still fail as a playlist.",
+        "A server-side redirect check cannot test browser CORS. If the redirect looks right, open the player and inspect the response headers on the first failed request."
+      ],
+      toolLinks: [{ slug: "redirect-checker", label: "Check a public playlist with the 301 checker" }],
     },
     {
       heading: "Follow the first failed dependency",

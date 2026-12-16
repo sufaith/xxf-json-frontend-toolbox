@@ -215,9 +215,9 @@ export const guideUpdates: Record<string, GuideUpdate> = {
     ]
   },
   "understand-m3u8-hls-playback": {
-    "title": "M3U8 and HLS Playback: Playlists, CORS and Segment Errors",
-    "description": "Troubleshoot M3U8 playback by following playlists, segments and keys. Check paths, codecs, CORS and hosting when a stream loads but does not play.",
-    "summary": "Follow the first failed dependency: master playlist, media playlist, segment or key. Check its resolved URL and response before changing the player. A playlist alone is not a video, and one rendition is not an adaptive bitrate ladder.",
+    "title": "M3U8 Not Playing? Test HLS URLs, CORS and Missing Segments",
+    "description": "Try a 13-second HLS sample URL, then isolate the first failing playlist, segment or key. Check redirects, HTTP 404 errors, CORS headers and codecs.",
+    "summary": "Play the sample first. If it works, load your own HTTPS playlist and inspect the first request that fails. A 404 for one TS file points to a different problem than a playlist that never loads.",
     "relatedGuides": [
       "diagnose-http-redirect-chains",
       "prepare-images-for-the-web"

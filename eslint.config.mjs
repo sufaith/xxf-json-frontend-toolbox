@@ -10,6 +10,8 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
+    "public/samples/hls/**",
+    "public/workers/ffmpeg/**",
     "build/**",
     "next-env.d.ts",
   ]),

@@ -10,7 +10,7 @@ export const taskGuides: Guide[] = [
   {
     "slug": "convert-mp4-to-m3u8-and-host-hls",
     "title": "How to Convert MP4 to M3U8 and Host the HLS Files",
-    "description": "Convert a local MP4 into an M3U8 playlist and TS segments, deploy the complete ZIP contents and test paths, HTTPS and CORS before sharing the stream.",
+    "description": "Convert an MP4 to HLS, compare 4, 6 and 10 second segments on a sample video and host the extracted M3U8 and TS files together.",
     "summary": "Convert the video, extract the entire ZIP and host the playlist with every referenced segment. Test the hosted playlist URL, not a web-page URL or the local ZIP. The browser converter produces one rendition.",
     "topic": "Video",
     "relatedTools": [
@@ -38,7 +38,7 @@ export const taskGuides: Guide[] = [
         "heading": "Choose a short source and generate the package",
         "paragraphs": [
           "Start with a short MP4 you are authorized to use. Select it in Video to M3U8, keep the six-second segment setting for an initial trial and start conversion. Leave the tab open until the ZIP is ready. The source video is processed in the browser rather than uploaded to XXF.",
-          "The output uses H.264 video, AAC audio and MPEG-TS segments. A familiar file extension does not guarantee that every source codec is supported. A short test helps distinguish a codec problem from the memory demands of a long recording. Files larger than 500 MB are rejected, and smaller high-resolution files can still exceed available browser memory."
+          "The output uses H.264 video and MPEG-TS segments with AAC when the source includes audio. A familiar file extension does not guarantee that every source codec is supported. A short test helps distinguish a codec problem from the memory demands of a long recording. Files must be under 500 MiB, and smaller high-resolution files can still exceed available browser memory."
         ],
         "toolLinks": [
           {
@@ -48,15 +48,23 @@ export const taskGuides: Guide[] = [
         ]
       },
       {
+        "heading": "Compare segment lengths on the same 13-second clip",
+        "paragraphs": [
+          "Download the sample MP4 from the converter. With a six-second target, the first two TS files cover twelve seconds. The final file holds the remaining second. The result panel checks that all the names in the playlist match the generated files before offering the ZIP.",
+          "Repeat with the other targets. The measured times below come from the sample. Other files can split at slightly different times because of frame timing. The playlist duration sums its EXTINF entries. It does not measure download time."
+        ],
+        "codeBlocks": [{ "label": "Observed durations in seconds · 320 × 180 sample", "code": "Target   EXTINF durations   TS files\n4        4 + 4 + 4 + 1      4\n6        6 + 6 + 1          3\n10       10 + 3             2" }]
+      },
+      {
         "heading": "Extract and upload every referenced file",
         "paragraphs": [
           "An M3U8 playlist is a text index, not the complete video. Download the ZIP, extract it and place the playlist and all TS files together in one directory on your web server or CDN. Renaming an MP4 to .m3u8 does not create this structure.",
-          "Keep the generated filenames and relative references intact. The layout below is illustrative: use the names from your actual download. If the playlist lives at /media/demo/, a relative segment reference resolves under that directory unless the playlist specifies another path."
+          "Keep the generated filenames and relative references intact. The layout below uses the six-second sample. Use the names from your own download. If the playlist lives at /media/demo/, a relative segment reference resolves under that directory unless the playlist specifies another path."
         ],
         "codeBlocks": [
           {
-            "label": "Example hosting layout · filenames may differ",
-            "code": "/media/demo/\n  playlist.m3u8\n  segment-000.ts\n  segment-001.ts"
+            "label": "Sample hosting layout · 6-second target",
+            "code": "/media/demo/\n  playlist.m3u8\n  segment-000.ts\n  segment-001.ts\n  segment-002.ts"
           }
         ]
       },
@@ -82,14 +90,14 @@ export const taskGuides: Guide[] = [
         "toolLinks": [
           {
             "slug": "redirect-checker",
-            "label": "Inspect public hosting redirects"
+            "label": "Check the final playlist URL with the redirect chain checker"
           }
         ]
       }
     ],
     "readTime": "4 min read",
     "published": "2026-12-12",
-    "updated": "2026-12-12"
+    "updated": "2026-12-16"
   },
   {
     "slug": "combine-photos-side-by-side",

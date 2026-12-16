@@ -147,9 +147,9 @@ export default async function ToolPage({ params }: Props) {
           : isRedirectChecker
           ? ["Redirect chain tracing", "Desktop and mobile user agents", "HTTP status inspection", "Expected URL comparison", "Copy redirect chain"]
             : isVideoConverter
-              ? ["Local video to HLS conversion", "M3U8 playlist generation", "MPEG-TS segment output", "ZIP download", "Browser-local WebAssembly processing"]
+              ? ["Local video to HLS conversion", "M3U8 playlist generation", "MPEG-TS segment output", "ZIP download", "Browser-local WebAssembly processing", "TS reference checks and duration summary"]
             : isVideoPlayer
-              ? ["M3U8 and HLS playback", "Native Safari HLS support", "Adaptive bitrate playback", "Fullscreen video controls"]
+              ? ["M3U8 and HLS playback", "Native Safari HLS support", "Adaptive bitrate playback", "Fullscreen video controls", "Sample HLS stream", "Resolution and Hls.js playlist details"]
             : isPhotoCollage
               ? ["1–16 photo layouts", "Custom grid editor", "Local image positioning", "Text and shape annotations", "Watermarks", "JPG and PNG export"]
               : isImageCompressor

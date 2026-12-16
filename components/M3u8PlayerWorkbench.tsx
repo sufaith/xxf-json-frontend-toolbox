@@ -1,21 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const sampleStream = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
+import { playbackError } from "@/lib/hls-report";
 
 export function M3u8PlayerWorkbench() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const hlsRef = useRef<{ destroy: () => void } | null>(null);
   const [input, setInput] = useState("");
-  const [streamUrl, setStreamUrl] = useState("");
+  const [stream, setStream] = useState<{ url: string; id: number } | null>(null);
+  const serial = useRef(0);
+  const [engine, setEngine] = useState("");
+  const [playlist, setPlaylist] = useState("");
+  const [picture, setPicture] = useState("");
   const [status, setStatus] = useState("Paste an M3U8 URL to start.");
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !streamUrl) return;
+    if (!video || !stream) return;
+    const streamUrl = stream.url;
     const media = video;
     let cancelled = false;
     const clearPlayer = () => {
@@ -26,11 +30,6 @@ export function M3u8PlayerWorkbench() {
     };
 
     async function attachStream() {
-      setIsLoading(true);
-      setError("");
-      setStatus("Preparing stream…");
-      clearPlayer();
-
       try {
         const { default: Hls } = await import("hls.js");
         if (cancelled) return;
@@ -40,18 +39,26 @@ export function M3u8PlayerWorkbench() {
         // M3U8 URL directly. Use MSE/Hls.js first, then fall back to native
         // HLS for Safari and other browsers that genuinely support it.
         if (Hls.isSupported()) {
+          setEngine("Hls.js · MSE");
           const player = new Hls({ enableWorker: true, lowLatencyMode: false, backBufferLength: 90 });
           hlsRef.current = player;
           player.on(Hls.Events.MANIFEST_PARSED, () => {
             if (!cancelled) {
               setIsLoading(false);
-              setStatus("Ready · press play");
+              setStatus("Playlist parsed · loading media");
             }
+          });
+          player.on(Hls.Events.LEVEL_LOADED, (_event, { details }) => {
+            if (cancelled) return;
+            const parts = details.fragments.length;
+            setPlaylist((details.live ? "Open playlist" : "Finalized playlist") + " · " +
+              parts + (parts === 1 ? " segment" : " segments") + " · " +
+              details.totalduration.toFixed(2) + " s listed");
           });
           player.on(Hls.Events.ERROR, (_event, data) => {
             if (!data.fatal || cancelled) return;
             setIsLoading(false);
-            setError(data.type === Hls.ErrorTypes.NETWORK_ERROR ? "The stream could not be reached. Check the URL and CORS settings." : "This HLS stream could not be decoded by the browser.");
+            setError(data.type === Hls.ErrorTypes.NETWORK_ERROR ? playbackError(data.details, data.response?.code) : "This HLS stream could not be decoded. Check codec support and the media files.");
             player.destroy();
             hlsRef.current = null;
           });
@@ -61,6 +68,7 @@ export function M3u8PlayerWorkbench() {
         }
 
         if (media.canPlayType("application/vnd.apple.mpegurl")) {
+          setEngine("Native HLS");
           media.src = streamUrl;
           media.load();
           if (!cancelled) setStatus("Waiting for native HLS…");
@@ -81,44 +89,80 @@ export function M3u8PlayerWorkbench() {
       cancelled = true;
       clearPlayer();
     };
-  }, [streamUrl]);
+  }, [stream]);
 
-  function loadStream(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function resetPlayer() {
+    setStream(null);
+    setError("");
+    setIsLoading(false);
+    setStatus("Paste an M3U8 URL to start.");
+    setEngine("");
+    setPlaylist("");
+    setPicture("");
+  }
+
+  function startStream(value: string) {
+    resetPlayer();
     try {
-      const parsed = new URL(input.trim());
-      if (!/^https?:$/.test(parsed.protocol)) throw new Error("Use a public HTTP or HTTPS M3U8 URL.");
-      setStreamUrl(parsed.toString());
+      const parsed = new URL(value.trim());
+      if (!/^https?:$/.test(parsed.protocol) || parsed.username || parsed.password) throw new Error();
+      setStream({ url: parsed.href, id: ++serial.current });
+      setIsLoading(true);
       setStatus("Preparing stream…");
-    } catch (loadError) {
-      setStreamUrl("");
-      setError(loadError instanceof Error ? loadError.message : "Enter a valid M3U8 URL.");
-      setStatus("Waiting for a valid stream URL.");
+    } catch {
+      setError("Enter a complete public HTTP or HTTPS playlist URL without credentials.");
     }
   }
 
-  function clearStream() {
-    setInput("");
-    setStreamUrl("");
-    setError("");
-    setStatus("Paste an M3U8 URL to start.");
+  function loadStream(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    startStream(input);
+  }
+
+  function useSample() {
+    const url = new URL("/samples/hls/playlist.m3u8", window.location.origin).href;
+    setInput(url);
+    startStream(url);
+  }
+
+  function readPicture(video: HTMLVideoElement) {
+    if (video.videoWidth) setPicture(video.videoWidth + " × " + video.videoHeight);
   }
 
   return (
     <section className="video-player-workbench" aria-label="M3U8 Video Player workspace">
       <header className="utility-workbench__hero video-player__hero">
-        <div><h1>M3U8 Video Player</h1><p>Play a public M3U8 URL online and test HLS playback directly in your browser.</p></div>
+        <div><h1>M3U8 Player Online</h1><p>Test an HLS stream URL, check video resolution and trace playlist or segment errors in your browser.</p></div>
       </header>
       <form className="video-player__form" onSubmit={loadStream}>
         <label htmlFor="m3u8-url">M3U8 stream URL</label>
-        <div className="video-player__input-row"><input id="m3u8-url" value={input} onChange={(event) => setInput(event.target.value)} placeholder="https://example.com/playlist.m3u8" spellCheck={false} /><button type="submit" className="primary-button" disabled={!input.trim() || isLoading}>{isLoading ? "Loading…" : "Load stream"}</button></div>
-        <div className="video-player__actions"><button type="button" className="ghost-button" onClick={() => setInput(sampleStream)}>Use public test stream</button><button type="button" className="ghost-button" onClick={clearStream}>Clear</button><span>Playback stays in your browser · no upload</span></div>
+        <div className="video-player__input-row"><input id="m3u8-url" value={input} onChange={(event) => { resetPlayer(); setInput(event.target.value); }} placeholder="https://example.com/playlist.m3u8" spellCheck={false} /><button type="submit" className="primary-button" disabled={!input.trim() || isLoading}>{isLoading ? "Loading…" : "Load stream"}</button></div>
+        <div className="video-player__actions"><button type="button" className="ghost-button" onClick={useSample}>Load 13s HLS sample</button><button type="button" className="ghost-button" onClick={() => { setInput(""); resetPlayer(); }}>Clear</button><span>Playback stays in your browser · no upload</span></div>
       </form>
       <div className="video-player__stage">
-        {streamUrl ? <video ref={videoRef} controls playsInline preload="metadata" crossOrigin="anonymous" onError={(event) => { setIsLoading(false); setError(event.currentTarget.error?.code === 4 ? "The browser could not decode this HLS stream." : "The video element could not load this stream."); }} onLoadedMetadata={() => { setIsLoading(false); setStatus("Ready · press play"); }} /> : <div className="video-player__placeholder"><span aria-hidden="true">▶</span><b>Your stream will appear here</b><small>Paste a public .m3u8 URL above to begin.</small></div>}
+        {stream ? <video key={stream.id} ref={videoRef} controls playsInline preload="metadata" crossOrigin="anonymous"
+          onError={(event) => {
+            setIsLoading(false);
+            const code = event.currentTarget.error?.code;
+            setError(previous => previous || (code === 4 ? "The browser could not decode this HLS stream." : "The video element could not load this stream."));
+          }}
+          onResize={event => readPicture(event.currentTarget)}
+          onLoadedMetadata={event => {
+            readPicture(event.currentTarget);
+            setIsLoading(false);
+            setStatus("Ready · press play");
+          }}
+          onPlaying={() => setStatus("Playing")}
+          onPause={() => setStatus("Paused")}
+          onEnded={() => setStatus("Playback complete")}
+        /> : <div className="video-player__placeholder"><span aria-hidden="true">▶</span><b>Your stream will appear here</b><small>Paste a public .m3u8 URL above to begin.</small></div>}
       </div>
-      <div className="video-player__status" role="status" aria-live="polite"><span className={error ? "is-error" : ""}>{error || status}</span><span>Hls.js + Native HLS fallback</span></div>
-      <p className="video-player__note">The stream host must allow browser playback with CORS headers. DRM-protected, private or region-locked streams may not work.</p>
+      <div className="video-player__status" role="status" aria-live="polite"><span className={error ? "is-error" : ""}>{error || status}</span><span>{engine || "Hls.js + Native HLS fallback"}</span></div>
+      {(picture || playlist) && <div className="hls-readout" aria-label="HLS stream details">
+        {picture && <strong>{picture}</strong>}
+        {playlist && <span>{playlist}</span>}
+      </div>}
+      <p className="video-player__note">The sample is a silent 320 × 180 test pattern. Hls.js shows the current media playlist. Native HLS exposes fewer details. The stream host must allow browser playback with CORS headers. DRM-protected, private or region-locked streams may not work.</p>
     </section>
   );
 }

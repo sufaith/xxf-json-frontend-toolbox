@@ -1707,3 +1707,11 @@ button, select { cursor: pointer; }
 .redirect-checker__chain .redirect-checker__url { white-space: normal; overflow-wrap: anywhere; font-size: 12px; }
 .redirect-checker__chain button, .redirect-checker__agents span, .redirect-checker__status { font-size: 11px; }
 .redirect-checker__empty { color: #565e51; font-size: 12px; }
+
+.hls-readout, .hls-timing { display: flex; gap: 12px; flex-wrap: wrap; padding: 13px 16px; color: #d9ff83; background: #202327; font: 600 12px/1.6 var(--font-mono),monospace; border-radius: 10px; margin: 10px 0 0; }
+.hls-timing { margin: 0; padding-bottom: 0; }
+.video-demo-link { font-weight: 650; color: #196659; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
+.video-player__status, .video-converter__status, .video-player__note, .video-converter__note, .video-converter__actions > span { font-size: 12px; color: #50574e; line-height: 1.6; }
+.video-converter__settings p { font-size: 12px; color: #c9cdc6; }
+.video-converter__settings select { min-width: 0; }
+.video-converter__dropzone:focus-within { outline: 2px solid #287d70; outline-offset: 2px; }

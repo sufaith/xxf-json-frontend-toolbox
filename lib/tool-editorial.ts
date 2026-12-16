@@ -185,6 +185,16 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "toolSlugs": []
       },
       {
+            id: "301-checker-media",
+            heading: "Use the 301 checker for a moved M3U8 playlist",
+            paragraphs: [
+              "Enter the public www sample below and use the second address as the expected final URL. A direct migration should give one 301 and a final 200. If the path differs, check whether a catch-all rule sent the playlist to a home page.",
+              "Then load the destination in the HLS player. A status check cannot tell you whether the body contains a playlist or whether segment requests work in a browser. Use only public test URLs without secrets."
+            ],
+            codeBlocks: [{ label: "Public sample · starting and expected URLs", code: "https://www.xxf.app/samples/hls/playlist.m3u8\nhttps://xxf.app/samples/hls/playlist.m3u8" }],
+            toolSlugs: ["m3u8-player"]
+      },
+      {
             "id": "compare-redirect-clients",
             "heading": "Compare desktop and mobile redirect chains",
             "paragraphs": [
@@ -1613,37 +1623,45 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "m3u8-player": {
     sections: [
       {
-            "heading": "Test an M3U8 URL before embedding HLS video",
+            "id": "test-m3u8-url",
+            "heading": "Play a sample M3U8 URL online",
             "paragraphs": [
-                  "Paste the full HTTPS playlist URL, not the address of a web page containing a player. Use the supplied public test stream first if you need to confirm that this browser can play HLS.",
-                  "A master playlist may reference several quality variants; a media playlist references the video segments themselves. Both types depend on every referenced resource being reachable."
+                  "Select Load 13s HLS sample and press play. The silent 320 × 180 pattern uses a single media playlist. Seek to 12 seconds to test the last file. To test your own stream, paste its direct HTTPS playlist URL and select Load stream.",
+                  "In Hls.js mode, the listed duration covers the segments currently in the media playlist. For a live window that number can change. A native player may show only the decoded resolution."
             ],
-            "toolSlugs": [
-                  "video-to-m3u8"
-            ]
+            "codeBlocks": [{ "label": "XXF HLS test stream · 13 seconds", "code": "https://xxf.app/samples/hls/playlist.m3u8" }],
+            "toolSlugs": ["video-to-m3u8"]
       },
       {
-            "heading": "Troubleshoot a stream that loads but does not play",
+            "id": "m3u8-not-playing",
+            "heading": "Why does my M3U8 URL load but fail to play?",
             "paragraphs": [
                   "Inspect network requests for the playlist, variant playlists, segments and any keys. A successful playlist response does not prove that later requests will succeed. Missing files, CORS errors and unsupported codecs can all interrupt playback.",
                   "Use HTTPS media URLs on this HTTPS page. This player cannot remove DRM, supply a private service login or bypass regional restrictions. The stream host controls access and receives the playback requests."
             ],
             "toolSlugs": []
+      },
+      {
+        id: "check-hls-redirects",
+        heading: "Check redirects after moving an HLS stream",
+        paragraphs: ["If an old playlist still opens but playback fails, check the public playlist address and the failing segment separately. A 301 can point at the right hostname yet land in the wrong directory. Compare the final path and query with the expected URL. Never paste a signed or private media URL into a server-side checker."],
+        toolSlugs: ["redirect-checker"]
       }
 ],
     overview: [
-      "An M3U8 playlist describes an HTTP Live Streaming presentation and references media segments or variant playlists. XXF uses native HLS support in Safari and an HLS playback engine backed by Media Source Extensions in compatible browsers.",
+      "An M3U8 playlist describes an HTTP Live Streaming presentation and references media segments or variant playlists. XXF uses Hls.js where supported and falls back to native HLS playback where available.",
       "The supplied stream is fetched by your browser directly from its host. Playback therefore depends on the stream's availability, CORS headers, codecs, encryption method and regional or authentication rules.",
     ],
     steps: ["Paste a public M3U8 playlist URL", "Load the stream and review the reported playback mode", "Use browser media controls while watching network or console errors when diagnosing failures"],
     useCases: ["Test a public HLS master playlist", "Compare Safari native playback with another browser", "Confirm that playlist and segment CORS headers allow web playback"],
     notes: ["The tool does not bypass DRM, authentication or geographic restrictions", "A playlist can load while segments fail because each resource needs compatible access headers"],
-    guideSlugs: ["understand-m3u8-hls-playback"],
+    guideSlugs: ["understand-m3u8-hls-playback", "convert-mp4-to-m3u8-and-host-hls", "diagnose-http-redirect-chains"],
   },
   "video-to-m3u8": {
     sections: [
       {
-            "heading": "What you download: an M3U8 playlist and TS segments",
+            "id": "mp4-to-hls-zip",
+            "heading": "Convert MP4 to an M3U8 playlist and TS segments",
             "paragraphs": [
                   "The playlist contains relative references to the generated media files. Uploading only the M3U8 file leaves those references unresolved, so playback cannot start. Extract and host the complete ZIP contents together.",
                   "For a first test, use a short MP4 and the six-second segment option. Check that the hosted playlist and its first TS segment both return successful responses before testing playback."
@@ -1653,10 +1671,21 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             ]
       },
       {
+            id: "choose-hls-duration",
+            heading: "Choose a 4, 6 or 10 second segment target",
+            paragraphs: [
+              "Download the 13-second sample MP4 and convert it with the default 6-second target. Check the three EXTINF entries and compare them with the result summary. Each duration belongs to the file on the next line.",
+              "A shorter target creates more files to host. The last file holds the remaining frames. Keyframe timing can shift the split for other sources. A shorter target alone does not create a low-latency live stream."
+            ],
+            codeBlocks: [{ label: "Measured segment durations · XXF sample MP4", code: "4 s target     4 + 4 + 4 + 1 s     4 files\n6 s target     6 + 6 + 1 s         3 files\n10 s target   10 + 3 s             2 files" }],
+            toolSlugs: []
+      },
+      {
+            "id": "mp4-conversion-errors",
             "heading": "If browser conversion fails or takes too long",
             "paragraphs": [
                   "A supported filename extension does not guarantee that every codec inside the file can be decoded. Try a short MP4 first to separate an unsupported source from a browser memory limit.",
-                  "Close memory-heavy tabs and keep this tab open during conversion. Files must be smaller than 500 MB; long or high-resolution sources may still exceed available memory. Native FFmpeg is more suitable for larger jobs."
+                  "Close memory-heavy tabs and keep this tab open during conversion. Files must be under 500 MiB. Long or high-resolution sources can still exceed available memory. If the engine fails to load, check access to jsDelivr before changing the source file. Native FFmpeg is more suitable for larger jobs."
             ],
             "toolSlugs": []
       }

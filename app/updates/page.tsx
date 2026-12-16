@@ -10,6 +10,17 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-16",
+    title: "MP4 to HLS conversion and playback checks",
+    summary: "Try the same 13-second test pattern in the converter and player.",
+    changes: [
+      "Fixed FFmpeg loading in the static build and aligned keyframes with segment targets",
+      "Check TS references and report playlist duration before downloading the ZIP",
+      "Show video resolution, Hls.js playlist details and the type of failed request",
+      "Added working MP4 and HLS samples and replay instructions to both video guides",
+    ],
+  },
+  {
+    date: "2026-12-16",
     title: "Redirect chain checks for site migrations",
     summary: "Compare a live redirect with the destination you intended.",
     changes: [

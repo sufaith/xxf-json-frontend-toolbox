@@ -41,3 +41,6 @@ next-env.d.ts
 /outputs/
 /work/
 /.sites-publish/
+
+# FFmpeg module worker copied from the locked package at build time
+/public/workers/ffmpeg/*.js

@@ -597,7 +597,7 @@ for (const guide of guides) {
 for (const guide of guides) {
   guide.troubleshooting = guideTroubleshooting[guide.slug];
   if (guide.troubleshooting) {
-    guide.updated = "2026-12-12";
+    guide.updated = guide.slug === "understand-m3u8-hls-playback" ? "2026-12-16" : "2026-12-12";
     const words = [guide.summary ?? "", ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)]), guide.troubleshooting.heading, ...guide.troubleshooting.cases.flatMap((item) => [item.symptom, item.check, item.action])].join(" ").split(/\s+/).length;
     guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
   }

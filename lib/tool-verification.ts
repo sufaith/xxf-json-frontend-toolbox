@@ -190,14 +190,16 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "The exported image is flattened and does not preserve editable layers.",
   },
   "m3u8-player": {
+    reviewed: "2026-12-16",
     level: "Network",
-    method: "Load the public test stream, inspect manifest and segment requests, then verify playback controls and error reporting.",
+    method: "Play the 13-second sample in Chrome, seek through the last segment, reload the same URL and recover from a simulated playlist 404.",
     invariant: "Playback begins only after a reachable playlist and compatible media dependencies load.",
     boundary: "CORS, DRM, authentication, region restrictions and codecs remain controlled by the stream host and browser.",
   },
   "video-to-m3u8": {
+    reviewed: "2026-12-16",
     level: "Manual",
-    method: "Convert a short local video, inspect the generated media playlist and segments, download the ZIP and replay it from HTTPS hosting.",
+    method: "Convert the 13-second MP4 at 4, 6 and 10 seconds. Compare each ZIP with its manifest and replay the six-second version.",
     invariant: "The playlist references every generated segment by a relative path and the package stays together.",
     boundary: "The browser workflow creates one rendition, not a production adaptive-bitrate ladder.",
   },

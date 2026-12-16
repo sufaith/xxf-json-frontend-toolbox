@@ -44,6 +44,22 @@ const homeFaqs = [
 
 const taskRoutes = [
   {
+    title: "Convert MP4 to M3U8",
+    text: "Try a 13-second MP4, check TS durations and download the full HLS package.",
+    guide: "convert-mp4-to-m3u8-and-host-hls",
+    tool: "video-to-m3u8",
+    guideLabel: "MP4 to M3U8 conversion and hosting guide",
+    label: "Open MP4 to M3U8 Converter"
+  },
+  {
+    title: "Test an HLS stream",
+    text: "Play a sample M3U8 URL and compare it with your own playlist.",
+    guide: "understand-m3u8-hls-playback",
+    tool: "m3u8-player",
+    guideLabel: "Diagnose playback and segment errors",
+    label: "Open M3U8 Player Online"
+  },
+  {
     title: "Test a 301 redirect",
     text: "Trace each hop and compare the final path and query with your intended destination.",
     guide: "diagnose-http-redirect-chains",
@@ -90,14 +106,6 @@ const taskRoutes = [
     tool: "json-diff",
     guideLabel: "JSON comparison and escaped-string guide",
     label: "Open JSON Diff"
-  },
-  {
-    "title": "Convert MP4 for HLS playback",
-    "text": "Create the playlist, host every segment and test the final URL.",
-    "guide": "convert-mp4-to-m3u8-and-host-hls",
-    "tool": "video-to-m3u8",
-    "guideLabel": "MP4 to M3U8 conversion and hosting guide",
-    "label": "Convert a local video"
   },
   {
     "title": "Combine photos into one image",
