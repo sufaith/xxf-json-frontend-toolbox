@@ -46,7 +46,7 @@ export default function SiteMapPage() {
               <Link href="/contact/">Contact</Link>
               <Link href="/privacy/">Privacy Policy</Link>
               <Link href="/terms/">Terms</Link>
-              <Link href="/sitemap.xml">XML Sitemap</Link>
+              <a href="/sitemap.xml">XML Sitemap</a>
             </nav>
           </section>
         </div>

@@ -62,3 +62,50 @@ test("video pages, hosting and playback guides, and the 301 checker are linked",
   assert.ok(playback.includes("https://xxf.app/samples/hls/playlist.m3u8"));
   assert.ok(hosting.includes("segment-002.ts"));
 });
+
+test("HLS sample links point only to fixed local examples", async () => {
+  const { hlsSamples, sampleFromHash } = await import("../lib/hls-samples.ts");
+  const guide = await read("guides/hls-test-streams/index.html");
+  assert.equal(hlsSamples.length, 3);
+  for (const sample of hlsSamples) {
+    assert.equal(sampleFromHash("#sample-" + sample.id), sample);
+    assert.ok(guide.includes("https://xxf.app" + sample.path));
+    assert.ok(guide.includes('href="/tools/m3u8-player/#sample-' + sample.id + '"'));
+    assert.match(await read(sample.path.slice(1)), /^#EXTM3U/);
+  }
+  for (const invalid of ["", "#sample-https://example.org/", "#sample-180p?track=1", "#sample-../", "#sample-toString"]) {
+    assert.equal(sampleFromHash(invalid), undefined);
+  }
+  for (const path of ["index.html", "tools/m3u8-player/index.html", "tools/video-to-m3u8/index.html", "guides/understand-m3u8-hls-playback/index.html", "guides/convert-mp4-to-m3u8-and-host-hls/index.html"]) {
+    assert.ok((await read(path)).includes('href="/guides/hls-test-streams/"'), path);
+  }
+});
+
+test("adaptive variants have aligned manifests, real TS payloads and measured bandwidth", async () => {
+  const master = await read("samples/hls/master.m3u8");
+  const variants = [...master.matchAll(/#EXT-X-STREAM-INF:BANDWIDTH=(\d+),AVERAGE-BANDWIDTH=(\d+),RESOLUTION=([\dx]+),.*\n([^\n]+)/g)];
+  assert.deepEqual(variants.map(v=>[v[3], v[4]]), [["320x180","playlist.m3u8"],["640x360","360p/playlist.m3u8"]]);
+  for (const [,peak,average,,file] of variants) {
+    const url = new URL("../out/samples/hls/" + file, import.meta.url);
+    assert.equal(await readFile(url, "utf8"), playlist);
+    const sizes = await Promise.all(segments.map(async name => {
+      const bytes = await readFile(new URL(name, url));
+      assert.equal(bytes.length % 188, 0);
+      assert.equal(bytes[0], 0x47);
+      return bytes.length;
+    }));
+    const [a,b,c] = sizes;
+    assert.equal(+average, Math.round(8*(a+b+c)/13));
+    // For a 6 s target the eligible contiguous windows span 3–9 seconds.
+    assert.equal(+peak, Math.ceil(8*Math.max(a/6,b/6,(b+c)/7)));
+  }
+});
+
+test("anonymous CORS is scoped to the HLS examples", async () => {
+  const nginx = await readFile(new URL("../deploy/nginx-xxf.conf",import.meta.url), "utf8");
+  const rule = nginx.match(/map \$uri \$xxf_sample_origin \{\s+default "";\s+~([^ ]+) "\*";/);
+  const matcher = new RegExp(rule[1]);
+  for (const url of ["/samples/hls/master.m3u8","/samples/hls/360p/playlist.m3u8","/samples/hls/segment-000.ts"]) assert.ok(matcher.test(url));
+  for (const url of ["/", "/api/check-redirects","/c/media/segment-000.ts","/samples/hls/input.json", "/samples/hls/segment-000.ts/private"]) assert.ok(!matcher.test(url));
+  assert.ok(nginx.includes("add_header Access-Control-Allow-Origin $xxf_sample_origin;"));
+});

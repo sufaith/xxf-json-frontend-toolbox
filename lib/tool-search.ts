@@ -35,7 +35,7 @@ const aliases: Record<string, string> = {
   "image-compressor": "图片压缩 压缩 图片 照片 缩小 JPG PNG WebP KB image compression",
   "photo-collage-maker": "图片拼接 拼图 合并照片 拼接 合并 两张照片",
   "qr-code-decoder": "二维码识别 二维码 解码 扫码 截图",
-  "m3u8-player": "M3U8播放 视频 播放器 HLS 在线播放 直播流测试 播放地址 测试源 示例链接 playlist test stream sample url",
+  "m3u8-player": "M3U8播放 视频 播放器 HLS 在线播放 直播流测试 播放地址 测试源 示例链接 测试流 清晰度切换 自适应码率 画质切换 playlist test stream sample url",
   "video-to-m3u8": "视频转M3U8 MP4转M3U8 MP4转HLS 视频切片 TS分片 视频 转码 HLS mp4 to hls converter",
   "css-formatter-minifier": "CSS格式化 CSS压缩 美化 样式",
 };

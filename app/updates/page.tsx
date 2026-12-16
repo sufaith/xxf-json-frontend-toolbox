@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-16",
+    title: "Adaptive HLS samples and playback quality controls",
+    summary: "Compare fixed and adaptive M3U8 streams using the same 13-second test pattern.",
+    changes: [
+      "Copy HTTPS sample URLs and open each one in the player",
+      "Choose a quality level for compatible multivariant streams in Hls.js",
+      "Try a cross-origin read of the master playlist, a variant and its first segment",
+    ],
+  },
+  {
+    date: "2026-12-16",
     title: "MP4 to HLS conversion and playback checks",
     summary: "Try the same 13-second test pattern in the converter and player.",
     changes: [

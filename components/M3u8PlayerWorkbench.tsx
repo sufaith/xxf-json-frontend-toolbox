@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import Link from "next/link";
+import type HlsPlayer from "hls.js";
+import { hlsSamples, sampleFromHash } from "@/lib/hls-samples";
 import { playbackError } from "@/lib/hls-report";
 
 export function M3u8PlayerWorkbench() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const hlsRef = useRef<{ destroy: () => void } | null>(null);
+  const hlsRef = useRef<HlsPlayer | null>(null);
+  const [qualities, setQualities] = useState<string[]>([]);
+  const [quality, setQuality] = useState(-1);
   const [input, setInput] = useState("");
   const [stream, setStream] = useState<{ url: string; id: number } | null>(null);
   const serial = useRef(0);
@@ -42,11 +47,14 @@ export function M3u8PlayerWorkbench() {
           setEngine("Hls.js · MSE");
           const player = new Hls({ enableWorker: true, lowLatencyMode: false, backBufferLength: 90 });
           hlsRef.current = player;
-          player.on(Hls.Events.MANIFEST_PARSED, () => {
-            if (!cancelled) {
-              setIsLoading(false);
-              setStatus("Playlist parsed · loading media");
-            }
+          player.on(Hls.Events.MANIFEST_PARSED, (_event, { levels }) => {
+            if (cancelled) return;
+            setQualities(levels.map((level, index) => {
+              const name = level.height ? level.height + "p" : "Variant " + (index + 1);
+              return level.bitrate ? name + " · " + Math.round(level.bitrate / 1000) + " kbps" : name;
+            }));
+            setIsLoading(false);
+            setStatus("Playlist parsed · loading media");
           });
           player.on(Hls.Events.LEVEL_LOADED, (_event, { details }) => {
             if (cancelled) return;
@@ -59,6 +67,7 @@ export function M3u8PlayerWorkbench() {
             if (!data.fatal || cancelled) return;
             setIsLoading(false);
             setError(data.type === Hls.ErrorTypes.NETWORK_ERROR ? playbackError(data.details, data.response?.code) : "This HLS stream could not be decoded. Check codec support and the media files.");
+            setQualities([]);
             player.destroy();
             hlsRef.current = null;
           });
@@ -99,6 +108,8 @@ export function M3u8PlayerWorkbench() {
     setEngine("");
     setPlaylist("");
     setPicture("");
+    setQuality(-1);
+    setQualities([]);
   }
 
   function startStream(value: string) {
@@ -119,10 +130,32 @@ export function M3u8PlayerWorkbench() {
     startStream(input);
   }
 
-  function useSample() {
-    const url = new URL("/samples/hls/playlist.m3u8", window.location.origin).href;
+  function loadSample(sample: typeof hlsSamples[number]) {
+    const url = new URL(sample.path, window.location.origin).href;
     setInput(url);
     startStream(url);
+  }
+
+  const openExample = useEffectEvent(() => {
+    const sample = sampleFromHash(window.location.hash);
+    if (sample) loadSample(sample);
+  });
+
+  useEffect(() => {
+    const readHash = () => openExample();
+    const frame = window.requestAnimationFrame(readHash);
+    window.addEventListener("hashchange", readHash);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", readHash);
+    };
+  }, []);
+
+  function selectQuality(value: number) {
+    const player = hlsRef.current;
+    if (!player || value < -1 || value >= player.levels.length) return;
+    player.currentLevel = value;
+    setQuality(value);
   }
 
   function readPicture(video: HTMLVideoElement) {
@@ -137,8 +170,17 @@ export function M3u8PlayerWorkbench() {
       <form className="video-player__form" onSubmit={loadStream}>
         <label htmlFor="m3u8-url">M3U8 stream URL</label>
         <div className="video-player__input-row"><input id="m3u8-url" value={input} onChange={(event) => { resetPlayer(); setInput(event.target.value); }} placeholder="https://example.com/playlist.m3u8" spellCheck={false} /><button type="submit" className="primary-button" disabled={!input.trim() || isLoading}>{isLoading ? "Loading…" : "Load stream"}</button></div>
-        <div className="video-player__actions"><button type="button" className="ghost-button" onClick={useSample}>Load 13s HLS sample</button><button type="button" className="ghost-button" onClick={() => { setInput(""); resetPlayer(); }}>Clear</button><span>Playback stays in your browser · no upload</span></div>
+        <div className="video-player__actions"><button type="button" className="ghost-button" onClick={() => loadSample(hlsSamples[1])}>Load 13s HLS sample</button>
+          <button type="button" className="ghost-button" onClick={() => loadSample(hlsSamples[0])}>Load adaptive sample</button><button type="button" className="ghost-button" onClick={() => { setInput(""); resetPlayer(); }}>Clear</button><span>Playback stays in your browser · no upload</span></div>
       </form>
+      {qualities.length > 1 && !error && <div className="hls-quality">
+        <label htmlFor="hls-quality">Playback quality</label>
+        <select id="hls-quality" value={quality} onChange={event => selectQuality(Number(event.target.value))}>
+          <option value={-1}>Auto</option>
+          {qualities.map((label, index) => <option key={index} value={index}>{label}</option>)}
+        </select>
+        <small>Switching may briefly pause playback.</small>
+      </div>}
       <div className="video-player__stage">
         {stream ? <video key={stream.id} ref={videoRef} controls playsInline preload="metadata" crossOrigin="anonymous"
           onError={(event) => {
@@ -162,7 +204,7 @@ export function M3u8PlayerWorkbench() {
         {picture && <strong>{picture}</strong>}
         {playlist && <span>{playlist}</span>}
       </div>}
-      <p className="video-player__note">The sample is a silent 320 × 180 test pattern. Hls.js shows the current media playlist. Native HLS exposes fewer details. The stream host must allow browser playback with CORS headers. DRM-protected, private or region-locked streams may not work.</p>
+      <p className="video-player__note"><Link className="video-demo-link" href="/guides/hls-test-streams/">Copy M3U8 sample URLs</Link> · The silent test clips run for 13 seconds. Hls.js shows quality options for compatible multivariant streams. Native HLS exposes fewer details. The stream host must allow browser playback with CORS headers. DRM-protected, private or region-locked streams may not work.</p>
     </section>
   );
 }

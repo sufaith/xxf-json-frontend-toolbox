@@ -53,10 +53,10 @@ const taskRoutes = [
   },
   {
     title: "Test an HLS stream",
-    text: "Play a sample M3U8 URL and compare it with your own playlist.",
-    guide: "understand-m3u8-hls-playback",
+    text: "Compare 180p and 360p in the player or use a test stream in your own app.",
+    guide: "hls-test-streams",
     tool: "m3u8-player",
-    guideLabel: "Diagnose playback and segment errors",
+    guideLabel: "Copy HLS test streams and M3U8 sample URLs",
     label: "Open M3U8 Player Online"
   },
   {

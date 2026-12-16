@@ -219,6 +219,7 @@ export const guideUpdates: Record<string, GuideUpdate> = {
     "description": "Try a 13-second HLS sample URL, then isolate the first failing playlist, segment or key. Check redirects, HTTP 404 errors, CORS headers and codecs.",
     "summary": "Play the sample first. If it works, load your own HTTPS playlist and inspect the first request that fails. A 404 for one TS file points to a different problem than a playlist that never loads.",
     "relatedGuides": [
+      "hls-test-streams",
       "diagnose-http-redirect-chains",
       "prepare-images-for-the-web"
     ],

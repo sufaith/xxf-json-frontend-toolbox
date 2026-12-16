@@ -733,8 +733,8 @@ export const tools: ToolDefinition[] = [
     eyebrow: "Play HLS streams",
     category: "Video",
     description: "Play an M3U8 URL or test a sample HLS stream and troubleshoot playback.",
-    seoDescription: "Play an M3U8 URL online or try a 13-second HLS test stream. See video resolution and check for playlist errors, missing TS segments and CORS issues.",
-    keywords: ["m3u8 player online", "hls player online", "test m3u8 stream", "play m3u8 url", "hls test stream", "m3u8 sample url", "m3u8 stream tester"],
+    seoDescription: "Play an M3U8 URL online, switch quality on supported HLS streams and check decoded resolution. Test a sample or diagnose playlist and segment errors.",
+    keywords: ["m3u8 player online", "hls player online", "test m3u8 stream", "play m3u8 url", "hls test stream", "m3u8 sample url", "m3u8 stream tester", "adaptive HLS player", "m3u8 quality selector"],
     inputLabel: "M3U8 stream URL",
     outputLabel: "Video player",
     action: "Load stream",
@@ -742,6 +742,7 @@ export const tools: ToolDefinition[] = [
     fileExtension: "m3u8",
     kind: "m3u8-player",
     faq: [
+      { question: "Why is there no quality selector for my stream?", answer: "The selector appears when Hls.js finds more than one playable level. A fixed media playlist contains one rendition. Native HLS can choose automatically. Use Load adaptive sample to try two levels in a compatible browser." },
       { question: "Where can I get a working M3U8 sample URL?", answer: "Choose Load 13s HLS sample to fill the address and load the XXF test pattern. The URL is https://xxf.app/samples/hls/playlist.m3u8. The three TS files cover 6, 6 and 1 seconds. Press play to check the last segment." },
       { question: "Can this player open a local M3U8 file?", answer: "This player expects a public HTTP or HTTPS playlist URL. Host the playlist and all referenced segments together, then paste that URL. It does not upload a local playlist or its media files." },
       { question: "Why does M3U8 work in VLC but fail in a browser?", answer: "Browser playback is subject to CORS, HTTPS mixed-content rules and browser codec support. A desktop player may use different networking and decoders. Check the playlist, segments and any encryption-key requests individually." },

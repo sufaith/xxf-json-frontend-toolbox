@@ -1,9 +1,11 @@
+import { hlsSampleGuide } from "./hls-sample-guide.ts";
 import type { Guide } from "./guides";
 import { jsonComparisonGuide } from "./extra-json-content.ts";
 import { practicalGuides } from "./practical-tools-content.ts";
 import { textAnalysisGuides } from "./text-analysis-content.ts";
 
 export const taskGuides: Guide[] = [
+  hlsSampleGuide,
   ...textAnalysisGuides,
   ...practicalGuides,
   jsonComparisonGuide,
@@ -19,6 +21,7 @@ export const taskGuides: Guide[] = [
     ],
     "relatedGuides": [
       "understand-m3u8-hls-playback",
+      "hls-test-streams",
       "diagnose-http-redirect-chains"
     ],
     "references": [

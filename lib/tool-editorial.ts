@@ -1633,6 +1633,15 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "toolSlugs": ["video-to-m3u8"]
       },
       {
+            id: "switch-hls-quality",
+            heading: "Switch between Auto, 180p and 360p",
+            paragraphs: [
+              "Choose Load adaptive sample and press play. Hls.js lists the available levels under Playback quality. Choose 180p or 360p and check the decoded picture size below the video. A short pause is possible while the new level buffers.",
+              "A single media playlist provides one version. The quality menu appears only when Hls.js reports multiple levels. Native playback leaves that choice to the browser."
+            ],
+            toolSlugs: []
+      },
+      {
             "id": "m3u8-not-playing",
             "heading": "Why does my M3U8 URL load but fail to play?",
             "paragraphs": [
@@ -1655,7 +1664,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     steps: ["Paste a public M3U8 playlist URL", "Load the stream and review the reported playback mode", "Use browser media controls while watching network or console errors when diagnosing failures"],
     useCases: ["Test a public HLS master playlist", "Compare Safari native playback with another browser", "Confirm that playlist and segment CORS headers allow web playback"],
     notes: ["The tool does not bypass DRM, authentication or geographic restrictions", "A playlist can load while segments fail because each resource needs compatible access headers"],
-    guideSlugs: ["understand-m3u8-hls-playback", "convert-mp4-to-m3u8-and-host-hls", "diagnose-http-redirect-chains"],
+    guideSlugs: ["hls-test-streams", "understand-m3u8-hls-playback", "convert-mp4-to-m3u8-and-host-hls", "diagnose-http-redirect-chains"],
   },
   "video-to-m3u8": {
     sections: [
@@ -1697,7 +1706,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
     steps: ["Choose a supported local video and a segment duration", "Start conversion and keep the tab open while the browser processes the file", "Download the ZIP, extract all files together and test the hosted playlist in an HLS player"],
     useCases: ["Prototype HLS delivery from a short MP4", "Create a local test package for player development", "Understand playlist and segment structure before building a server pipeline"],
     notes: ["Large or long videos require substantial memory and are better processed with native FFmpeg", "This single-rendition output is not an adaptive bitrate ladder"],
-    guideSlugs: ["convert-mp4-to-m3u8-and-host-hls", "understand-m3u8-hls-playback"],
+    guideSlugs: ["convert-mp4-to-m3u8-and-host-hls", "hls-test-streams", "understand-m3u8-hls-playback"],
   },
   "css-formatter-minifier": {
     sections: [

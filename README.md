@@ -15,6 +15,10 @@ XXF Tools is a privacy-first JSON, frontend, image and video toolbox deployed at
 - Dedicated SEO landing pages and practical technical guides
 - Local-only conversion: editor contents are never uploaded
 
+## HLS playback samples
+
+Use the [HLS test streams](https://xxf.app/guides/hls-test-streams/) to check a browser player with an original, silent 13-second test pattern. The [adaptive master](https://xxf.app/samples/hls/master.m3u8) references two aligned H.264/AAC variants. The [180p](https://xxf.app/samples/hls/playlist.m3u8) and [360p](https://xxf.app/samples/hls/360p/playlist.m3u8) media playlists work independently. Each has 6, 6 and 1 second segments. All sample URLs support anonymous cross-origin reads.
+
 ## Development
 
 Requires Node.js 22.13 or newer.

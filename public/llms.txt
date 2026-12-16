@@ -23,6 +23,7 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - QR Code Decoder: https://xxf.app/tools/qr-code-decoder/
 - Image Compressor: https://xxf.app/tools/image-compressor/
 - M3U8 Video Player: https://xxf.app/tools/m3u8-player/
+- Fixed and adaptive HLS sample URLs: https://xxf.app/guides/hls-test-streams/
 - Video to M3U8: https://xxf.app/tools/video-to-m3u8/
 - Privacy policy: https://xxf.app/privacy/
 - About and editorial approach: https://xxf.app/about/

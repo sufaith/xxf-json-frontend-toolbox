@@ -149,7 +149,7 @@ export default async function ToolPage({ params }: Props) {
             : isVideoConverter
               ? ["Local video to HLS conversion", "M3U8 playlist generation", "MPEG-TS segment output", "ZIP download", "Browser-local WebAssembly processing", "TS reference checks and duration summary"]
             : isVideoPlayer
-              ? ["M3U8 and HLS playback", "Native Safari HLS support", "Adaptive bitrate playback", "Fullscreen video controls", "Sample HLS stream", "Resolution and Hls.js playlist details"]
+              ? ["M3U8 and HLS playback", "Native Safari HLS support", "Adaptive bitrate playback", "Fullscreen video controls", "Fixed and adaptive HLS samples", "Quality selector for multilevel Hls.js streams", "Resolution and Hls.js playlist details"]
             : isPhotoCollage
               ? ["1–16 photo layouts", "Custom grid editor", "Local image positioning", "Text and shape annotations", "Watermarks", "JPG and PNG export"]
               : isImageCompressor
