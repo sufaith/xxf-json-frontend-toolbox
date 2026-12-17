@@ -1,3 +1,4 @@
+import { resetVerification } from "./codex-reset-content.ts";
 import { extraJsonVerification } from "./extra-json-content.ts";
 import { practicalVerification } from "./practical-tools-content.ts";
 import { textAnalysisVerification } from "./text-analysis-content.ts";
@@ -11,6 +12,7 @@ export type ToolVerification = {
 };
 
 export const toolVerification: Record<string, ToolVerification> = {
+  "codex-reset-tracker": resetVerification,
   ...textAnalysisVerification,
   ...practicalVerification,
   ...extraJsonVerification,

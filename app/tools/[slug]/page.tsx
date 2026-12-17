@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSenseScript } from "@/components/AdSenseScript";
+import { CodexResetTracker } from "@/components/CodexResetTracker";
 import { ImageCompressorWorkbench } from "@/components/ImageCompressorWorkbench";
 import { JsonDiffWorkbench } from "@/components/JsonDiffWorkbench";
 import { M3u8PlayerWorkbench } from "@/components/M3u8PlayerWorkbench";
@@ -73,7 +74,8 @@ export default async function ToolPage({ params }: Props) {
   const related = getRelatedTools(tool);
   const relatedGuides = editorial.guideSlugs.map((guideSlug) => guideMap.get(guideSlug)).filter((guide): guide is Guide => Boolean(guide));
   const references = Array.from(new Map([...(editorial.references ?? []), ...relatedGuides.flatMap((guide) => guide.references)].map((reference) => [reference.url, reference])).values()).slice(0, 4);
-  const shouldLoadAds = !mediaWorkbenchSlugs.has(tool.slug);
+  const isResetTracker = tool.kind === "codex-reset";
+  const shouldLoadAds = !isResetTracker && !mediaWorkbenchSlugs.has(tool.slug);
   const isQrDecoder = tool.kind === "qr-code-decoder";
   const isQrGenerator = tool.kind === "qr-code-generator";
   const reviewedToday = ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(tool.slug);
@@ -136,7 +138,9 @@ export default async function ToolPage({ params }: Props) {
         isAccessibleForFree: true,
         publisher: { "@id": organizationId },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
-        featureList: tool.kind === "regex-tester"
+        featureList: isResetTracker
+          ? ["Community reset history and forecasts", "Local 5-hour and weekly countdowns", "Codex /status import", "Calendar reminders"]
+          : tool.kind === "regex-tester"
           ? ["Local JavaScript regex testing", "Numbered and named capture groups", "UTF-16 match positions", "JSON report download", "Cancellable worker with deadline"]
           : isQrGenerator
           ? ["Local static QR generation", "PNG and SVG downloads", "PNG size and color controls", "Error correction selection", "Four-module quiet zone"]
@@ -197,8 +201,8 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seoSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <section className={(isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+      <section className={isResetTracker ? undefined : (isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
+        {isResetTracker ? <CodexResetTracker /> : tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">

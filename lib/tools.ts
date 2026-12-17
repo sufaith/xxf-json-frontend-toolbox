@@ -1,3 +1,4 @@
+import { resetTool } from "./codex-reset-content.ts";
 import { extraJsonTools } from "./extra-json-content.ts";
 import { practicalTools } from "./practical-tools-content.ts";
 import { textAnalysisTools } from "./text-analysis-content.ts";
@@ -25,7 +26,7 @@ export type ToolDefinition = {
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter";
+  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
 };
 
 const sharedPrivacy = {
@@ -35,6 +36,7 @@ const sharedPrivacy = {
 };
 
 export const tools: ToolDefinition[] = [
+  resetTool,
   ...textAnalysisTools,
   ...practicalTools,
   ...extraJsonTools,

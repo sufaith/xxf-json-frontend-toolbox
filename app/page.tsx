@@ -174,7 +174,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-16",
+        dateModified: "2026-12-17",
       },
       {
         "@type": "ItemList",

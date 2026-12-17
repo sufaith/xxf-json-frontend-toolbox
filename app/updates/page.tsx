@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-17",
+    title: "Codex Reset Tracker",
+    summary: "Track personal Codex limits alongside public reset history and community forecasts.",
+    changes: [
+      "Import limit lines from /status or enter local reset times manually",
+      "Compare remaining quota with time left and export calendar reminders",
+      "Switch the tracker between English and Simplified Chinese",
+    ],
+  },
+  {
     date: "2026-12-16",
     title: "Adaptive HLS samples and playback quality controls",
     summary: "Compare fixed and adaptive M3U8 streams using the same 13-second test pattern.",

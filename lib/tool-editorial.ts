@@ -1,3 +1,4 @@
+import { resetEditorial } from "./codex-reset-content.ts";
 import { extraJsonEditorial } from "./extra-json-content.ts";
 import { practicalEditorial } from "./practical-tools-content.ts";
 import { textAnalysisEditorial } from "./text-analysis-content.ts";
@@ -13,6 +14,7 @@ export type ToolEditorial = {
 };
 
 export const toolEditorial: Record<string, ToolEditorial> = {
+  "codex-reset-tracker": resetEditorial,
   ...textAnalysisEditorial,
   ...practicalEditorial,
   ...extraJsonEditorial,

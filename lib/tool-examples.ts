@@ -1,3 +1,4 @@
+import { resetExample } from "./codex-reset-content.ts";
 import { extraJsonExamples } from "./extra-json-content.ts";
 import { practicalExamples } from "./practical-tools-content.ts";
 import { textAnalysisExamples } from "./text-analysis-content.ts";
@@ -8,6 +9,7 @@ export type ToolExample = {
 };
 
 export const toolExamples: Record<string, ToolExample> = {
+  "codex-reset-tracker": resetExample,
   ...textAnalysisExamples,
   ...practicalExamples,
   ...extraJsonExamples,

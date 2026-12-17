@@ -11,13 +11,15 @@ export default function PrivacyPage() {
   return (
     <main className="legal-page">
       <div className="legal-page__inner shell">
-        <span className="kicker">Last updated November 3, 2026</span>
+        <span className="kicker">Last updated December 17, 2026</span>
         <h1>Privacy Policy</h1>
         <p>XXF Tools is designed to minimize the data required to use its browser utilities. This page distinguishes local converters from the few features that intentionally use a network or stored shared space.</p>
 
         <h2>Browser-local converter data</h2>
         <p>Text entered into converter editors and files selected for image, collage or video conversion are processed by code running in your browser. That input is not intentionally transmitted to or stored on XXF servers. Avoid processing sensitive material on an untrusted or shared device.</p>
         <p>The redirect checker sends the public URL being tested to a restricted XXF endpoint so it can request the redirect chain. The M3U8 player connects from your browser to the stream host you enter. Those network tools cannot offer the same no-request behavior as a text converter.</p>
+
+        <p>Codex Reset Tracker saves language preference, deadlines and optional remaining percentages in this browser until cleared. Pasted status lines are processed locally. The public forecast is fetched separately from codex-reset.com, which receives ordinary network information such as your IP address. No timer values or pasted text are included in that request.</p>
 
         <h2>Shared note spaces</h2>
         <p>Pages under <code>/n/</code> are an explicit exception to browser-local processing. Their text is transmitted to XXF storage and automatically saved so the same named space can be opened again. Anyone who knows or guesses the space link can access its content, so shared spaces must not contain passwords, access tokens, personal records, private source code or confidential business information.</p>

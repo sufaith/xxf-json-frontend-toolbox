@@ -16,7 +16,7 @@ function exportedHtmlPath(pathname) {
 test("home page keeps the tool directory and adds useful editorial content below it", async () => {
   const source = await html("index.html");
   assert.match(source, /<h1>Useful browser tools, with the edges explained\.<\/h1>/i);
-  assert.match(source, /<dt>37<\/dt><dd>working tools<\/dd>/i);
+  assert.match(source, /<dt>38<\/dt><dd>working tools<\/dd>/i);
   assert.match(source, /<dt>22<\/dt><dd>original guides<\/dd>/i);
   assert.match(source, /<dt>25<\/dt><dd>verified outputs<\/dd>/i);
   assert.match(source, /aria-label="Tool categories"/i);
@@ -63,10 +63,10 @@ test("home page keeps the tool directory and adds useful editorial content below
   assert.doesNotMatch(source, /codex-preview|react-loading-skeleton|Starter Project/);
 });
 
-test("all 37 tool pages are statically rendered with unique SEO signals", async () => {
+test("all 38 tool pages are statically rendered with unique SEO signals", async () => {
   const directory = new URL("tools/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 37);
+  assert.equal(slugs.length, 38);
   const titles = new Set();
   const descriptions = new Set();
   for (const slug of slugs) {
@@ -102,7 +102,7 @@ test("all 37 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, ["m3u8-player", "video-to-m3u8", "redirect-checker"].includes(slug) ? /Reviewed December 16, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
+    assert.match(source, slug === "codex-reset-tracker" ? /Reviewed December 17, 2026/ : ["m3u8-player", "video-to-m3u8", "redirect-checker"].includes(slug) ? /Reviewed December 16, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 37 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, ["m3u8-player", "video-to-m3u8", "redirect-checker"].includes(slug) ? /Checked 2026-12-16/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
+    assert.match(source, slug === "codex-reset-tracker" ? /Checked 2026-12-17/ : ["m3u8-player", "video-to-m3u8", "redirect-checker"].includes(slug) ? /Checked 2026-12-16/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -135,6 +135,12 @@ test("all 37 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /Download text/);
       assert.match(source, /Links never open automatically/);
       assert.doesNotMatch(source, /pagead2\.googlesyndication\.com/);
+    } else if (slug === "codex-reset-tracker") {
+      assert.match(source, /Codex Reset Tracker/);
+      assert.match(source, /Paste \/status/);
+      assert.match(source, /Data: codex-reset.com/);
+      assert.match(source, /5-hour limit/);
+      assert.match(source, /Weekly limit/);
     } else if (slug === "regex-tester") {
       assert.match(source,/Regex Tester workspace/);
       assert.match(source,/Test regex/);
@@ -221,8 +227,8 @@ test("all 37 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /fold-icon--collapse/);
     }
   }
-  assert.equal(titles.size, 37);
-  assert.equal(descriptions.size, 37);
+  assert.equal(titles.size, 38);
+  assert.equal(descriptions.size, 38);
 });
 
 test("HLS sample links work without scripts and copy buttons wait for hydration", async () => {
@@ -284,7 +290,7 @@ test("crawler and app files expose the complete canonical surface", async () => 
     readFile(new URL("llms.txt", out), "utf8"),
     readFile(new URL("ads.txt", out), "utf8"),
   ]);
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 69);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 70);
   assert.doesNotMatch(sitemap, /https:\/\/xxf\.app\/animal\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/site-map\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/contact\//);
@@ -471,7 +477,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
   const canonicals = new Set();
   const adScript = /<script async(?:="")? src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-5078282844971985" crossorigin="anonymous"><\/script>/i;
 
-  assert.equal(paths.length, 69);
+  assert.equal(paths.length, 70);
   for (const pathname of paths) {
     const source = await html(exportedHtmlPath(pathname));
     const title = source.match(/<title>(.*?)<\/title>/i)?.[1];
@@ -487,7 +493,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
     titles.add(title);
     descriptions.add(description);
     canonicals.add(canonical);
-    if (["/site-map/", "/about/", "/authors/sufaith/", "/updates/", "/contact/", "/privacy/", "/terms/", "/editorial-policy/", "/guides/", "/tools/qr-code-decoder/", "/tools/qr-code-generator/", "/tools/image-compressor/", "/tools/photo-collage-maker/", "/tools/m3u8-player/", "/tools/video-to-m3u8/"].includes(pathname)) assert.doesNotMatch(source, adScript);
+    if (["/site-map/", "/about/", "/authors/sufaith/", "/updates/", "/contact/", "/privacy/", "/terms/", "/editorial-policy/", "/guides/", "/tools/codex-reset-tracker/", "/tools/qr-code-decoder/", "/tools/qr-code-generator/", "/tools/image-compressor/", "/tools/photo-collage-maker/", "/tools/m3u8-player/", "/tools/video-to-m3u8/"].includes(pathname)) assert.doesNotMatch(source, adScript);
     else assert.match(source, adScript, `${pathname} includes the site script`);
   }
 });

@@ -4,7 +4,8 @@ XXF Tools is a privacy-first JSON, frontend, image and video toolbox deployed at
 
 ## Product
 
-- 37 browser-based developer and creative tools
+- 38 browser-based developer and creative tools
+- [Codex Reset Tracker](https://xxf.app/tools/codex-reset-tracker/) with local quota timers and public forecasts from [codex-reset.com](https://codex-reset.com/)
 - JSON formatting, validation, minification and key sorting
 - TypeScript, Zod and JSON Schema generation
 - JSON conversion for YAML, CSV, XML, HTML and Markdown
