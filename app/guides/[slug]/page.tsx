@@ -40,6 +40,10 @@ export default async function GuidePage({ params }: Props) {
         <header className="article-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides/">Guides</Link><span>/</span><span>Article</span></nav><span className="article-topic">{guide.topic}</span><h1>{guide.title}</h1><p>{guide.description}</p><div className="article-meta"><span>{guide.readTime}</span><span>Updated {guide.updated}</span><Link href="/authors/sufaith/">By Sufaith</Link></div></header>
         <div className="article-body">
           {guide.summary && <aside className="article-summary" aria-label="Quick answer"><strong>Quick answer</strong><p>{guide.summary}</p></aside>}
+          {guide.slug === "url-to-m3u8" && <nav className="article-workflow-links" aria-label="Video URL tools">
+            <Link href="/tools/video-to-m3u8/#url-to-m3u8">Open URL to M3U8 converter →</Link>
+            <Link href="/tools/m3u8-player/">Test an existing playlist →</Link>
+          </nav>}
           {guide.slug === "hls-test-streams" && <HlsSampleLinks />}
           <nav className="article-contents" aria-label="Article contents"><strong>In this guide</strong><ol>{guide.sections.map((section, index) => <li key={section.heading}><a href={`#section-${index + 1}`}>{section.heading}</a></li>)}{guide.troubleshooting && <li><a href="#troubleshooting">{guide.troubleshooting.heading}</a></li>}</ol></nav>
           {guide.sections.map((section) => <section id={`section-${guide.sections.indexOf(section) + 1}`} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.codeBlocks?.map((block) => <figure className="article-code" key={block.label}><figcaption>{block.label}</figcaption><pre><code>{block.code}</code></pre></figure>)}{section.toolLinks && <nav className="article-workflow-links" aria-label={`${section.heading} tools`}>{section.toolLinks.map((link) => <Link key={link.slug} href={`/tools/${link.slug}/`}>{link.label} →</Link>)}</nav>}{section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}</section>)}

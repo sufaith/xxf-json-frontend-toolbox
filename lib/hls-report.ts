@@ -42,3 +42,21 @@ export function playbackError(detail: string, status?: number) {
     "Check the HTTPS URL, network and CORS headers.";
   return [part, status ? " (HTTP " + status + ")" : "", " failed. ", reason].join("");
 }
+
+// Only count the continuous range at the playhead. A later range may follow a gap.
+export function bufferedAhead(ranges: TimeRanges, time: number) {
+  for (let index = 0; index < ranges.length; index++) {
+    if (ranges.start(index) <= time && time < ranges.end(index)) {
+      return ranges.end(index) - time;
+    }
+  }
+  return 0;
+}
+
+export function liveTarget(ranges: TimeRanges, sync: number | null | undefined) {
+  if (!ranges.length) return null;
+  const start = ranges.start(ranges.length - 1);
+  const end = ranges.end(ranges.length - 1);
+  if (!Number.isFinite(end) || end <= start) return null;
+  return sync != null && sync >= start && sync < end ? sync : Math.max(start, end - 3);
+}

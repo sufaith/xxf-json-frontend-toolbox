@@ -57,7 +57,7 @@ test("video pages, hosting and playback guides, and the 301 checker are linked",
   assert.ok(converter.includes('href="/samples/hls/xxf-test.mp4"'));
   assert.match(player,/Load 13s HLS sample/);
   for (const page of [converter,hosting]) assert.ok(page.includes('"dateModified":"2026-12-20"'));
-  for (const page of [player,playback]) assert.ok(page.includes('"dateModified":"2026-12-16"'));
+  for (const page of [player,playback]) assert.ok(page.includes('"dateModified":"2026-12-20"'));
   for (const page of [playback,hosting,player]) assert.ok(page.includes('href="/tools/redirect-checker/"'));
   for (const page of [redirect,converter,hosting,playback]) assert.ok(page.includes('href="/tools/m3u8-player/"'));
   assert.ok(playback.includes("https://xxf.app/samples/hls/playlist.m3u8"));

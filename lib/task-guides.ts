@@ -1,3 +1,4 @@
+import { urlToM3u8Guide } from "./url-to-m3u8-guide.ts";
 import { hlsSampleGuide } from "./hls-sample-guide.ts";
 import type { Guide } from "./guides";
 import { jsonComparisonGuide } from "./extra-json-content.ts";
@@ -5,6 +6,7 @@ import { practicalGuides } from "./practical-tools-content.ts";
 import { textAnalysisGuides } from "./text-analysis-content.ts";
 
 export const taskGuides: Guide[] = [
+  urlToM3u8Guide,
   hlsSampleGuide,
   ...textAnalysisGuides,
   ...practicalGuides,
@@ -20,6 +22,7 @@ export const taskGuides: Guide[] = [
       "m3u8-player"
     ],
     "relatedGuides": [
+      "url-to-m3u8",
       "understand-m3u8-hls-playback",
       "hls-test-streams",
       "diagnose-http-redirect-chains"
@@ -52,7 +55,7 @@ export const taskGuides: Guide[] = [
       {
         "heading": "Choose a short source and generate the package",
         "paragraphs": [
-          "Start with a short MP4 you are authorized to use. Select it in Video to M3U8, keep the six-second segment setting for an initial trial and start conversion. Leave the tab open until the ZIP is ready. The source video is processed in the browser rather than uploaded to XXF.",
+          "Start with a short MP4 you are authorized to use. Choose a local file or enter a direct HTTPS video link that allows cross-origin reads, keep the six-second segment setting for an initial trial and start conversion. Leave the tab open until the ZIP is ready. The source video is processed in the browser rather than uploaded to XXF.",
           "The output uses H.264 video and MPEG-TS segments with AAC when the source includes audio. A familiar file extension does not guarantee that every source codec is supported. A short test helps distinguish a codec problem from the memory demands of a long recording. Files must be under 500 MiB, and smaller high-resolution files can still exceed available browser memory."
         ],
         "toolLinks": [

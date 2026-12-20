@@ -1635,6 +1635,15 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "toolSlugs": ["video-to-m3u8"]
       },
       {
+            id: "read-hls-buffer",
+            heading: "Check playback speed and buffered video",
+            paragraphs: [
+              "Load the 13-second sample, start playback and choose 0.5×. Hls.js shows the current media sequence number and segment duration. The sample playlist lists durations of six, six and one second. Media timestamps can produce small differences in the player.",
+              "Buffered ahead measures continuous media time from the playhead to the next gap. At 2× speed, four seconds of buffered video lasts about two seconds without new data. On a live playlist, choose Go live to return near the latest playable position."
+            ],
+            toolSlugs: []
+      },
+      {
             id: "switch-hls-quality",
             heading: "Switch between Auto, 180p and 360p",
             paragraphs: [
@@ -1670,6 +1679,16 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   },
   "video-to-m3u8": {
     sections: [
+      {
+            id: "direct-video-link",
+            heading: "URL to M3U8 converter for direct video links",
+            paragraphs: [
+              "Try Use sample MP4 URL, then Convert URL to M3U8. Your browser downloads the video and converts it locally. A direct link must return a complete media file and allow this page to read it. A web page containing a video player will not work.",
+              "The result is a downloadable HLS package. To share a stream link, host the extracted files together. If you already have a playlist URL, use the M3U8 player directly."
+            ],
+            codeBlocks: [{ label: "Direct HTTPS video file", code: "https://xxf.app/samples/hls/xxf-test.mp4" }],
+            toolSlugs: ["m3u8-player"]
+      },
       {
             "id": "mp4-to-hls-zip",
             "heading": "Convert MP4 to an M3U8 playlist and TS segments",
@@ -1715,10 +1734,10 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       "HLS delivery separates a video into a playlist and short media segments. XXF runs FFmpeg through WebAssembly in a browser worker, producing an M3U8 playlist and MPEG-TS files without uploading the selected source.",
       "The downloaded ZIP is a package to host together on a web server or CDN. It is not automatically published, and production delivery still needs correct MIME types, caching, HTTPS and cross-origin headers.",
     ],
-    steps: ["Choose a supported local video and a segment duration", "Start conversion and keep the tab open while the browser processes the file", "Download the ZIP, extract all files together and test the hosted playlist in an HLS player"],
+    steps: ["Choose a local file or enter a direct video URL, then select a segment duration", "Start conversion and keep the tab open while the browser processes the file", "Download the ZIP, extract all files together and test the hosted playlist in an HLS player"],
     useCases: ["Prototype HLS delivery from a short MP4", "Create a local test package for player development", "Understand playlist and segment structure before building a server pipeline"],
     notes: ["Large or long videos require substantial memory and are better processed with native FFmpeg", "This single-rendition output is not an adaptive bitrate ladder"],
-    guideSlugs: ["convert-mp4-to-m3u8-and-host-hls", "hls-test-streams", "understand-m3u8-hls-playback"],
+    guideSlugs: ["url-to-m3u8", "convert-mp4-to-m3u8-and-host-hls", "hls-test-streams", "understand-m3u8-hls-playback"],
   },
   "css-formatter-minifier": {
     sections: [

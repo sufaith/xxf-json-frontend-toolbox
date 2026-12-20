@@ -262,6 +262,8 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       heading: "Try a working HLS test stream",
       paragraphs: [
         "Choose Load 13s HLS sample and start playback. In Hls.js mode you should see three segments, a listed duration of 13 seconds and a 320 × 180 picture. The sample has a silent audio track. Native playback may only show the picture size.",
+        "The buffer display counts continuous media from the playhead to the next gap. A larger total playlist duration does not mean those bytes are already available. Try 0.5× and 2× on the same sample and compare how quickly the playhead consumes the buffer.",
+        "Hls.js shows the current segment sequence number during playback. Sequence numbers can start above zero on other playlists. The player adjusts timing as it reads media timestamps, so a segment listed as 6 seconds can appear as 6.02 seconds in the readout. On a live stream use Go live to return near the live edge after pausing. The recorded example has no live edge.",
         "Seek to 12 seconds. That part of the timeline depends on segment-002.ts. If a similar stream starts but stops at a repeatable point, use the preceding EXTINF durations to locate the corresponding file. A player may fetch it before the playhead reaches that point.",
       ],
       codeBlocks: [

@@ -1747,3 +1747,17 @@ button, select { cursor: pointer; }
 .m3u-builder textarea { min-height: 100px; resize: vertical; font-size: 16px; }
 .m3u-builder pre { color: #d9ff83; background: #202327; }
 .video-converter-workbench .utility-workbench__hero a { text-decoration: underline; text-underline-offset: 2px; }
+
+.video-source { display: grid; min-width: 0; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.video-source .video-converter__dropzone { min-height: 155px; padding: 16px; grid-template-columns: minmax(0, 1fr); }
+.video-url { display: grid; gap: 10px; padding: 16px; background: #fffefa; border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 90px; grid-template-columns: minmax(0, 1fr); }
+.video-url:target, .video-url:focus-within { border-color: #287d70; }
+.video-url label { font-size: 15px; font-weight: 700; }
+.video-url input { min-width: 0; padding: 12px; border: 1px solid #90948a; border-radius: 8px; background: white; font: 16px/1.4 var(--font-mono), monospace; }
+.video-url input:focus { outline: 2px solid #287d70; outline-offset: 1px; }
+.video-url__links { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.video-url p { font-size: 13px; line-height: 1.5; color: #50574e; margin: 0; }
+.video-converter__settings { min-width: 0; grid-template-columns: minmax(0,1fr); }
+.video-converter__settings label, .video-converter__settings select { font-size: 13px; }
+.hls-quality select { max-width: 100%; }
+.video-player__status, .video-converter__status { overflow-wrap: anywhere; flex-wrap: wrap; }

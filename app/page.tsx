@@ -52,8 +52,17 @@ const taskRoutes = [
     label: "Open MP4 to M3U8 Converter"
   },
   {
+    title: "Convert a URL to M3U8",
+    text: "Start with a direct MP4 link and download the playlist and video segments.",
+    guide: "url-to-m3u8",
+    tool: "video-to-m3u8",
+    anchor: "#url-to-m3u8",
+    guideLabel: "Which video links work with HLS conversion?",
+    label: "Open URL to M3U8 Converter"
+  },
+  {
     title: "Test an HLS stream",
-    text: "Compare 180p and 360p in the player or use a test stream in your own app.",
+    text: "Play an M3U8 URL, switch quality and check the buffer at different playback speeds.",
     guide: "hls-test-streams",
     tool: "m3u8-player",
     guideLabel: "Copy HLS test streams and M3U8 sample URLs",
@@ -228,7 +237,7 @@ export default function Home() {
 
       <section className="home-value-section shell" aria-labelledby="task-routes-title">
         <div className="section-heading"><div><span className="kicker">Choose your next step</span><h2 id="task-routes-title">Start with a task</h2></div></div>
-        <div className="home-task-routes">{taskRoutes.map((route) => <article key={route.guide}><h3>{route.title}</h3><p>{route.text}</p><Link href={`/guides/${route.guide}/`}>{route.guideLabel} →</Link><Link href={`/tools/${route.tool}/`}>{route.label} →</Link></article>)}</div>
+        <div className="home-task-routes">{taskRoutes.map((route) => <article key={route.guide}><h3>{route.title}</h3><p>{route.text}</p><Link href={`/guides/${route.guide}/`}>{route.guideLabel} →</Link><Link href={`/tools/${route.tool}/${route.anchor ?? ""}`}>{route.label} →</Link></article>)}</div>
       </section>
 
       <section className="home-value-section shell" aria-labelledby="why-xxf-title">

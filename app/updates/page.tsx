@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-20",
+    title: "Direct video URLs and HLS playback controls",
+    summary: "Convert an HTTPS video link to a downloadable HLS package or inspect an existing playlist.",
+    changes: [
+      "Download supported public videos in the browser with a size limit and cancel control",
+      "Change playback speed, check the continuous buffer and see the segment being played in Hls.js",
+      "Return to the live position on supported streams or retry a failed playlist",
+    ],
+  },
+  {
+    date: "2026-12-20",
     title: "Video playlists, encoder quality and JWT expiry",
     summary: "Choose an output for your video player or inspect a synthetic Bearer header locally.",
     changes: [
