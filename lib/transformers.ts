@@ -410,9 +410,11 @@ export async function runTool(slug: string, input: string, options: TransformOpt
     case "html-entities":
       return direction === 0 ? escapeHtml(input) : decodeHtml(input);
     case "jwt-decoder": {
-      const segments = input.trim().split(".");
+      const token = input.trim().replace(/^(?:Authorization:[ \t]*)?Bearer[ \t]+/i, "");
+      if (/\s/.test(token)) throw new Error("Paste just one JWT or one Authorization header on a single line.");
+      const segments = token.split(".");
       if (segments.length === 5) throw new Error("Encrypted JWE tokens have five segments. This tool cannot decrypt them.");
-      if (segments.length !== 3 || !segments[0] || !segments[1]) throw new Error("Paste a three-part JWT: header.payload.signature, without a Bearer prefix.");
+      if (segments.length !== 3 || !segments[0] || !segments[1]) throw new Error("Paste a three-part JWT: header.payload.signature. An optional Bearer prefix is accepted.");
       const header = decodeJwtSegment(segments[0]);
       const payload = decodeJwtSegment(segments[1]);
       if (header === null || typeof header !== "object" || Array.isArray(header) || payload === null || typeof payload !== "object" || Array.isArray(payload)) throw new Error("JWT header and claims payload must be JSON objects.");

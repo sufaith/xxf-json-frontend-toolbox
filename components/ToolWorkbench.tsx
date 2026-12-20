@@ -223,6 +223,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
             id={`input-${tool.slug}`}
             value={input}
             onChange={(event) => setInput(event.target.value)}
+            autoComplete={tool.slug === "jwt-decoder" ? "off" : undefined}
+            autoCapitalize={tool.slug === "jwt-decoder" ? "none" : undefined}
             spellCheck={false}
             aria-describedby={`status-${tool.slug}`}
           />

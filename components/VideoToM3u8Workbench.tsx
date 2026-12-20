@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { M3uPlaylistBuilder } from "./M3uPlaylistBuilder";
 import { inspectVod } from "@/lib/hls-report";
 import type { FFmpeg } from "@ffmpeg/ffmpeg";
 
@@ -21,8 +22,8 @@ type ConversionOutput = {
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
+  return `${(bytes / 1024 / 1024).toFixed(2)} MiB`;
 }
 
 function safeBaseName(name: string) {
@@ -39,6 +40,7 @@ export function VideoToM3u8Workbench() {
 
   const outputUrlsRef = useRef<string[]>([]);
   const [source, setSource] = useState<File | null>(null);
+  const [quality, setQuality] = useState("23");
   const [segmentDuration, setSegmentDuration] = useState("6");
   const [isDragging, setIsDragging] = useState(false);
   const [isConverting, setIsConverting] = useState(false);
@@ -151,7 +153,7 @@ export function VideoToM3u8Workbench() {
         "-force_key_frames", "expr:gte(t,n_forced*" + segmentDuration + ")",
         "-c:v", "libx264",
         "-preset", "veryfast",
-        "-crf", "23",
+        "-crf", quality,
         "-pix_fmt", "yuv420p",
         "-c:a", "aac",
         "-b:a", "128k",
@@ -214,7 +216,7 @@ export function VideoToM3u8Workbench() {
       <header className="utility-workbench__hero">
         <div>
           <h1>MP4 to M3U8 Converter</h1>
-          <p>Convert MP4 and other local videos into an M3U8 playlist and HLS segments. Download the complete package without uploading your video.</p>
+          <p>Convert MP4 and other local videos into an M3U8 playlist and HLS segments. Download the complete package without uploading your video. Need a simple file list? <a href="#m3u-playlist">Create an M3U playlist</a>.</p>
         </div>
         <span className="video-converter__engine">{isEngineLoaded ? "ENGINE READY" : "LOCAL WASM"}</span>
       </header>
@@ -235,7 +237,7 @@ export function VideoToM3u8Workbench() {
             <small>{source ? `${formatBytes(source.size)} · ready to convert` : "or click to choose MP4, WebM, MOV, MKV or AVI"}</small>
           </label>
           <aside className="video-converter__settings">
-            <span className="video-converter__settings-label">HLS settings</span>
+            <span className="video-converter__settings-label">M3U8 encoder settings</span>
             <label htmlFor="hls-segment-duration">Segment duration</label>
             <select id="hls-segment-duration" value={segmentDuration} onChange={(event) => {
               clearOutput();
@@ -246,6 +248,17 @@ export function VideoToM3u8Workbench() {
               <option value="4">4 seconds · shorter segments</option>
               <option value="6">6 seconds · balanced</option>
               <option value="10">10 seconds · fewer files</option>
+            </select>
+            <label htmlFor="hls-crf">H.264 video quality</label>
+            <select id="hls-crf" value={quality} onChange={event => {
+              clearOutput();
+              setError("");
+              setQuality(event.target.value);
+              setStatus(source ? "Ready to convert with the new quality." : "Choose a video to create an HLS package.");
+            }} disabled={isConverting}>
+              <option value="18">Higher detail · CRF 18</option>
+              <option value="23">Balanced · CRF 23</option>
+              <option value="28">Smaller files · CRF 28</option>
             </select>
             <p>One H.264 rendition with AAC when audio is present. The final TS segment can be shorter than the target.</p>
           </aside>
@@ -269,7 +282,7 @@ export function VideoToM3u8Workbench() {
             <div><span className="utility-workbench__eyebrow">Conversion complete</span><h2>{output.segments} HLS segments ready</h2></div>
             <span>{formatBytes(output.size)}</span>
           </div>
-          <p className="hls-timing">Playlist duration {output.timing.duration.toFixed(2)} s · Segments {output.timing.shortest.toFixed(2)}–{output.timing.longest.toFixed(2)} s · All TS references matched</p>
+          <p className="hls-timing">H.264 CRF {quality} · Playlist duration {output.timing.duration.toFixed(2)} s · Segments {output.timing.shortest.toFixed(2)}–{output.timing.longest.toFixed(2)} s · All TS references matched</p>
           <div className="video-converter__result-actions">
             <a className="primary-button" href={output.zipUrl} download={output.zipName}>Download HLS package</a>
             <a className="ghost-button" href={output.playlistUrl} download={output.playlistName}>Download M3U8</a>
@@ -279,6 +292,7 @@ export function VideoToM3u8Workbench() {
       )}
 
       <p className="video-converter__note">The first conversion downloads the FFmpeg engine from jsDelivr. The ZIP contains the playlist and every referenced segment. Upload the extracted files to the same folder on your server or CDN before using the M3U8 URL.</p>
+      <M3uPlaylistBuilder />
     </section>
   );
 }

@@ -129,6 +129,13 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       ],
     },
     {
+      heading: "Decode a test Bearer header and read time left",
+      paragraphs: [
+        "Prefix the synthetic example above with Authorization: Bearer followed by a space. Leave the token on the same line. The decoded JSON should match the bare token exactly. Pasting several request headers produces a single-line input error.",
+        "The sample only has iat. An issue date alone cannot tell you how much time is left. For a numeric exp, the decoder compares that value with your device clock and shows the difference at check time. Use Recheck time claims to take another reading."
+      ],
+    },
+    {
       heading: "Separate inspection from authentication",
       paragraphs: [
         "XXF's decoder parses the first two segments and displays the third; it does not validate the token structure for use as a credential or fetch verification keys. It is useful for debugging serialization and claims, not for deciding whether a request should be granted access.",

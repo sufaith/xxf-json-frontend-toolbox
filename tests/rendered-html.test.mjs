@@ -102,7 +102,7 @@ test("all 38 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, slug === "codex-reset-tracker" ? /Reviewed December 17, 2026/ : ["m3u8-player", "video-to-m3u8", "redirect-checker"].includes(slug) ? /Reviewed December 16, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
+    assert.match(source, ["jwt-decoder", "video-to-m3u8"].includes(slug) ? /Reviewed December 20, 2026/ : slug === "codex-reset-tracker" ? /Reviewed December 17, 2026/ : ["m3u8-player", "redirect-checker"].includes(slug) ? /Reviewed December 16, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 38 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, slug === "codex-reset-tracker" ? /Checked 2026-12-17/ : ["m3u8-player", "video-to-m3u8", "redirect-checker"].includes(slug) ? /Checked 2026-12-16/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["jwt-decoder", "qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
+    assert.match(source, ["jwt-decoder", "video-to-m3u8"].includes(slug) ? /Checked 2026-12-20/ : slug === "codex-reset-tracker" ? /Checked 2026-12-17/ : ["m3u8-player", "redirect-checker"].includes(slug) ? /Checked 2026-12-16/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -257,7 +257,7 @@ test("twenty-two editorial guides include primary references and relevant tools"
     assert.match(source, /aria-label="Article contents"/);
     assert.match(source, /class="article-code"/);
     const fresh = ['convert-mp4-to-m3u8-and-host-hls', 'combine-photos-side-by-side', 'read-qr-code-from-screenshot'];
-    const updated = ["hls-test-streams","diagnose-http-redirect-chains","understand-m3u8-hls-playback","convert-mp4-to-m3u8-and-host-hls"].includes(slug) ? "2026-12-16" : ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text','test-javascript-regex-and-read-capture-groups','count-words-unicode-characters-and-utf8-bytes'].includes(slug) ? '2026-12-14' : slug === 'debug-jwt-tokens-safely' ? '2026-12-13' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
+    const updated = ["debug-jwt-tokens-safely", "convert-mp4-to-m3u8-and-host-hls"].includes(slug) ? "2026-12-20" : ["hls-test-streams","diagnose-http-redirect-chains","understand-m3u8-hls-playback"].includes(slug) ? "2026-12-16" : ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text','test-javascript-regex-and-read-capture-groups','count-words-unicode-characters-and-utf8-bytes'].includes(slug) ? '2026-12-14' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
     assert.ok(source.includes(`"datePublished":"${slug === "hls-test-streams" ? "2026-12-16" : ["compare-json-and-handle-escaped-strings","create-qr-code-and-test-scan","remove-duplicate-lines-and-sort-text","test-javascript-regex-and-read-capture-groups","count-words-unicode-characters-and-utf8-bytes"].includes(slug) ? "2026-12-14" : fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
@@ -675,7 +675,7 @@ test("troubleshooting shortcuts resolve to visible checks with useful tool actio
 
 test("JWT page exposes time-claim guidance and never claims signature verification", async () => {
   const source = await html("tools/jwt-decoder/index.html");
-  assert.match(source, /JWT Decoder Online — Header, Payload &amp; Expiry/);
+  assert.match(source, /JWT Decoder Online — Decode Tokens &amp; Check Expiry/);
   assert.match(source, /JWT expiry and time claims/);
   assert.match(source, /Signature not verified/);
   assert.match(source, /no clock-skew allowance/);
@@ -690,7 +690,7 @@ test('common task shortcuts resolve to concrete examples on low-click tool pages
       assert.ok(source.includes(`href="#${section.id}"`), `${slug}: task link`);
       assert.equal(source.split(`id="${section.id}"`).length - 1, 1, `${slug}: unique task target`);
     }
-    assert.match(source, ["m3u8-player", "video-to-m3u8", "redirect-checker"].includes(slug) ? /Content updated <time dateTime="2026-12-16"/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Content updated <time dateTime="2026-12-14"/ : /Content updated <time dateTime="2026-12-13"/);
+    assert.match(source, ["jwt-decoder", "video-to-m3u8"].includes(slug) ? /Content updated <time dateTime="2026-12-20"/ : ["m3u8-player", "redirect-checker"].includes(slug) ? /Content updated <time dateTime="2026-12-16"/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Content updated <time dateTime="2026-12-14"/ : /Content updated <time dateTime="2026-12-13"/);
   }
 });
 

@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-20",
+    title: "Video playlists, encoder quality and JWT expiry",
+    summary: "Choose an output for your video player or inspect a synthetic Bearer header locally.",
+    changes: [
+      "Build an M3U playlist from filenames or direct HTTPS links",
+      "Compare H.264 quality at CRF 18, 23 and 28 in the MP4 to M3U8 converter",
+      "See how long ago a JWT expired or how much time remains at the last check",
+    ],
+  },
+  {
     date: "2026-12-17",
     title: "Codex Reset Tracker",
     summary: "Track personal Codex limits alongside public reset history and community forecasts.",

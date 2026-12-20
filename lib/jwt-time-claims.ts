@@ -6,6 +6,18 @@ export type JwtTimeClaim = {
   result: string;
 };
 
+export function describeExpiry(exp: number, nowSeconds: number) {
+  const delta = exp - nowSeconds;
+  if (delta === 0) return "Expired at check time";
+  const seconds = Math.floor(Math.abs(delta));
+  const units = [
+    [Math.floor(seconds / 86400), "d"], [Math.floor(seconds / 3600) % 24, "h"],
+    [Math.floor(seconds / 60) % 60, "m"], [seconds % 60, "s"],
+  ] as const;
+  const elapsed = units.filter(([n]) => n > 0).map(([n, unit]) => n + unit).join(" ") || "under 1s";
+  return delta > 0 ? elapsed + " until expiry" : "Expired " + elapsed + " ago";
+}
+
 // These are clock comparisons of untrusted claims, never signature validation.
 export function inspectJwtTimeClaims(payload: unknown, nowSeconds: number): JwtTimeClaim[] {
   const record = payload !== null && typeof payload === "object" && !Array.isArray(payload)

@@ -149,7 +149,8 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "jwt-decoder": {
     level: "Automated",
-    method: "Decode the synthetic token, compare fixed-clock exp and nbf boundaries, and test missing, fractional, nonnumeric and out-of-range time claims.",
+    reviewed: "2026-12-20",
+    method: "Compare synthetic JWT and Bearer input, compare fixed-clock exp and nbf boundaries, and test missing, fractional, nonnumeric and out-of-range time claims.",
     invariant: "Only the Base64URL header and payload are interpreted; no verification success is claimed.",
     boundary: "Authorization requires signature, issuer, audience, algorithm and time validation with trusted keys.",
   },
@@ -199,9 +200,9 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "CORS, DRM, authentication, region restrictions and codecs remain controlled by the stream host and browser.",
   },
   "video-to-m3u8": {
-    reviewed: "2026-12-16",
+    reviewed: "2026-12-20",
     level: "Manual",
-    method: "Convert the 13-second MP4 at 4, 6 and 10 seconds. Compare each ZIP with its manifest and replay the six-second version.",
+    method: "Convert the 13-second MP4 at 4, 6 and 10 seconds. At the six-second target, compare CRF 18, 23 and 28. Check the M3U preview against the input order.",
     invariant: "The playlist references every generated segment by a relative path and the package stays together.",
     boundary: "The browser workflow creates one rendition, not a production adaptive-bitrate ladder.",
   },

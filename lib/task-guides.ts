@@ -12,7 +12,7 @@ export const taskGuides: Guide[] = [
   {
     "slug": "convert-mp4-to-m3u8-and-host-hls",
     "title": "How to Convert MP4 to M3U8 and Host the HLS Files",
-    "description": "Convert an MP4 to HLS, compare 4, 6 and 10 second segments on a sample video and host the extracted M3U8 and TS files together.",
+    "description": "Convert MP4 to HLS, compare measured ZIP sizes at three H.264 quality settings and host the M3U8 playlist with its TS files. See when to use a simple M3U list.",
     "summary": "Convert the video, extract the entire ZIP and host the playlist with every referenced segment. Test the hosted playlist URL, not a web-page URL or the local ZIP. The browser converter produces one rendition.",
     "topic": "Video",
     "relatedTools": [
@@ -26,6 +26,11 @@ export const taskGuides: Guide[] = [
     ],
     "references": [
       {
+        "title": "libx264 encoder options",
+        "publisher": "FFmpeg",
+        "url": "https://ffmpeg.org/ffmpeg-codecs.html#libx264_002c-libx264rgb"
+      },
+      {
         "title": "HTTP Live Streaming",
         "publisher": "RFC Editor · RFC 8216",
         "url": "https://www.rfc-editor.org/rfc/rfc8216"
@@ -38,6 +43,13 @@ export const taskGuides: Guide[] = [
     ],
     "sections": [
       {
+        "heading": "Choose between a video list and an HLS stream",
+        "paragraphs": [
+          "If your player needs a queue of existing MP4 files, use the M3U playlist maker. Select videos from one folder, edit the order and save videos.m3u next to the originals. Open the list in a compatible player and skip to the second item to check the order.",
+          "If you need a web player to seek through one recording in small pieces, use the M3U8 encoder. The HLS ZIP includes the media segments. A plain M3U list only holds references to existing videos."
+        ]
+      },
+      {
         "heading": "Choose a short source and generate the package",
         "paragraphs": [
           "Start with a short MP4 you are authorized to use. Select it in Video to M3U8, keep the six-second segment setting for an initial trial and start conversion. Leave the tab open until the ZIP is ready. The source video is processed in the browser rather than uploaded to XXF.",
@@ -49,6 +61,15 @@ export const taskGuides: Guide[] = [
             "label": "Create the M3U8 and TS package"
           }
         ]
+      },
+      {
+        "heading": "Compare H.264 quality without changing segment length",
+        "paragraphs": [
+          "Start at CRF 23. Encode the same short clip again at CRF 18 and 28 with the six-second target unchanged. Save each ZIP in a separate folder so the identically named segments stay with the right playlist.",
+          "Compare the package sizes, then pause at the same frame in each version. Inspect small text and edges for compression artifacts. Lower CRF usually preserves more detail at the cost of larger files. Each run produces a single quality level.",
+          "In Chrome, the 13-second sample produced three segments at each setting. The sizes below include the playlist and all three TS files. The same settings can give different results on camera footage."
+        ],
+        "codeBlocks": [{ "label": "XXF sample MP4 · 6-second target · measured ZIP sizes", "code": "H.264    ZIP size    TS files\nCRF 18   117.8 KiB   3\nCRF 23   108.2 KiB   3\nCRF 28    96.7 KiB   3" }]
       },
       {
         "heading": "Compare segment lengths on the same 13-second clip",
@@ -100,7 +121,7 @@ export const taskGuides: Guide[] = [
     ],
     "readTime": "4 min read",
     "published": "2026-12-12",
-    "updated": "2026-12-16"
+    "updated": "2026-12-20"
   },
   {
     "slug": "combine-photos-side-by-side",

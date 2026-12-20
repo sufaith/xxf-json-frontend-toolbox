@@ -213,6 +213,7 @@ export const guides: Guide[] = [
     relatedTools: ["jwt-decoder", "unix-timestamp-converter"],
     references: [
       { title: "JSON Web Token", publisher: "RFC Editor · RFC 7519", url: "https://www.rfc-editor.org/rfc/rfc7519" },
+      { title: "Bearer authorization header", publisher: "RFC Editor · RFC 6750", url: "https://www.rfc-editor.org/rfc/rfc6750.html#section-2.1" },
       { title: "JSON Web Token Best Current Practices", publisher: "RFC Editor · RFC 8725", url: "https://www.rfc-editor.org/rfc/rfc8725" },
     ],
     sections: [
@@ -569,7 +570,7 @@ for (const guide of guides) {
   guide.description = update.description;
   guide.summary = update.summary;
   guide.relatedGuides = update.relatedGuides;
-  guide.updated = guide.slug === "diagnose-http-redirect-chains" ? "2026-12-16" : guide.slug === "debug-jwt-tokens-safely" ? "2026-12-13" : "2026-12-11";
+  guide.updated = guide.slug === "diagnose-http-redirect-chains" ? "2026-12-16" : guide.slug === "debug-jwt-tokens-safely" ? "2026-12-20" : "2026-12-11";
   guide.sections.push(...guideWorkflows[guide.slug].map((section, index) => index === 0 ? { ...section, toolLinks: update.toolLinks } : section));
   const words = guide.sections.map((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)].join(" ")).join(" ").split(/\s+/).length;
   guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;

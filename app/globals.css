@@ -1736,3 +1736,14 @@ button, select { cursor: pointer; }
 .hls-quality { margin: 14px 0; }
 .hls-quality select { max-width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: white; font-size: 14px; }
 .hls-quality small { color: #50574e; font-size: 12px; }
+
+.m3u-builder { margin-top: 24px; padding: clamp(16px, 3vw, 28px); border: 1px solid var(--line); border-radius: 14px; background: #fffefa; scroll-margin-top: 100px; }
+.m3u-builder h2 { margin: 0; font-size: 21px; letter-spacing: -.03em; }
+.m3u-builder p { max-width: 82ch; margin: 8px 0; font-size: 14px; line-height: 1.6; color: #50574e; }
+.m3u-builder p[role=alert] { color: #a32e18; }
+.m3u-builder label { display: block; margin: 16px 0 7px; font-size: 14px; font-weight: 650; }
+.m3u-builder input { max-width: 100%; }
+.m3u-builder textarea, .m3u-builder pre { display: block; width: 100%; max-height: 230px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; border: 1px solid var(--line); border-radius: 9px; font: 14px/1.6 var(--font-mono), monospace; }
+.m3u-builder textarea { min-height: 100px; resize: vertical; font-size: 16px; }
+.m3u-builder pre { color: #d9ff83; background: #202327; }
+.video-converter-workbench .utility-workbench__hero a { text-decoration: underline; text-underline-offset: 2px; }

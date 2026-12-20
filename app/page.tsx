@@ -45,7 +45,7 @@ const homeFaqs = [
 const taskRoutes = [
   {
     title: "Convert MP4 to M3U8",
-    text: "Try a 13-second MP4, check TS durations and download the full HLS package.",
+    text: "Choose H.264 quality for an HLS package or make an M3U playlist of existing videos.",
     guide: "convert-mp4-to-m3u8-and-host-hls",
     tool: "video-to-m3u8",
     guideLabel: "MP4 to M3U8 conversion and hosting guide",
@@ -58,6 +58,14 @@ const taskRoutes = [
     tool: "m3u8-player",
     guideLabel: "Copy HLS test streams and M3U8 sample URLs",
     label: "Open M3U8 Player Online"
+  },
+  {
+    title: "Check JWT expiry",
+    text: "Inspect a test token or Bearer header and read the time left before expiration.",
+    guide: "debug-jwt-tokens-safely",
+    tool: "jwt-decoder",
+    guideLabel: "How to read JWT time claims",
+    label: "Open JWT Decoder"
   },
   {
     title: "Test a 301 redirect",
@@ -174,7 +182,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-17",
+        dateModified: "2026-12-20",
       },
       {
         "@type": "ItemList",

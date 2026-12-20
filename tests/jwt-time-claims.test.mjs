@@ -46,3 +46,21 @@ test('decoding rejects encrypted JWE and malformed compact structures', async ()
   await assert.rejects(runTool('jwt-decoder', `${encode([])}.${payload}.`), /JSON objects/);
   await assert.rejects(runTool('jwt-decoder', `${header}.${encode(null)}.`), /JSON objects/);
 });
+
+test('single Bearer headers decode like a bare synthetic JWT and reject extra lines', async () => {
+  const token = 'e30.eyJleHAiOjEyM30.test';
+  const bare = await runTool('jwt-decoder', token);
+  for (const prefix of ['Bearer ', 'authorization: BEARER ', 'Authorization:\tBearer  ']) {
+    assert.equal(await runTool('jwt-decoder', prefix + token), bare);
+  }
+  await assert.rejects(runTool('jwt-decoder', 'Bearer ' + token + '\nOther: value'), /single line/);
+  await assert.rejects(runTool('jwt-decoder', 'Bearer opaque'), /three-part/);
+});
+
+test('expiry difference is measured at check time including sub-second boundaries', async () => {
+  const { describeExpiry } = await import('../lib/jwt-time-claims.ts');
+  assert.equal(describeExpiry(200, 200), 'Expired at check time');
+  assert.equal(describeExpiry(200, 200.7), 'Expired under 1s ago');
+  assert.equal(describeExpiry(90202, 141), '1d 1h 1m 1s until expiry');
+  assert.equal(describeExpiry(100, 3700), 'Expired 1h ago');
+});

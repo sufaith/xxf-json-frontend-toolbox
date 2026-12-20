@@ -1321,8 +1321,8 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       {
         "heading": "Inspect JWT claims without treating them as verified identity",
         "paragraphs": [
-          "Paste the token value without an HTTP Bearer prefix. The tool decodes the header and payload and displays the signature segment as text; it does not use that segment to verify the token.",
-          "The time-claim cards show exp, nbf and iat as UTC dates and compare them with your device clock at decode time. Missing, nonnumeric and out-of-range claims are shown explicitly. Use Recheck time claims to refresh the comparison; no clock-skew allowance or signature verification is applied."
+          "Try the included synthetic JWT on its own, then add Bearer followed by a space. You can also paste one Authorization header. All three inputs should show the same header, payload and signature text. A random opaque token has no JWT claims to decode.",
+          "The time-claim cards show exp, nbf and iat as UTC dates and compare them with your device clock at decode time. Missing, nonnumeric and out-of-range claims are shown explicitly. The exp card shows the remaining or elapsed time at that instant. Select Recheck time claims to refresh it. The comparison does not allow for clock skew or verify signatures."
         ],
         "toolSlugs": [
           "unix-timestamp-converter",
@@ -1334,7 +1334,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       "A JSON Web Token usually contains a Base64URL-encoded header and payload plus a signature. Decoding exposes the readable claims for debugging, but it does not verify who created the token or whether its contents can be trusted.",
       "XXF decodes locally so the token is not sent to an inspection service. Even so, avoid copying live credentials unnecessarily and revoke any secret accidentally shared elsewhere.",
     ],
-    steps: ["Paste the complete three-part token", "Decode the header and payload, then inspect the exp, nbf and iat cards below the JSON", "Verify the signature and claim rules in trusted server-side code before authorization"],
+    steps: ["Start with a synthetic three-part token or one test Bearer header", "Decode the header and payload, then inspect the exp, nbf and iat cards below the JSON", "Verify the signature and claim rules in trusted server-side code before authorization"],
     useCases: ["Debug an expired access token", "Check issuer and audience mismatches", "Inspect custom claims during an authentication integration"],
     notes: ["Decoded claims are untrusted until signature verification succeeds", "Expiration, not-before, issuer and audience checks are separate from cryptographic verification"],
     guideSlugs: ["debug-jwt-tokens-safely"],
@@ -1680,6 +1680,16 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "toolSlugs": [
                   "m3u8-player"
             ]
+      },
+      {
+            id: "m3u-or-hls",
+            heading: "When to use an M3U playlist instead of HLS",
+            paragraphs: [
+              "For a local course with two MP4 files, place videos.m3u beside both videos. The player reads the filenames in order. If you move the playlist, move the videos with it. For a remote file, enter its direct HTTPS media URL on a line of its own.",
+              "For streaming a single recording on a website, use the M3U8 encoder above. It creates new video segments and a timed playlist. Pasting a web page into a file list cannot extract a video or create those segments."
+            ],
+            codeBlocks: [{ label: "videos.m3u beside two recordings", code: "#EXTM3U\nIntro.mp4\nLesson 1.mp4" }],
+            toolSlugs: []
       },
       {
             id: "choose-hls-duration",

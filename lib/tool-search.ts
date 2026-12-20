@@ -28,7 +28,7 @@ const aliases: Record<string, string> = {
   "url-encoder-decoder": "URL编码 解码 百分号 转义",
   "base64-encoder-decoder": "Base64编码 解码 中文",
   "html-entities": "HTML实体 转义 反转义 编码 解码",
-  "jwt-decoder": "JWT解码 令牌 token 过期",
+  "jwt-decoder": "JWT解码 令牌 token 过期 剩余时间 Bearer Authorization",
   "unix-timestamp-converter": "时间戳 日期 Unix 时间 转换",
   "color-converter": "颜色 转换 HEX RGB HSL",
   "uuid-generator": "UUID生成 随机 唯一标识",
@@ -37,7 +37,7 @@ const aliases: Record<string, string> = {
   "photo-collage-maker": "图片拼接 拼图 合并照片 拼接 合并 两张照片",
   "qr-code-decoder": "二维码识别 二维码 解码 扫码 截图",
   "m3u8-player": "M3U8播放 视频 播放器 HLS 在线播放 直播流测试 播放地址 测试源 示例链接 测试流 清晰度切换 自适应码率 画质切换 playlist test stream sample url",
-  "video-to-m3u8": "视频转M3U8 MP4转M3U8 MP4转HLS 视频切片 TS分片 视频 转码 HLS mp4 to hls converter",
+  "video-to-m3u8": "视频转M3U8 MP4转M3U8 M3U播放列表 M3U8编码器 画质 MP4转HLS 视频切片 TS分片 视频 转码 HLS mp4 to hls converter",
   "css-formatter-minifier": "CSS格式化 CSS压缩 美化 样式",
 };
 function normalize(value: string) { return value.normalize("NFKC").toLowerCase().replace(/[-_/]+/g, " "); }
