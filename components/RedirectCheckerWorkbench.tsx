@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { httpAddress, redirectReport, type RedirectResult } from "@/lib/redirect-report";
+import { hopChanges, httpAddress, redirectReport, type RedirectResult } from "@/lib/redirect-report";
 
 const userAgents = [
   ["default", "Default"],
@@ -27,6 +27,7 @@ export function RedirectCheckerWorkbench() {
   }
 
   const results = report?.rows ?? [];
+  const changes = hopChanges(results);
 
   async function checkRedirects(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,7 +62,7 @@ export function RedirectCheckerWorkbench() {
   return (
     <section className="utility-workbench utility-workbench--redirect-checker" aria-label="Redirect Checker workspace">
       <header className="utility-workbench__hero">
-        <div><h1>Redirect Chain Checker</h1><p>Test a 301 or 302 redirect, see every HTTP hop and compare the final URL with the page you intended.</p></div>
+        <div><h1>Redirect Chain Checker</h1><p>Trace every HTTP redirect, find where query parameters change and check the final URL against your target.</p></div>
       </header>
       <form className="redirect-checker__form" onSubmit={checkRedirects}>
         <label htmlFor="redirect-checker-input">URL to check</label>
@@ -94,13 +95,20 @@ export function RedirectCheckerWorkbench() {
             {report.matches !== null && <strong>{report.matches ? "Expected URL matches" : "URL mismatch"}</strong>}
             {report.notes.map(note => <p key={note} className="redirect-warning">{note}</p>)}
           </div>
+          {changes.length > 0 && <section className="hop-changes" aria-labelledby="hop-changes-heading">
+            <h3 id="hop-changes-heading">What changed at each hop</h3>
+            <ol>{changes.map(({ hop, status, details }) => <li key={hop}>
+              <strong>Hop {hop} · {status}</strong>
+              <span>{details.join(" · ")}</span>
+            </li>)}</ol>
+          </section>}
           <div className="utility-workbench__output-head"><span>Redirect chain</span><button type="button" className="redirect-example" onClick={() => void copyUrl(-1, results.map(row => row.status + " " + row.url).join("\n"))}>{copied === -1 ? "Copied" : "Copy chain"}</button></div>
           <ol className="redirect-checker__chain">
             {results.map((result, index) => <li key={`${result.url}-${index}`}><span className="redirect-checker__number">{String(index + 1).padStart(2, "0")}</span><span className="redirect-checker__status">{result.status}</span><span className="redirect-checker__url" title={result.url}>{result.url}</span><button type="button" onClick={() => void copyUrl(index, result.url)}>{copied === index ? "Copied" : "Copy"}</button></li>)}
           </ol>
           <p className="redirect-checker__note">A matching URL does not verify page content. Open the destination separately to check it.</p>
         </div>
-      ) : <div className="redirect-checker__empty">{isChecking ? "Following HTTP redirects…" : "Try the 301 example, then select Check redirects. Look for one redirect, a final 200 and a matching query string."}</div>}
+      ) : <div className="redirect-checker__empty">{isChecking ? "Following HTTP redirects…" : "Try the 301 example, then select Check redirects. Look for one host change, a final 200 and a matching query string."}</div>}
     </section>
   );
 }

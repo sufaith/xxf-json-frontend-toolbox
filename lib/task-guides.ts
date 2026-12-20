@@ -220,6 +220,11 @@ export const taskGuides: Guide[] = [
     ],
     "references": [
       {
+        "title": "RFC 5870 — A Uniform Resource Identifier for Geographic Locations",
+        "publisher": "RFC Editor",
+        "url": "https://www.rfc-editor.org/rfc/rfc5870.html"
+      },
+      {
         "title": "Element: paste event",
         "publisher": "MDN Web Docs",
         "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/paste_event"
@@ -249,6 +254,13 @@ export const taskGuides: Guide[] = [
             "slug": "qr-code-decoder",
             "label": "Read the screenshot QR code"
           }
+        ]
+      },
+      {
+        "heading": "Extract a link or a location from the screenshot",
+        "paragraphs": [
+          "Select Use sample to read https://xxf.app/. The link panel shows xxf.app as the host and / as the path. For a shortened link, this panel identifies the shortener. The decoder makes no request to discover its final destination.",
+          "Next select Location sample. The text geo:31.2304,121.4737 stores the latitude and longitude directly. Copy coordinates gives you 31.2304, 121.4737 for a map search. A QR code containing a map website address will show link details instead."
         ]
       },
       {

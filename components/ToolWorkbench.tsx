@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OutputViewer, type JsonValue } from "@/components/OutputViewer";
 import { JwtClaimsReview } from "@/components/JwtClaimsReview";
+import { prettySource } from "@/lib/json-whitespace";
 import { runTool } from "@/lib/transformers";
 import { toolMap, tools } from "@/lib/tools";
 
@@ -14,6 +15,8 @@ type Props = {
 
 export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const tool = toolMap.get(initialSlug) ?? tools[0];
+  const [keepSource, setKeepSource] = useState(false);
+  const preserve = tool.slug === "json-formatter" && keepSource;
   const [input, setInput] = useState(tool.sample);
   const [output, setOutput] = useState("");
   const [jwtCheckedAt, setJwtCheckedAt] = useState<number | null>(null);
@@ -41,7 +44,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       return;
     }
     try {
-      const result = await runTool(tool.slug, input, { direction, indent });
+      const result = preserve ? prettySource(input, indent) : await runTool(tool.slug, input, { direction, indent });
       setOutput(result);
       if (tool.slug === "jwt-decoder") setJwtCheckedAt(Date.now());
       setConversionError("");
@@ -54,7 +57,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       setConversionError(error instanceof Error ? error.message : "Conversion failed.");
       setMessage(error instanceof Error ? error.message : "Conversion failed.");
     }
-  }, [direction, indent, input, tool.slug]);
+  }, [direction, indent, input, tool.slug, preserve]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void execute(), 220);
@@ -84,14 +87,15 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
 
   const inputBytes = useMemo(() => new Blob([input]).size, [input]);
   const parsedOutput = useMemo(() => {
-    if (!output.trim()) return { isJson: false, value: null as JsonValue | null };
+    if (preserve || !output.trim()) return { isJson: false, value: null as JsonValue | null };
     try {
       return { isJson: true, value: JSON.parse(output) as JsonValue };
     } catch {
       return { isJson: false, value: null as JsonValue | null };
     }
-  }, [output]);
+  }, [output, preserve]);
   const displayedOutput = useMemo(() => {
+    if (preserve) return isMinified && output ? prettySource(output, 0) : output;
     const displayed = isMinified && parsedOutput.isJson ? JSON.stringify(parsedOutput.value) : output;
     if (!encodeEscapes || !parsedOutput.isJson) return displayed;
     return displayed
@@ -100,7 +104,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       .replaceAll("&", "\\u0026")
       .replaceAll("\u2028", "\\u2028")
       .replaceAll("\u2029", "\\u2029");
-  }, [encodeEscapes, isMinified, output, parsedOutput]);
+  }, [encodeEscapes, isMinified, output, parsedOutput, preserve]);
   const outputBytes = useMemo(() => new Blob([displayedOutput]).size, [displayedOutput]);
   const canFold = parsedOutput.isJson && parsedOutput.value !== null && typeof parsedOutput.value === "object" && !isMinified;
 
@@ -131,7 +135,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   }
 
   function toggleMinified() {
-    if (!parsedOutput.isJson) return;
+    if (!parsedOutput.isJson && !(preserve && output)) return;
     setIsMinified((current) => !current);
     setCollapsedPaths(new Set());
     setMessage(isMinified ? "Formatted view restored." : "JSON compressed to one line.");
@@ -184,6 +188,23 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       </div>
 
       {tool.slug === "url-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Could not convert this value: {conversionError}. Check for incomplete percent escapes or invalid UTF-8 and restore the original input.</p>}
+
+      {tool.slug === "json-formatter" && <>
+        <div className="json-format-mode">
+          <label><input type="checkbox" checked={keepSource} onChange={event => {
+            setOutput("");
+            setIsMinified(false);
+            setKeepSource(event.target.checked);
+          }} /> Whitespace only</label>
+          <span>Keep large IDs, duplicate keys and escapes exactly as typed. This mode uses plain text without folding.</span>
+          <button type="button" onClick={() => {
+            setKeepSource(true);
+            setIsMinified(false);
+            setInput('{"id":9007199254740993,"tag":"one","tag":"two","price":1.00}');
+          }}>Try a large ID</button>
+        </div>
+        {conversionError && <p className="workbench__error" role="alert">Could not format JSON. {conversionError}</p>}
+      </>}
 
       {tool.slug === "json-validator" && conversionError && <p className="workbench__error" role="alert">Invalid JSON: {conversionError}. Fix the first syntax error and validate again.</p>}
       {tool.slug === "csv-to-json" && conversionError && <p className="workbench__error" role="alert">Could not parse this CSV: {conversionError}. Check the header row, quoted fields and number of columns.</p>}
@@ -252,7 +273,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
               </div>
               <div className="editor-toolbar" role="toolbar" aria-label="Output actions">
                 <button className={`icon-button ${showLineNumbers ? "is-active" : ""}`} type="button" aria-label={showLineNumbers ? "隐藏行号" : "显示行号"} data-tooltip={showLineNumbers ? "隐藏行号" : "显示行号"} onClick={() => setShowLineNumbers((current) => !current)}><span aria-hidden="true">#</span></button>
-                <button className={`icon-button ${isMinified ? "is-active" : ""}`} type="button" aria-label={isMinified ? "恢复格式化" : "压缩 JSON"} data-tooltip={isMinified ? "恢复格式化" : "压缩 JSON"} onClick={toggleMinified} disabled={!parsedOutput.isJson}><span className={`tool-icon tool-icon--minify ${isMinified ? "tool-icon--restore" : ""}`} aria-hidden="true" /></button>
+                <button className={`icon-button ${isMinified ? "is-active" : ""}`} type="button" aria-label={isMinified ? "恢复格式化" : "压缩 JSON"} data-tooltip={isMinified ? "恢复格式化" : "压缩 JSON"} onClick={toggleMinified} disabled={!parsedOutput.isJson && !(preserve && output)}><span className={`tool-icon tool-icon--minify ${isMinified ? "tool-icon--restore" : ""}`} aria-hidden="true" /></button>
                 <button className={`icon-button ${copyConfirmed ? "is-active" : ""}`} type="button" aria-label={copyConfirmed ? "复制成功" : "复制"} data-tooltip={copyConfirmed ? "复制成功" : "复制"} onClick={() => void copyOutput()} disabled={!displayedOutput}><span className="tool-icon tool-icon--copy" aria-hidden="true" /></button>
                 <button className="icon-button" type="button" aria-label="下载" data-tooltip="下载" onClick={downloadOutput} disabled={!displayedOutput}><span aria-hidden="true">⇩</span></button>
                 <span className="editor-toolbar__separator" aria-hidden="true" />

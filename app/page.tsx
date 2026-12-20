@@ -77,12 +77,20 @@ const taskRoutes = [
     label: "Open JWT Decoder"
   },
   {
-    title: "Test a 301 redirect",
-    text: "Trace each hop and compare the final path and query with your intended destination.",
+    title: "Trace a redirect chain",
+    text: "Check 301 and 302 responses and find where a campaign tag disappeared.",
     guide: "diagnose-http-redirect-chains",
     tool: "redirect-checker",
     guideLabel: "How to spot extra hops and lost parameters",
     label: "Open Redirect Chain Checker"
+  },
+  {
+    title: "Make JSON pretty",
+    text: "Indent a compact API response while preserving long IDs and duplicate keys.",
+    guide: "how-to-format-and-validate-json",
+    tool: "json-formatter",
+    guideLabel: "How to format JSON with large numbers",
+    label: "Open JSON Formatter"
   },
   {
     title: "Test a JavaScript regex",
@@ -134,7 +142,7 @@ const taskRoutes = [
   },
   {
     "title": "Read a QR code on this device",
-    "text": "Decode a saved screenshot and inspect its text without a camera.",
+    "text": "Extract a link or copy coordinates from a QR screenshot without a camera.",
     "guide": "read-qr-code-from-screenshot",
     "tool": "qr-code-decoder",
     "guideLabel": "Read a QR code from a screenshot",
@@ -191,7 +199,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-20",
+        dateModified: "2026-12-21",
       },
       {
         "@type": "ItemList",

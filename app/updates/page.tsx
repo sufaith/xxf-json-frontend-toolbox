@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-21",
+    title: "Redirect changes, JSON formatting and QR locations",
+    summary: "Inspect what changed in a redirect chain or what a file contains before copying the result.",
+    changes: [
+      "Compare each HTTP hop for dropped, added or changed query parameters",
+      "Choose Whitespace only in JSON Formatter to keep large IDs, repeated keys and number spelling",
+      "Inspect a QR link’s host and path or copy latitude and longitude from a geo URI",
+    ],
+  },
+  {
     date: "2026-12-20",
     title: "Direct video URLs and HLS playback controls",
     summary: "Convert an HTTPS video link to a downloadable HLS package or inspect an existing playlist.",

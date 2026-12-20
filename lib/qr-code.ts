@@ -61,3 +61,20 @@ export async function decodeQrImage(src: string, isCurrent: () => boolean) {
   }
   throw new Error("No QR code found. Crop around one complete QR code, keep its border visible and try a sharper image.");
 }
+
+// Return plain text only. Never resolve short links or request map data.
+export function qrDetails(payload: string) {
+  const value = payload.trim();
+  const point = /^geo:(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)(?:,-?\d+(?:\.\d+)?)?(?:;u=\d+(?:\.\d+)?)?$/i.exec(value);
+  if (point && Math.abs(Number(point[1])) <= 90 && Math.abs(Number(point[2])) <= 180) {
+    return { kind: "location", latitude: point[1], longitude: point[2] } as const;
+  }
+  if (!/^https?:\/\//i.test(value) || /[\s\\]/.test(value)) return null;
+  try {
+    const url = new URL(value);
+    if (url.username || url.password) return null;
+    return { kind: "link", host: url.host, protocol: url.protocol.slice(0, -1).toUpperCase(), path: url.pathname } as const;
+  } catch {
+    return null;
+  }
+}

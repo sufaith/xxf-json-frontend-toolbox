@@ -57,9 +57,9 @@ test("the static home, 301 checker and guide form a linked path with the tested 
   assert.ok(guide.includes('href="/tools/redirect-checker/"'));
   for (const page of [tool,guide]) {
     assert.ok(page.includes(start) && page.includes(end));
-    assert.ok(page.includes('"dateModified":"2026-12-16"'));
+    assert.ok(page.includes('"dateModified":"2026-12-21"'));
   }
   for (const path of ["tools/redirect-checker/", "guides/diagnose-http-redirect-chains/"]) {
-    assert.ok(xml.includes("https://xxf.app/"+path+"</loc>\n<lastmod>2026-12-16"));
+    assert.ok(xml.includes("https://xxf.app/"+path+"</loc>\n<lastmod>2026-12-21"));
   }
 });

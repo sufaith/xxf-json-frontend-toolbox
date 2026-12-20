@@ -17,9 +17,17 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       ],
     },
     {
+      heading: "Pretty-print a response with a large order ID",
+      paragraphs: [
+        "In JSON Formatter, select Try a large ID. Leave Whitespace only on and compare the formatted response with the input. Look for 9007199254740993, both tag fields and a price of 1.00. The formatter checks syntax and copies each original token into the indented output.",
+        "Turn Whitespace only off with the same input. The default view shows 9007199254740992, a single tag with the value two and a price of 1. If the API expects a unique tag, resolve the duplicate upstream before importing the data.",
+      ],
+      toolLinks: [{ slug: "json-formatter", label: "Make JSON pretty and check the last digit" }],
+    },
+    {
       heading: "Check what parsing can change",
       paragraphs: [
-        "XXF uses JavaScript JSON.parse and JSON.stringify. These preserve ordinary parsed values, but they are not a byte-preserving editor: escape spelling and number notation may change, and duplicate property names cannot survive as separate entries in a JavaScript object. Large integer literals beyond JavaScript's safe integer range can lose precision before formatting even starts.",
+        "The default formatter uses JavaScript JSON.parse and JSON.stringify. These preserve ordinary parsed values, but they are not a byte-preserving editor: escape spelling and number notation may change, and duplicate property names cannot survive as separate entries in a JavaScript object. Large integer literals beyond JavaScript's safe integer range can lose precision before formatting even starts.",
         "Keep identifiers such as long account numbers as strings when the contract permits it. If exact numeric spelling, duplicate keys or signed request bytes matter, use an appropriate lossless parser or inspect the original bytes. Do not hash or sign the formatted copy and expect the original document's digest to match.",
       ],
       bullets: ["Compare record counts and nesting before copying", "Use strings for identifiers that are not arithmetic values", "Keep the original source when exact bytes matter", "Formatting is not JSON Schema validation"],
@@ -184,6 +192,14 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       codeBlocks: [
         { label: "Example target chain · verify against your deployment", code: 'http://www.example.com/docs\n  301 Location: https://example.com/docs/\nhttps://example.com/docs/\n  200 OK' },
       ],
+    },
+    {
+      heading: "Trace a missing campaign parameter to a single redirect",
+      paragraphs: [
+        "Test a public redirect URL with ?ref=demo. Start with the www example and look for Host changed on hop 1. The path and ref parameter should survive. Use this as a baseline before checking your own route.",
+        "Suppose the first hop keeps ref=demo, the second drops it and the third adds ref=other. Check the rule behind the second response first. If the report only flags query order or encoding, compare the raw URLs before editing a rule. A space written as + or %20 can decode to the same value.",
+      ],
+      toolLinks: [{ slug: "redirect-checker", label: "Check redirect status and compare each hop" }],
     },
     {
       heading: "Reproduce the first response without following it",

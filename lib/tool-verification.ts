@@ -18,7 +18,8 @@ export const toolVerification: Record<string, ToolVerification> = {
   ...extraJsonVerification,
   "qr-code-decoder": {
     level: "Automated",
-    method: "Decode the committed sample image and generated UTF-8, rotated and inverted QR fixtures, then confirm that a blank image returns no result.",
+    reviewed: "2026-12-21",
+    method: "Decode the link and location samples and generated UTF-8, rotated and inverted QR fixtures, then confirm that a blank image returns no result.",
     invariant: "Decoded content matches the encoded payload exactly and is presented as text without automatic navigation.",
     boundary: "Only one QR code is returned; damaged, blurred or tiny codes may need a clearer crop with its surrounding border intact.",
   },
@@ -30,16 +31,17 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "redirect-checker": {
     level: "Network",
-    reviewed: "2026-12-16",
-    method: "Run the www example with the default profile. Compare the returned 301 and 200 with the expected host, path and query. Test mismatch and incomplete chains with fixtures.",
+    reviewed: "2026-12-21",
+    method: "Run the www example with the default profile. Compare the returned 301 and 200 with the expected host, path and query. Test dropped and repeated parameters, mismatches and incomplete chains with fixtures.",
     invariant: "Only a completed trace can report a destination match. A loop or stop marker has no final HTTP response.",
     boundary: "Cookie, authentication, region and JavaScript redirects can differ from this server-side request.",
   },
   "json-formatter": {
     level: "Automated",
-    method: "Parse the included compact object and compare the two-space result with the committed expected output.",
-    invariant: "Property names, parsed values and array order remain unchanged.",
-    boundary: "Source-level details such as duplicate keys and number spelling are not losslessly preserved by JSON.parse.",
+    reviewed: "2026-12-21",
+    method: "Parse the included compact object and compare the two-space result with the expected output. Minify a Whitespace only example with a long ID and repeated keys.",
+    invariant: "Whitespace only preserves every token inside the document, including string escapes and number spelling.",
+    boundary: "Default formatting can round large integers and merge duplicate keys. Keep the original for byte comparisons.",
   },
   "json-validator": {
     level: "Automated",

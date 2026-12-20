@@ -32,6 +32,16 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             ]
       },
       {
+        id: "extract-url-from-qr-code",
+        heading: "Extract a URL or coordinates from a QR code",
+        paragraphs: [
+          "Choose the link sample and compare the full text with the Host and Path fields. A short link reveals the shortener’s host. Its destination remains unknown until someone follows it.",
+          "Choose Location sample to read a geo URI. Copy coordinates gives you latitude first and longitude second. Keep the full decoded text if the original includes altitude.",
+        ],
+        toolSlugs: [],
+        codeBlocks: [{ label: "Location sample · copied coordinates", code: "31.2304, 121.4737" }],
+      },
+      {
             "id": "decode-wifi-qr",
             "heading": "Decode a Wi-Fi QR code from a saved image",
             "paragraphs": [
@@ -178,6 +188,16 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             ]
       },
       {
+        id: "trace-lost-parameters",
+        heading: "Which redirect dropped my campaign tag?",
+        paragraphs: [
+          "A landing page can return 200 even after a rewrite removes a tracking tag. Test the original URL with a public sample value. Read What changed at each hop from the top down.",
+          "In this example the 301 keeps the tag. The 302 drops utm_source, so inspect the rule serving /sale before changing the first redirect.",
+        ],
+        toolSlugs: [],
+        codeBlocks: [{ label: "Illustrative redirect chain", code: "301  https://example.com/old?utm_source=demo\n302  https://example.com/sale?utm_source=demo\n200  https://example.com/store" }],
+      },
+      {
             "id": "check-redirect-chain",
             "heading": "Trace redirect chains, temporary redirects and loops",
             "paragraphs": [
@@ -227,6 +247,17 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-formatter": {
     sections: [
       {
+        id: "make-json-pretty",
+        heading: "Make JSON pretty without rounding a large ID",
+        paragraphs: [
+          "Select Try a large ID to enable Whitespace only. In the formatted result, check the last digit of the ID, both tag entries and the two decimal places in the price.",
+          "Minify removes spacing outside strings in this mode. If another application parses the output into ordinary JavaScript numbers, it can still round the ID.",
+        ],
+        toolSlugs: [],
+        codeBlocks: [{ label: "Whitespace only · two spaces", code: "{\n  \"id\": 9007199254740993,\n  \"tag\": \"one\",\n  \"tag\": \"two\",\n  \"price\": 1.00\n}" }],
+      },
+      {
+            "id": "pretty-print-response",
             "heading": "Pretty-print a compact API response",
             "paragraphs": [
                   "Paste the complete JSON value and choose two or four spaces of indentation. Nested objects and arrays become easier to inspect without reordering array items. Copy or download the result after reviewing it.",
@@ -240,7 +271,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       }
 ],
     overview: [
-      "Formatting turns compact JSON into an indented document without changing property names, values or array order. The result is easier to scan in bug reports, API logs and code review.",
+      "Use the default view to fold nested objects in an API response. Choose Whitespace only when you need to preserve the exact spelling of numbers and strings in a bug report.",
       "XXF parses the input before formatting it, so malformed JSON produces an error instead of a misleading best-effort result. Choose two or four spaces and decide whether escaped Unicode sequences should remain encoded.",
     ],
     steps: ["Paste strict JSON or load the included representative sample", "Choose the indentation and escape-display options", "Inspect the structure, then copy or download the formatted JSON"],

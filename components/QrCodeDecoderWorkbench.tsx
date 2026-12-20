@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { QR_IMAGE_ACCEPT, validateQrFile } from "@/lib/qr-code";
+import { qrDetails, QR_IMAGE_ACCEPT, validateQrFile } from "@/lib/qr-code";
 
 type QrResult = { text: string; bytes: number; version: number };
 
@@ -61,7 +61,7 @@ export function QrCodeDecoderWorkbench() {
     setDragging(false);
   }
 
-  async function loadSample() {
+  async function loadSample(location = false) {
     const request = ++requestRef.current;
     setBusy(true);
     setResult(null);
@@ -69,10 +69,10 @@ export function QrCodeDecoderWorkbench() {
     setError("");
     setNotice("");
     try {
-      const response = await fetch("/samples/qr-code.png");
+      const response = await fetch(location ? "/samples/qr-location.png" : "/samples/qr-code.png");
       if (!response.ok) throw new Error("The sample could not be loaded. Choose an image instead.");
       const blob = await response.blob();
-      if (request === requestRef.current) await decodeFile(new File([blob], "xxf-qr-sample.png", { type: "image/png" }));
+      if (request === requestRef.current) await decodeFile(new File([blob], location ? "xxf-location.png" : "xxf-qr-sample.png", { type: "image/png" }));
     } catch (cause) {
       if (request === requestRef.current) {
         setError(cause instanceof Error ? cause.message : "The sample could not be loaded.");
@@ -81,11 +81,13 @@ export function QrCodeDecoderWorkbench() {
     }
   }
 
-  async function copyResult() {
+  const details = result ? qrDetails(result.text) : null;
+
+  async function copyResult(text = result?.text ?? "") {
     if (!result) return;
     const request = requestRef.current;
     try {
-      await navigator.clipboard.writeText(result.text);
+      await navigator.clipboard.writeText(text);
       if (request === requestRef.current) setNotice("Copied to clipboard");
     } catch {
       if (request === requestRef.current) setNotice("Copy unavailable. Select the decoded text and copy it manually.");
@@ -105,9 +107,10 @@ export function QrCodeDecoderWorkbench() {
   return (
     <section className="utility-workbench qr-workbench" aria-label="QR Code Decoder workspace">
       <header className="utility-workbench__hero">
-        <div><h1>QR Code Decoder</h1><p>Read links, text and Wi-Fi QR payloads from an image or screenshot. Your image stays in this browser.</p></div>
+        <div><h1>QR Code Decoder</h1><p>Extract a link, location or Wi-Fi text from a QR image or screenshot. Review the result without opening the link.</p></div>
         <div className="utility-workbench__hero-actions">
           <button type="button" className="ghost-button" onClick={() => void loadSample()}>Use sample</button>
+          <button type="button" className="ghost-button" onClick={() => void loadSample(true)}>Location sample</button>
           <button type="button" className="ghost-button" onClick={clear}>Clear</button>
         </div>
       </header>
@@ -146,6 +149,17 @@ export function QrCodeDecoderWorkbench() {
         <div className="utility-workbench__output panel-surface qr-output" aria-busy={busy}>
           <div className="utility-workbench__output-head"><label htmlFor="qr-decoded-text">Decoded text</label>{result && <small>{result.bytes} bytes · QR v{result.version}</small>}</div>
           <p className={`qr-status${error ? " qr-status--error" : ""}`} role="status">{busy ? "Decoding image…" : error || (result ? "QR code decoded" : "Choose an image to see its decoded content")}</p>
+          {details?.kind === "link" && <div className="qr-details">
+            <strong>QR link · {details.protocol}</strong>
+            <p>Host <bdi>{details.host}</bdi></p>
+            <p>Path <bdi>{details.path}</bdi></p>
+            <small>Parsed locally. Redirects have not been followed.</small>
+          </div>}
+          {details?.kind === "location" && <div className="qr-details">
+            <strong>QR location</strong>
+            <p>Latitude {details.latitude} · Longitude {details.longitude}</p>
+            <button type="button" onClick={() => void copyResult(details.latitude + ", " + details.longitude)}>Copy coordinates</button>
+          </div>}
           <textarea id="qr-decoded-text" readOnly value={result?.text ?? ""} spellCheck={false} placeholder="Decoded URLs, text, Wi-Fi details and other content appear here" />
           <div className="qr-output__actions">
             <button type="button" className="primary-button" disabled={!result || busy} onClick={() => void copyResult()}>Copy result</button>

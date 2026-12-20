@@ -37,7 +37,7 @@ export const guides: Guide[] = [
       {
         heading: "Format before you debug",
         paragraphs: [
-          "Minified API responses hide structure. Pretty-printing parses and serializes the input with indentation, making nested objects and arrays easier to scan. Keep the source when duplicate keys, large numbers or exact bytes matter.",
+          "Minified API responses hide structure. Indentation makes nested objects and arrays easier to scan. Keep the source when duplicate keys, large numbers or exact bytes matter.",
           "A formatter should parse before it prints. If parsing fails, fix the first reported syntax error before chasing later messages because one missing quote or comma can shift the rest of the document.",
         ],
       },
@@ -570,7 +570,7 @@ for (const guide of guides) {
   guide.description = update.description;
   guide.summary = update.summary;
   guide.relatedGuides = update.relatedGuides;
-  guide.updated = guide.slug === "diagnose-http-redirect-chains" ? "2026-12-16" : guide.slug === "debug-jwt-tokens-safely" ? "2026-12-20" : "2026-12-11";
+  guide.updated = guide.slug === "debug-jwt-tokens-safely" ? "2026-12-20" : "2026-12-11";
   guide.sections.push(...guideWorkflows[guide.slug].map((section, index) => index === 0 ? { ...section, toolLinks: update.toolLinks } : section));
   const words = guide.sections.map((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)].join(" ")).join(" ").split(/\s+/).length;
   guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
@@ -601,6 +601,9 @@ for (const guide of guides) {
     guide.updated = guide.slug === "understand-m3u8-hls-playback" ? "2026-12-20" : "2026-12-12";
     const words = [guide.summary ?? "", ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)]), guide.troubleshooting.heading, ...guide.troubleshooting.cases.flatMap((item) => [item.symptom, item.check, item.action])].join(" ").split(/\s+/).length;
     guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
+  }
+  if (["how-to-format-and-validate-json", "diagnose-http-redirect-chains", "read-qr-code-from-screenshot"].includes(guide.slug)) {
+    guide.updated = "2026-12-21";
   }
 }
 
