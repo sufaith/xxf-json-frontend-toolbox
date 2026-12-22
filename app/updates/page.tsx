@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-23",
+    title: "Save recorded HLS as MP4",
+    summary: "Choose a rendition from an HLS master playlist or combine local MPEG-TS segments.",
+    changes: [
+      "Inspect segment count and duration before copying tracks into an MP4",
+      "Preview the result in your browser before download",
+      "Sort M3U entries by number or remove repeated entries on request",
+    ],
+  },
+  {
     date: "2026-12-22",
     title: "Image Base64 conversion and UUID inspection",
     summary: "Preview encoded images and inspect batches of existing identifiers in your browser.",

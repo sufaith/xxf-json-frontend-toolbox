@@ -1,3 +1,4 @@
+import { exportTool, tsTool } from "./hls-export-content.ts";
 import { utilityTools } from "./utility-content.ts";
 import { converterTools } from "./converter-content.ts";
 import { resetTool } from "./codex-reset-content.ts";
@@ -28,7 +29,7 @@ export type ToolDefinition = {
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "image-base64" | "local-converter" | "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
+  kind?: "ts-to-mp4" | "m3u8-to-mp4" | "image-base64" | "local-converter" | "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
 };
 
 const sharedPrivacy = {
@@ -39,6 +40,8 @@ const sharedPrivacy = {
 
 export const tools: ToolDefinition[] = [
   resetTool,
+  exportTool,
+  tsTool,
   ...textAnalysisTools,
   ...converterTools,
   ...utilityTools,
@@ -739,7 +742,7 @@ export const tools: ToolDefinition[] = [
   {
     slug: "m3u8-player",
     seoTitle: "M3U8 Player Online – Play HLS URLs & Check Buffering",
-    contentUpdated: "2026-12-20",
+    contentUpdated: "2026-12-23",
     name: "M3U8 Video Player",
     eyebrow: "Play HLS streams",
     category: "Video",
@@ -778,12 +781,12 @@ export const tools: ToolDefinition[] = [
   {
     slug: "video-to-m3u8",
     seoTitle: "MP4 to M3U8 Converter – Online HLS & M3U8 Encoder",
-    contentUpdated: "2026-12-22",
+    contentUpdated: "2026-12-23",
     name: "Video to M3U8",
     eyebrow: "Create HLS packages",
     category: "Video",
     description: "Convert a local MP4 or direct video URL to M3U8 and download the HLS ZIP.",
-    seoDescription: "Convert MP4 to M3U8 online from a file or direct URL. Choose HLS segment length and quality, download the playlist and TS files, or copy the FFmpeg command.",
+    seoDescription: "Convert MP4 to M3U8 online from a file or URL. Download HLS segments and a playlist in one ZIP, or create an M3U playlist from multiple videos without encoding.",
     keywords: ["mp4 to m3u8 converter", "video to m3u8", "convert mp4 to hls", "online hls converter", "mp4 to m3u8 online", "mp4 to ts segments", "m3u8 encoder", "video to m3u converter", "mp4 to m3u", "m3u playlist maker", "url to m3u8 converter online", "link to m3u8 converter", "video url to m3u8", "hls encoder online", "ffmpeg mp4 to m3u8"],
     inputLabel: "Video file",
     outputLabel: "M3U8 HLS package",

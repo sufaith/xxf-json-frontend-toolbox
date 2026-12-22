@@ -239,7 +239,7 @@ export function VideoToM3u8Workbench() {
       <header className="utility-workbench__hero">
         <div>
           <h1>MP4 to M3U8 Converter</h1>
-          <p>Convert a local video or a direct HTTPS video URL into an M3U8 playlist and HLS segments. Download the complete package without uploading your video. Need a simple file list? <a href="#m3u-playlist">Create an M3U playlist</a>.</p>
+          <p>Convert a local video or a direct HTTPS video URL into an M3U8 playlist and HLS segments. Download the complete package without uploading your video. Need a simple file list? <a href="#m3u-playlist">Create an M3U playlist</a>. Already have HLS? <Link href="/tools/m3u8-to-mp4/">Convert M3U8 to MP4</Link>.</p>
         </div>
         <span className="video-converter__engine">{isEngineLoaded ? "ENGINE READY" : "LOCAL WASM"}</span>
       </header>

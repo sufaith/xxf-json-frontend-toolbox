@@ -1,3 +1,4 @@
+import { exportVerification, tsVerification } from "./hls-export-content.ts";
 import { utilityVerification } from "./utility-content.ts";
 import { converterVerification } from "./converter-content.ts";
 import { resetVerification } from "./codex-reset-content.ts";
@@ -14,6 +15,8 @@ export type ToolVerification = {
 };
 
 export const toolVerification: Record<string, ToolVerification> = {
+  "m3u8-to-mp4": exportVerification,
+  "ts-to-mp4": tsVerification,
   "codex-reset-tracker": resetVerification,
   ...textAnalysisVerification,
   ...converterVerification,

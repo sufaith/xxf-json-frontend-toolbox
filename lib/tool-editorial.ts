@@ -1,3 +1,4 @@
+import { exportEditorial, tsEditorial } from "./hls-export-content.ts";
 import { utilityEditorial } from "./utility-content.ts";
 import { converterEditorial } from "./converter-content.ts";
 import { resetEditorial } from "./codex-reset-content.ts";
@@ -16,6 +17,8 @@ export type ToolEditorial = {
 };
 
 export const toolEditorial: Record<string, ToolEditorial> = {
+  "m3u8-to-mp4": exportEditorial,
+  "ts-to-mp4": tsEditorial,
   "codex-reset-tracker": resetEditorial,
   ...textAnalysisEditorial,
   ...converterEditorial,

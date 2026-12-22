@@ -5,10 +5,12 @@ import { createM3u } from "@/lib/m3u-playlist";
 
 export function M3uPlaylistBuilder() {
   const [input, setInput] = useState("");
+  const [previous, setPrevious] = useState("");
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<ReturnType<typeof createM3u> | null>(null);
 
-  function update(value: string) {
+  function update(value: string, remember = false) {
+    setPrevious(remember ? input : "");
     setInput(value);
     setError("");
     setPreview(null);
@@ -32,6 +34,13 @@ export function M3uPlaylistBuilder() {
     update([input.trimEnd(), ...names].filter(Boolean).join("\n"));
   }
 
+  function organize(sort: boolean) {
+    if (!preview) return;
+    const entries = preview.text.trimEnd().split("\n").slice(1);
+    const ordered = sort ? entries.sort((a,b) => a.localeCompare(b, "en", {numeric: true})) : [...new Set(entries)];
+    update(ordered.join("\n"), true);
+  }
+
   function download() {
     if (!preview) return;
     const url = URL.createObjectURL(new Blob([preview.text], { type: "audio/x-mpegurl;charset=utf-8" }));
@@ -52,6 +61,11 @@ export function M3uPlaylistBuilder() {
       <textarea id="m3u-entries" spellCheck={false} value={input} placeholder={"Intro.mp4\nLesson 1.mp4"} onChange={e => update(e.target.value)} />
       <p>Only filenames are read. Links are saved as written and never fetched here. Use public URLs you trust and keep private access links out of shared playlists.</p>
       {error && <p role="alert">{error}</p>}
+      <div className="video-converter__actions">
+        <button type="button" className="ghost-button" disabled={!preview} onClick={() => organize(true)}>Sort by name (2 before 10)</button>
+        <button type="button" className="ghost-button" disabled={!preview} onClick={() => organize(false)}>Remove exact duplicates</button>
+        <button type="button" className="ghost-button" disabled={!previous} onClick={() => update(previous)}>Undo</button>
+      </div>
       {preview && <pre aria-label="M3U preview">{preview.text}</pre>}
       <div className="video-converter__actions">
         <button type="button" className="primary-button" disabled={!preview} onClick={download}>Download M3U</button>

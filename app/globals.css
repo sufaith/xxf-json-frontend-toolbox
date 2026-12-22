@@ -1760,6 +1760,28 @@ button, select { cursor: pointer; }
 .video-converter__settings { min-width: 0; grid-template-columns: minmax(0,1fr); }
 .video-converter__settings label, .video-converter__settings select { font-size: 13px; }
 .hls-quality select { max-width: 100%; }
+.hls-export .video-converter__settings { padding: clamp(16px, 3vw, 28px); gap: 15px; }
+.hls-export .video-converter__settings p, .hls-export .video-converter__note, .hls-export .video-converter__dropzone small { font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.hls-export .video-converter__settings h2 { margin: 0; letter-spacing: -.04em; }
+.hls-export .video-converter__settings strong { color: var(--acid); }
+.hls-export .video-converter__settings [role="alert"] { color: #ffb7a8; }
+.hls-export .video-converter__settings p:empty { display: none; }
+.hls-export .video-converter__settings ol { max-height: 150px; overflow: auto; overflow-wrap: anywhere; padding-left: 24px; }
+.hls-export video { width: 100%; max-height: 320px; border-radius: 10px; background: #111; }
+.ts-queue { min-width: 0; font-size: 14px; }
+.ts-queue h2 { font-size: 18px; }
+.ts-queue [role=alert] { color: #a32e18; }
+.ts-queue ol { list-style: none; padding: 0; max-height: 340px; overflow: auto; }
+.ts-queue li { display: flex; align-items: center; gap: 5px; padding-block: 6px; border-bottom: 1px solid var(--line); }
+.ts-queue span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ts-queue .ghost-button { min-width: 36px; min-height: 38px; padding: 6px; font-size: 13px; }
+.ts-queue .ghost-button:disabled { opacity: .45; }
+.hls-export .hls-reset { background: transparent; color: white; border: 0; text-decoration: underline; cursor: pointer; }
+.hls-export .primary-button:disabled { opacity: .55; cursor: not-allowed; }
+.hls-export .video-converter__dropzone b { white-space: normal; }
+.hls-export .video-converter__actions { margin: 0; }
+.hls-export .video-converter__actions button { min-height: 42px; }
+.hls-export > p:last-child { margin-top: 14px; font-size: 14px; }
 .video-player__status, .video-converter__status { overflow-wrap: anywhere; flex-wrap: wrap; }
 
 .hop-changes { padding: 16px 18px; border-bottom: 1px solid #45494d; }

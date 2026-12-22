@@ -1,3 +1,4 @@
+import { exportExample, tsExample } from "./hls-export-content.ts";
 import { utilityExamples } from "./utility-content.ts";
 import { converterExamples } from "./converter-content.ts";
 import { resetExample } from "./codex-reset-content.ts";
@@ -11,6 +12,8 @@ export type ToolExample = {
 };
 
 export const toolExamples: Record<string, ToolExample> = {
+  "m3u8-to-mp4": exportExample,
+  "ts-to-mp4": tsExample,
   "codex-reset-tracker": resetExample,
   ...textAnalysisExamples,
   ...converterExamples,

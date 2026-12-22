@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 const homeFaqs = [
   {
     question: "Does XXF upload the data I paste into a tool?",
-    answer: "Text and file transformations run in the current browser tab. XXF does not receive or store converter input. The redirect checker is the exception: it sends the starting URL and user-agent profile to the server, and the M3U8 player requests the stream directly from its host.",
+    answer: "Text and file transformations run in the current browser tab. XXF does not receive or store converter input. The redirect checker is the exception: it sends the starting URL and user-agent profile to the server, and URL-based video tools request media directly from its host.",
   },
   {
     question: "Are generated types and schemas ready for production?",
@@ -43,6 +43,22 @@ const homeFaqs = [
 ];
 
 const taskRoutes = [
+  {
+    title: "Convert TS to MP4",
+    text: "Join consecutive TS segments, spot numbering gaps and preview the result.",
+    guide: "merge-ts-files-to-mp4",
+    tool: "ts-to-mp4",
+    guideLabel: "How to merge TS files in order",
+    label: "Open TS to MP4 Converter"
+  },
+  {
+    title: "Convert M3U8 to MP4",
+    text: "Choose one HLS quality or merge local TS files, then preview the finished MP4.",
+    guide: "convert-m3u8-to-mp4",
+    tool: "m3u8-to-mp4",
+    guideLabel: "How to save HLS recordings as MP4",
+    label: "Open M3U8 to MP4 Converter"
+  },
   {
     title: "Convert MP4 to M3U8",
     text: "Set M3U8 encoder quality, copy an FFmpeg command or download the HLS package.",

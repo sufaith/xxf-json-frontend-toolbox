@@ -9,8 +9,8 @@ export const hlsSampleGuide: Guide = {
   published: "2026-12-16",
   updated: "2026-12-16",
   readTime: "2 min read",
-  relatedTools: ["m3u8-player", "video-to-m3u8"],
-  relatedGuides: ["understand-m3u8-hls-playback", "convert-mp4-to-m3u8-and-host-hls"],
+  relatedTools: ["m3u8-to-mp4", "m3u8-player", "video-to-m3u8"],
+  relatedGuides: ["convert-m3u8-to-mp4", "understand-m3u8-hls-playback", "convert-mp4-to-m3u8-and-host-hls"],
   references: [
     { title: "HTTP Live Streaming, Master Playlist Tags", publisher: "RFC Editor · RFC 8216", url: "https://www.rfc-editor.org/rfc/rfc8216.html#section-4.3.4" },
     { title: "Browser playback and CORS", publisher: "Hls.js", url: "https://github.com/video-dev/hls.js#cors" },

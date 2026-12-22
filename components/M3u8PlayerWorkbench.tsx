@@ -263,7 +263,7 @@ export function M3u8PlayerWorkbench() {
         {segment && <span>{segment}</span>}
         {buffer && <span>{buffer}</span>}
       </div>}
-      <p className="video-player__note"><Link className="video-demo-link" href="/guides/hls-test-streams/">Copy M3U8 sample URLs</Link> · <Link className="video-demo-link" href="/tools/video-to-m3u8/#url-to-m3u8">Convert a video URL to M3U8</Link> · The silent test clips run for 13 seconds. Hls.js shows quality options for compatible multivariant streams. Native HLS exposes fewer details. The stream host must allow browser playback with CORS headers. DRM-protected, private or region-locked streams may not work.</p>
+      <p className="video-player__note"><Link className="video-demo-link" href="/guides/hls-test-streams/">Copy M3U8 sample URLs</Link> · <Link className="video-demo-link" href="/tools/video-to-m3u8/#url-to-m3u8">Convert a video URL to M3U8</Link> · <Link className="video-demo-link" href="/tools/m3u8-to-mp4/">Save a recording as MP4</Link> · The silent test clips run for 13 seconds. Hls.js shows quality options for compatible multivariant streams. Native HLS exposes fewer details. The stream host must allow browser playback with CORS headers. DRM-protected, private or region-locked streams may not work.</p>
     </section>
   );
 }
