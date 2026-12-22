@@ -40,6 +40,10 @@ export default async function GuidePage({ params }: Props) {
         <header className="article-hero"><nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/guides/">Guides</Link><span>/</span><span>Article</span></nav><span className="article-topic">{guide.topic}</span><h1>{guide.title}</h1><p>{guide.description}</p><div className="article-meta"><span>{guide.readTime}</span><span>Updated {guide.updated}</span><Link href="/authors/sufaith/">By Sufaith</Link></div></header>
         <div className="article-body">
           {guide.summary && <aside className="article-summary" aria-label="Quick answer"><strong>Quick answer</strong><p>{guide.summary}</p></aside>}
+          {guide.slug === "how-to-format-and-validate-json" && <nav className="article-workflow-links" aria-label="JSON tools">
+            <Link href="/tools/json-validator/">Validate JSON now →</Link>
+            <Link href="/tools/json-formatter/">Format a valid response →</Link>
+          </nav>}
           {guide.slug === "url-to-m3u8" && <nav className="article-workflow-links" aria-label="Video URL tools">
             <Link href="/tools/video-to-m3u8/#url-to-m3u8">Open URL to M3U8 converter →</Link>
             <Link href="/tools/m3u8-player/">Test an existing playlist →</Link>

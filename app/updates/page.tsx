@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-22",
+    title: "Image Base64 conversion and UUID inspection",
+    summary: "Preview encoded images and inspect batches of existing identifiers in your browser.",
+    changes: [
+      "Switch between raw Base64 and image data URLs, then download the decoded file",
+      "Check UUID versions, duplicate rows and version 7 timestamps",
+      "Compare URL component and form encoding or check an expected JSON root type",
+    ],
+  },
+  {
+    date: "2026-12-22",
     title: "UTF-8 decoding and Java properties conversion",
     summary: "Two new local tools handle byte lists and configuration files.",
     changes: [

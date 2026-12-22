@@ -10,7 +10,7 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - Link-accessible /n/ note spaces are a separate feature whose text is transmitted and stored for sharing.
 - Link-accessible /c/ chat rooms store messages and device profiles in D1 and shared image or video files in Cloudflare R2.
 - No account or payment is required.
-- The site includes dedicated pages for 40 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
+- The site includes dedicated pages for 42 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
 
 ## Primary sections
 
@@ -18,6 +18,10 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - Technical guide library: https://xxf.app/guides/
 - JSON Formatter: https://xxf.app/tools/json-formatter/
 - JSON to TypeScript: https://xxf.app/tools/json-to-typescript/
+- UUID Validator: https://xxf.app/tools/uuid-validator/
+- Image to Base64: https://xxf.app/tools/image-to-base64/
+- UUID versions and timestamps: https://xxf.app/guides/check-uuid-version-and-timestamp/
+- Image data URLs: https://xxf.app/guides/convert-images-to-base64-data-urls/
 - UTF-8 Decoder and Encoder: https://xxf.app/tools/utf-8-decoder/
 - UTF-8 hex guide: https://xxf.app/guides/decode-utf-8-hex-to-text/
 - Properties to YAML: https://xxf.app/tools/properties-to-yaml/

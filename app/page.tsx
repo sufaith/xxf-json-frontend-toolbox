@@ -101,7 +101,32 @@ const taskRoutes = [
     label: "Open Redirect Chain Checker"
   },
   {
+    title: "Convert an image to Base64",
+    text: "Copy a data URL or decode a Base64 image and check its dimensions.",
+    guide: "convert-images-to-base64-data-urls",
+    tool: "image-to-base64",
+    guideLabel: "When to use a data URL or raw Base64",
+    label: "Open Image to Base64"
+  },
+  {
+    title: "Check UUIDs in bulk",
+    text: "Find duplicate GUIDs, inspect their versions and read v7 timestamps.",
+    guide: "check-uuid-version-and-timestamp",
+    tool: "uuid-validator",
+    guideLabel: "How to check UUID versions and dates",
+    label: "Open UUID Validator"
+  },
+  {
+    title: "Encode a URL or form value",
+    text: "Check how spaces, plus signs and %2B behave in a query value.",
+    guide: "frontend-encoding-cheat-sheet",
+    tool: "url-encoder-decoder",
+    guideLabel: "URL encoding and Base64 guide",
+    label: "Open URL Encoder & Decoder"
+  },
+  {
     title: "Make JSON pretty",
+    check: true,
     text: "Indent a compact API response while preserving long IDs and duplicate keys.",
     guide: "how-to-format-and-validate-json",
     tool: "json-formatter",
@@ -261,7 +286,7 @@ export default function Home() {
 
       <section className="home-value-section shell" aria-labelledby="task-routes-title">
         <div className="section-heading"><div><span className="kicker">Choose your next step</span><h2 id="task-routes-title">Start with a task</h2></div></div>
-        <div className="home-task-routes">{taskRoutes.map((route) => <article key={route.guide}><h3>{route.title}</h3><p>{route.text}</p><Link href={`/guides/${route.guide}/`}>{route.guideLabel} →</Link><Link href={`/tools/${route.tool}/${route.anchor ?? ""}`}>{route.label} →</Link></article>)}</div>
+        <div className="home-task-routes">{taskRoutes.map((route) => <article key={route.guide}><h3>{route.title}</h3><p>{route.text}</p><Link href={`/guides/${route.guide}/`}>{route.guideLabel} →</Link>{route.check && <Link href="/tools/json-validator/">Validate a JSON object or array →</Link>}<Link href={`/tools/${route.tool}/${route.anchor ?? ""}`}>{route.label} →</Link></article>)}</div>
       </section>
 
       <section className="home-value-section shell" aria-labelledby="why-xxf-title">

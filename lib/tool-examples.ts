@@ -1,3 +1,4 @@
+import { utilityExamples } from "./utility-content.ts";
 import { converterExamples } from "./converter-content.ts";
 import { resetExample } from "./codex-reset-content.ts";
 import { extraJsonExamples } from "./extra-json-content.ts";
@@ -13,6 +14,7 @@ export const toolExamples: Record<string, ToolExample> = {
   "codex-reset-tracker": resetExample,
   ...textAnalysisExamples,
   ...converterExamples,
+  ...utilityExamples,
   ...practicalExamples,
   ...extraJsonExamples,
   "qr-code-decoder": {

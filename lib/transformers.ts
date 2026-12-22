@@ -1,3 +1,4 @@
+import { uuidReport } from "./uuid-report.ts";
 import { convertUtf8 } from "./utf8.ts";
 import { propertiesToYaml } from "./properties-to-yaml.ts";
 import { XMLBuilder, XMLParser, XMLValidator } from "fast-xml-parser";
@@ -8,6 +9,8 @@ import { countText } from "./text-counter.ts";
 
 export type TransformOptions = {
   direction?: number;
+  formValue?: boolean;
+  expectedRoot?: "any" | "object" | "array";
   indent?: number;
 };
 
@@ -352,8 +355,17 @@ export async function runTool(slug: string, input: string, options: TransformOpt
       return cleanTextLines(input).text;
     case "json-formatter":
       return JSON.stringify(parseJson(input), null, indent);
-    case "json-validator":
-      return inspectJson(parseJson(input));
+    case "json-validator": {
+      const value = parseJson(input);
+      const root = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+      if (options.expectedRoot && options.expectedRoot !== "any" && options.expectedRoot !== root) {
+        return "Valid JSON syntax · root mismatch\n\nExpected: " + options.expectedRoot + "\nReceived: " + root +
+          "\n\nCheck the top-level value against your API contract.";
+      }
+      return inspectJson(value);
+    }
+    case "uuid-validator":
+      return uuidReport(input);
     case "json-minifier":
       return JSON.stringify(parseJson(input));
     case "json-escape-unescape": {
@@ -410,7 +422,12 @@ export async function runTool(slug: string, input: string, options: TransformOpt
     case "json-to-markdown-table":
       return jsonToMarkdown(parseJson(input));
     case "url-encoder-decoder":
-      return direction === 0 ? encodeURIComponent(input) : decodeURIComponent(input.trim());
+      if (options.formValue) {
+        // Serialize exactly one value. Decode strictly to expose malformed input.
+        return direction === 0 ? new URLSearchParams([["", input]]).toString().slice(1)
+          : decodeURIComponent(input.replace(/\+/g, " "));
+      }
+      return direction === 0 ? encodeURIComponent(input) : decodeURIComponent(input);
     case "base64-encoder-decoder":
       return direction === 0 ? utf8ToBase64(input) : base64ToUtf8(input);
     case "html-entities":

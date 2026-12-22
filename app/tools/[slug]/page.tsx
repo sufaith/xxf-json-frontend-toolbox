@@ -1,3 +1,4 @@
+import { ImageBase64Workbench } from "@/components/ImageBase64Workbench";
 import { LocalConverter } from "@/components/LocalConverter";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,7 +27,7 @@ import { getRelatedTools, toolMap, tools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const mediaWorkbenchSlugs = new Set(["qr-code-decoder", "qr-code-generator", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
+const mediaWorkbenchSlugs = new Set(["image-to-base64", "qr-code-decoder", "qr-code-generator", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
 
 export const dynamicParams = false;
 
@@ -141,6 +142,8 @@ export default async function ToolPage({ params }: Props) {
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
         featureList: isResetTracker
           ? ["Community reset history and forecasts", "Local 5-hour and weekly countdowns", "Codex /status import", "Calendar reminders"]
+          : tool.kind === "image-base64"
+          ? ["Image to Base64", "Data URL and raw Base64", "Local image preview", "Download decoded image"]
           : tool.kind === "regex-tester"
           ? ["Local JavaScript regex testing", "Numbered and named capture groups", "UTF-16 match positions", "JSON report download", "Cancellable worker with deadline"]
           : isQrGenerator
@@ -202,8 +205,8 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seoSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <section className={isResetTracker ? undefined : (isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker || tool.kind === "local-converter") ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {tool.kind === "local-converter" ? <LocalConverter tool={tool} /> : isResetTracker ? <CodexResetTracker /> : tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+      <section className={isResetTracker ? undefined : (isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker || tool.kind === "local-converter" || tool.kind === "image-base64") ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
+        {tool.kind === "image-base64" ? <ImageBase64Workbench /> : tool.kind === "local-converter" ? <LocalConverter tool={tool} /> : isResetTracker ? <CodexResetTracker /> : tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">

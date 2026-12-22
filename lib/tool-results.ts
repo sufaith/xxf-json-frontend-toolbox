@@ -1,7 +1,9 @@
+import { utilityResults } from "./utility-content.ts";
 import { converterResults } from "./converter-content.ts";
 // Reproducible output for each deterministic default sample, checked against runTool.
 export const toolResults: Record<string, string> = {
   ...converterResults,
+  ...utilityResults,
   "word-counter": JSON.stringify({ locale: "en", words: 2, graphemes: 14, nonWhitespaceGraphemes: 12, codePoints: 14, utf16Units: 15, utf8Bytes: 17, lines: 1, paragraphs: 1 }, null, 2),
   "duplicate-line-remover": "apple\nbanana\nBanana\ncherry",
   "json-escape-unescape": JSON.stringify('Hello "Ada"\nC:\\projects\\demo'),

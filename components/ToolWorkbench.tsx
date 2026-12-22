@@ -21,6 +21,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const [output, setOutput] = useState("");
   const [jwtCheckedAt, setJwtCheckedAt] = useState<number | null>(null);
   const [conversionError, setConversionError] = useState("");
+  const [formValue, setFormValue] = useState(false);
+  const [expectedRoot, setExpectedRoot] = useState<"any" | "object" | "array">("any");
   const [direction, setDirection] = useState(0);
   const [indent, setIndent] = useState(2);
   const [mobilePanel, setMobilePanel] = useState<"input" | "output">("input");
@@ -36,7 +38,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const copyFeedbackTimerRef = useRef<number | null>(null);
 
   const execute = useCallback(async () => {
-    if (!input.trim() && !["sha256-hash", "json-escape-unescape"].includes(tool.slug)) {
+    if ((!input || (!input.trim() && tool.slug !== "url-encoder-decoder")) && !["sha256-hash", "json-escape-unescape"].includes(tool.slug)) {
       setOutput("");
       setJwtCheckedAt(null);
       setConversionError("");
@@ -44,7 +46,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       return;
     }
     try {
-      const result = preserve ? prettySource(input, indent) : await runTool(tool.slug, input, { direction, indent });
+      const result = preserve ? prettySource(input, indent) : await runTool(tool.slug, input, { direction, indent, formValue, expectedRoot });
       setOutput(result);
       if (tool.slug === "jwt-decoder") setJwtCheckedAt(Date.now());
       setConversionError("");
@@ -57,7 +59,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       setConversionError(error instanceof Error ? error.message : "Conversion failed.");
       setMessage(error instanceof Error ? error.message : "Conversion failed.");
     }
-  }, [direction, indent, input, tool.slug, preserve]);
+  }, [direction, indent, input, tool.slug, preserve, formValue, expectedRoot]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void execute(), 220);
@@ -165,8 +167,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   }
 
   async function loadSample() {
-    const sample = ["base64-encoder-decoder", "json-escape-unescape"].includes(tool.slug) && direction === 1
-      ? await runTool(tool.slug, tool.sample, { direction: 0 })
+    const sample = ["base64-encoder-decoder", "json-escape-unescape", "url-encoder-decoder"].includes(tool.slug) && direction === 1
+      ? await runTool(tool.slug, tool.sample, { direction: 0, formValue })
       : tool.sample;
     setInput(sample);
   }
@@ -192,6 +194,27 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
         <button type="button" onClick={() => setInput("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsicmVwb3J0cy1hcGkiLCJmaWxlcy1hcGkiXSwic3ViIjoiZGVtbyIsImV4cCI6MTg5MzQ1NjAwMH0.signature")}>Try an audience example</button>
       </div>}
 
+      {tool.slug === "url-encoder-decoder" && <div className="json-format-mode">
+        <label><input type="checkbox" checked={formValue} onChange={event => setFormValue(event.target.checked)} /> Form value</label>
+        <span>{formValue ? "Spaces use + and a literal plus uses %2B. Paste one form field value." : "Spaces use %20. Decoding keeps a literal + unchanged."}</span>
+        <button type="button" onClick={() => {setInput("C%2B%2B+tips");setDirection(1);}}>Try a plus sign</button>
+      </div>}
+
+      {tool.slug === "json-validator" && <div className="json-format-mode">
+        <span>Expected root · Check the top-level value after syntax validation.</span>
+        {(["any","object","array"] as const).map(root => <button key={root} type="button" aria-pressed={expectedRoot === root} onClick={()=>setExpectedRoot(root)}>
+          {root === "any" ? "Any JSON" : root === "object" ? "Object" : "Array"}
+        </button>)}
+        <button type="button" onClick={()=>setInput('[{"id":1},{"id":2}]')}>Try an array</button>
+      </div>}
+
+      {tool.slug === "uuid-generator" && <div className="json-format-mode">
+        <span>Already have a UUID or GUID?</span><Link href="/tools/uuid-validator/">Check version and duplicates →</Link>
+      </div>}
+      {tool.slug === "base64-encoder-decoder" && <div className="json-format-mode">
+        <span>Working with an image or data URL?</span><Link href="/tools/image-to-base64/">Open Image to Base64 →</Link>
+      </div>}
+
       {tool.slug === "url-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Could not convert this value: {conversionError}. Check for incomplete percent escapes or invalid UTF-8 and restore the original input.</p>}
 
       {tool.slug === "json-formatter" && <>
@@ -214,7 +237,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       {tool.slug === "json-validator" && conversionError && <p className="workbench__error" role="alert">Invalid JSON: {conversionError}. Fix the first syntax error and validate again.</p>}
       {tool.slug === "csv-to-json" && conversionError && <p className="workbench__error" role="alert">Could not parse this CSV: {conversionError}. Check the header row, quoted fields and number of columns.</p>}
 
-      {["uuid-generator", "sha256-hash"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">{conversionError}</p>}
+      {["uuid-generator", "uuid-validator", "sha256-hash"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">{conversionError}</p>}
 
       {tool.slug === "base64-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Base64 conversion failed: {conversionError}. Use standard Base64 containing UTF-8 text, without a data URL prefix.</p>}
       {tool.slug === "json-to-typescript" && conversionError && <p className="workbench__error" role="alert">Could not generate TypeScript: {conversionError}. Paste valid JSON and fix the first syntax error.</p>}

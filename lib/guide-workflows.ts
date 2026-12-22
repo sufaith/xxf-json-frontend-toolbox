@@ -123,6 +123,15 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       ],
       bullets: ["Encode one URL component at a time", "Document the number of decoding layers", "Treat Base64 as a representation, not a secret", "Prefer text rendering over manual HTML concatenation"],
     },
+    {
+      heading: "Compare form decoding with a URL component",
+      paragraphs: [
+        "Copy the sample value into URL Encoder & Decoder and choose Decode. Switch Form value on and off. The standalone plus changes meaning, while the two encoded plus signs continue to represent C++.",
+        "For a complete query, open URL Parser to separate keys before decoding their values. If your string begins with data:image/ and contains a Base64 image payload, preview it in the image converter."
+      ],
+      codeBlocks: [{label:"One form field",code:"C%2B%2B+tips"},{label:"Form value enabled",code:"C++ tips"}],
+      toolLinks: [{slug:"url-encoder-decoder",label:"Compare plus signs and spaces"},{slug:"image-to-base64",label:"Preview an image data URL"}],
+    },
   ],
   "debug-jwt-tokens-safely": [
     {

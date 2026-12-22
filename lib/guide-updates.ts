@@ -2,9 +2,9 @@ type GuideUpdate = { title: string; description: string; summary: string; relate
 
 export const guideUpdates: Record<string, GuideUpdate> = {
   "how-to-format-and-validate-json": {
-    "title": "How to Format and Validate JSON: Errors and Safe Workflow",
-    "description": "Format JSON, fix common syntax errors and compare parsed values. Learn when duplicate keys, large numbers and schema checks need separate review.",
-    "summary": "Parse the complete document before formatting it. Fix the first syntax error, inspect the structure, then check field requirements separately. Keep the original when duplicate keys, large numbers or exact bytes matter.",
+    "title": "How to Validate JSON Objects and Arrays Before Formatting",
+    "description": "Validate JSON syntax, check the expected root type and fix common parser errors. Try object and array examples before formatting a response with large IDs.",
+    "summary": "Choose Object for a response like {\"id\":1} or Array for a list like [1,2]. Fix syntax errors first. If the root matches, check required fields separately before formatting.",
     "relatedGuides": [
       "json-to-typescript-workflow",
       "convert-json-and-csv-safely"

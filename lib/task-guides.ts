@@ -1,3 +1,4 @@
+import { utilityGuides } from "./utility-content.ts";
 import { converterGuides } from "./converter-content.ts";
 import { urlToM3u8Guide } from "./url-to-m3u8-guide.ts";
 import { hlsSampleGuide } from "./hls-sample-guide.ts";
@@ -11,6 +12,7 @@ export const taskGuides: Guide[] = [
   hlsSampleGuide,
   ...textAnalysisGuides,
   ...converterGuides,
+  ...utilityGuides,
   ...practicalGuides,
   jsonComparisonGuide,
   {

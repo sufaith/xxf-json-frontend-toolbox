@@ -1,3 +1,4 @@
+import { utilityTools } from "./utility-content.ts";
 import { converterTools } from "./converter-content.ts";
 import { resetTool } from "./codex-reset-content.ts";
 import { extraJsonTools } from "./extra-json-content.ts";
@@ -27,7 +28,7 @@ export type ToolDefinition = {
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "local-converter" | "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
+  kind?: "image-base64" | "local-converter" | "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
 };
 
 const sharedPrivacy = {
@@ -40,6 +41,7 @@ export const tools: ToolDefinition[] = [
   resetTool,
   ...textAnalysisTools,
   ...converterTools,
+  ...utilityTools,
   ...practicalTools,
   ...extraJsonTools,
   {
@@ -164,20 +166,21 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "json-validator",
-    seoTitle: "JSON Validator Online — Check Syntax & Find Errors",
-    contentUpdated: "2026-12-13",
+    seoTitle: "JSON Validator Online – Check Syntax, Objects & Arrays",
+    contentUpdated: "2026-12-22",
     name: "JSON Validator",
     eyebrow: "Find syntax errors",
     category: "JSON",
-    description: "Check JSON syntax, inspect parser errors and review object or array structure.",
-    seoDescription: "Validate JSON online with syntax error feedback. Check objects and arrays, fix trailing commas, and inspect root type and value counts without uploading data.",
-    keywords: ["json validator", "json syntax checker", "validate json online", "check json errors"],
+    description: "Validate JSON syntax and check whether the response is an object or an array.",
+    seoDescription: "Validate JSON online and spot syntax errors. Check an object or array against the expected root type and inspect nesting depth and value counts locally.",
+    keywords: ["json validator", "json syntax checker", "validate json online", "check json errors", "validate json", "validate json object", "json validation", "json object validator", "json structure validation"],
     inputLabel: "JSON to validate",
     outputLabel: "Validation report",
     action: "Validate JSON",
     sample: '{"status":"valid","items":[1,2,3],"owner":{"name":"Ada"}}',
     fileExtension: "txt",
     faq: [
+      { question: "How do I validate a JSON object?", answer: "Choose Object under Expected root. An array can pass syntax validation and still produce a root mismatch. Field names and field types need separate checks." },
       { question: "Why are trailing commas and comments invalid JSON?", answer: "Strict JSON does not allow trailing commas or comments. Remove a comma before a closing brace or bracket and remove comments before validating. Use double quotes for property names and strings." },
       { question: "Does valid JSON mean it matches my API schema?", answer: "No. Syntax validation checks that the document can be parsed. Required fields, allowed values and business rules need a schema validator or application code." },
       { question: "How do I make valid JSON easier to read?", answer: "Open the JSON Formatter and paste the same input to pretty-print it with two-space or four-space indentation. Repair syntax errors before formatting." },
@@ -501,14 +504,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "url-encoder-decoder",
-    seoTitle: "URL Encoder / Decoder — Encode UTF-8 Text Online",
-    contentUpdated: "2026-12-13",
+    seoTitle: "URL Encoder & Decoder Online – %20, + and %2B",
+    contentUpdated: "2026-12-22",
     name: "URL Encoder / Decoder",
     eyebrow: "Safe URLs",
     category: "Encoding",
-    description: "Encode URL components or decode percent-encoded text, including spaces, symbols and Unicode.",
-    seoDescription: "URL-encode or decode text online with UTF-8 support. Convert spaces to %20, preserve literal plus signs and inspect percent-encoded values locally.",
-    keywords: ["url encoder decoder", "percent encoding online", "encode url component", "decode percent encoded text"],
+    description: "Encode a URL component or form value. Compare spaces, plus signs and UTF-8 escapes.",
+    seoDescription: "URL encode or decode text online. Compare %20 and + for spaces, preserve a literal plus as %2B and check malformed escapes in one URL component or form value.",
+    keywords: ["url encoder decoder", "percent encoding online", "encode url component", "decode percent encoded text", "url encoder", "url decoder/encoder", "url component encoder & decoder", "form url encoder", "http encode"],
     inputLabel: "Text or encoded URL component",
     outputLabel: "Converted value",
     action: "Convert URL text",
@@ -516,8 +519,8 @@ export const tools: ToolDefinition[] = [
     fileExtension: "txt",
     directions: ["Encode", "Decode"],
     faq: [
-      { question: "Should I encode the whole URL?", answer: "This tool uses encodeURIComponent for individual values. Encoding a complete URL also encodes separators such as : and /. Use the URL Parser to inspect a complete address." },
-      { question: "Does decoding turn a plus sign into a space?", answer: "No. decodeURIComponent preserves literal + signs. Form-style query decoding has different rules; the URL Parser can help inspect query parameters." },
+      { question: "Should I encode the whole URL?", answer: "The default mode uses encodeURIComponent for individual values. Encoding a complete URL also encodes separators such as : and /. Use the URL Parser to inspect a complete address." },
+      { question: "Does decoding turn a plus sign into a space?", answer: "By default a literal + stays a plus. Enable Form value to read + as a space. Both modes turn %2B into a literal plus." },
       sharedPrivacy, { question: "Why does URL decoding fail?", answer: "Incomplete percent escapes and invalid UTF-8 sequences cannot be decoded. Restore the complete original value. Decode one layer at a time: %2520 becomes %20 after one pass, not a space." }],
   },
   {
@@ -630,14 +633,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "uuid-generator",
-    seoTitle: "UUID Generator Online — Bulk UUID v4 / GUID",
-    contentUpdated: "2026-12-13",
+    seoTitle: "UUID Generator Online – Bulk UUID v4 & GUIDs",
+    contentUpdated: "2026-12-22",
     name: "UUID Generator",
     eyebrow: "Random identifiers",
     category: "Frontend",
-    description: "Generate 1 to 100 random UUID v4 values and regenerate a fresh batch in your browser.",
-    seoDescription: "Generate random UUID v4 / GUID values online, from 1 to 100 per batch. Regenerate, copy or download one UUID per line using local browser cryptography.",
-    keywords: ["uuid v4 generator", "random guid generator", "bulk uuid generator", "generate uuid online"],
+    description: "Generate 1 to 100 UUID v4 values, one per line. Copy or download the batch locally.",
+    seoDescription: "Generate UUIDs online in batches of up to 100. Copy or download random v4 GUIDs, then check existing identifiers for duplicates and version differences.",
+    keywords: ["uuid v4 generator", "random guid generator", "bulk uuid generator", "generate uuid online", "uuid online", "get uuid online", "online uuid generator"],
     inputLabel: "How many? (1–100)",
     outputLabel: "UUID v4 values",
     action: "Generate UUIDs",

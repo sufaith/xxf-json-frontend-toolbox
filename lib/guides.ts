@@ -35,6 +35,15 @@ export const guides: Guide[] = [
     ],
     sections: [
       {
+        heading: "Check whether the API returned an object or a list",
+        paragraphs: [
+          "Select Object in JSON Validator and paste the first example. The items array is nested inside an object, so the report should pass. Try the second example with the same setting. It contains the same item, but the response starts with a square bracket.",
+          "A root mismatch tells you the response has a different outer shape. Check the endpoint and API version before changing your code. Choose Array only if the contract expects the list itself.",
+        ],
+        codeBlocks: [{label:"Object containing a list",code:'{"items":[{"id":1}]}'},{label:"List at the root",code:'[{"id":1}]'}],
+        toolLinks: [{slug:"json-validator",label:"Check the expected JSON root"}],
+      },
+      {
         heading: "Format before you debug",
         paragraphs: [
           "Minified API responses hide structure. Indentation makes nested objects and arrays easier to scan. Keep the source when duplicate keys, large numbers or exact bytes matter.",
@@ -602,9 +611,10 @@ for (const guide of guides) {
     const words = [guide.summary ?? "", ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)]), guide.troubleshooting.heading, ...guide.troubleshooting.cases.flatMap((item) => [item.symptom, item.check, item.action])].join(" ").split(/\s+/).length;
     guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
   }
-  if (["how-to-format-and-validate-json", "diagnose-http-redirect-chains", "read-qr-code-from-screenshot"].includes(guide.slug)) {
+  if (["diagnose-http-redirect-chains", "read-qr-code-from-screenshot"].includes(guide.slug)) {
     guide.updated = "2026-12-21";
   }
+  if (["how-to-format-and-validate-json", "frontend-encoding-cheat-sheet"].includes(guide.slug)) guide.updated = "2026-12-22";
 }
 
 export const guideMap = new Map(guides.map((guide) => [guide.slug, guide]));

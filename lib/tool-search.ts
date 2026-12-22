@@ -1,6 +1,8 @@
 import type { ToolDefinition, ToolCategory } from "./tools";
 
 const aliases: Record<string, string> = {
+  "image-to-base64": "图片转Base64 Base64转图片 图片编码 data uri png jpeg webp gif",
+  "uuid-validator": "UUID校验 UUID检查 版本检测 去重 GUID UUID查询 时间戳 uuid lookup",
   "utf-8-decoder": "UTF8解码 UTF8编码 字节转文本 十六进制转文字 百分号编码 hex utf8 to string",
   "properties-to-yaml": "配置文件转换 properties转yaml properties转yml Java配置 YML Spring Boot",
   "codex-reset-tracker": "Codex额度重置 倒计时 重置时间 周限额 剩余额度 用量 刷新时间 每周重置 预测 5小时 重置追踪",

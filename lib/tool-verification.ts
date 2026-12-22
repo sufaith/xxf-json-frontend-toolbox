@@ -1,3 +1,4 @@
+import { utilityVerification } from "./utility-content.ts";
 import { converterVerification } from "./converter-content.ts";
 import { resetVerification } from "./codex-reset-content.ts";
 import { extraJsonVerification } from "./extra-json-content.ts";
@@ -16,6 +17,7 @@ export const toolVerification: Record<string, ToolVerification> = {
   "codex-reset-tracker": resetVerification,
   ...textAnalysisVerification,
   ...converterVerification,
+  ...utilityVerification,
   ...practicalVerification,
   ...extraJsonVerification,
   "qr-code-decoder": {
@@ -46,8 +48,9 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "Default formatting can round large integers and merge duplicate keys. Keep the original for byte comparisons.",
   },
   "json-validator": {
+    reviewed: "2026-12-22",
     level: "Automated",
-    method: "Validate the included nested object, then remove a closing brace and confirm that parsing fails.",
+    method: "Test expected object and array roots independently of syntax errors. Validate the included nested object, then remove a closing brace and confirm that parsing fails.",
     invariant: "A valid report is produced only after the complete document parses successfully.",
     boundary: "Syntax validity does not prove compliance with an application schema.",
   },
@@ -134,8 +137,9 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "Markdown table behavior still depends on the destination renderer.",
   },
   "url-encoder-decoder": {
+    reviewed: "2026-12-22",
     level: "Automated",
-    method: "Encode and decode the documented Unicode component fixture and compare both directions byte for byte.",
+    method: "Test spaces, plus signs and malformed percent escapes in form mode. Encode and decode the documented Unicode component fixture and compare both directions byte for byte.",
     invariant: "A valid round trip restores the original UTF-8 text.",
     boundary: "Encoding a component is different from validating or safely assembling a complete URL.",
   },
@@ -171,8 +175,9 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "Format conversion does not calculate contrast or account for wide-gamut profiles.",
   },
   "uuid-generator": {
+    reviewed: "2026-12-22",
     level: "Automated",
-    method: "Generate two batches and validate count, hexadecimal layout, version 4 and RFC variant bits.",
+    method: "Check the link to the batch validator. Generate two batches and validate count, hexadecimal layout, version 4 and RFC variant bits.",
     invariant: "Every generated identifier matches UUID v4 representation rules.",
     boundary: "Random identifiers are not authentication credentials or proof of ownership.",
   },

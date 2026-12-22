@@ -1811,3 +1811,14 @@ button, select { cursor: pointer; }
 .encoder-command { margin: 16px 0; font-size: 14px; line-height: 1.6; }
 .encoder-command summary { cursor: pointer; font-weight: 650; }
 .encoder-command pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; background: #222629; color: #d9ff83; border-radius: 10px; font-size: 13px; user-select: all; }
+
+.image64-preview { align-items: center; justify-content: space-between; padding: 16px; gap: 16px; text-align: center; }
+.image64-preview strong { color: #d9ff83; font-size: 14px; }
+.image64-preview p { font-size: 14px; color: #c8cec8; }
+.image64-preview img { max-width: 100%; height: auto; max-height: 280px; object-fit: contain; border-radius: 6px; }
+.image64 .image64-error[role=alert] { color: #8a281f; margin: 14px 0; }
+.image64 textarea { overflow-wrap: anywhere; }
+.image64 .local-modes div button { padding-inline: clamp(6px, 2vw, 12px); }
+@media(max-width: 420px) { .image64 .local-modes div button { font-size: 12px; } }
+.json-format-mode a { color: #d9ff83; text-decoration: underline; text-underline-offset: 3px; }
+.json-format-mode button[aria-pressed=true] { background: #d9ff83; color: #202327; }

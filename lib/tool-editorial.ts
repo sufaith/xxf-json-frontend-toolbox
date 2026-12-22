@@ -1,3 +1,4 @@
+import { utilityEditorial } from "./utility-content.ts";
 import { converterEditorial } from "./converter-content.ts";
 import { resetEditorial } from "./codex-reset-content.ts";
 import { extraJsonEditorial } from "./extra-json-content.ts";
@@ -18,6 +19,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "codex-reset-tracker": resetEditorial,
   ...textAnalysisEditorial,
   ...converterEditorial,
+  ...utilityEditorial,
   ...practicalEditorial,
   ...extraJsonEditorial,
   "qr-code-decoder": {
@@ -283,6 +285,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   },
   "json-validator": {
     sections: [
+      {
+        id: "expected-root",
+        heading: "Validate a JSON object or array",
+        paragraphs: ["Select Object and then Try an array. The input is valid JSON, but the report flags a root mismatch. Choose Array to inspect its two objects. This tests only the outer container."],
+        toolSlugs: ["json-to-json-schema"],
+      },
       {
             "id": "fix-json-syntax",
             "heading": "Find and fix the first JSON syntax error",
@@ -1151,6 +1159,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "url-encoder-decoder": {
     sections: [
       {
+        id: "form-value",
+        heading: "Decode + as a space in a form value",
+        paragraphs: ["Select Try a plus sign. The default decoder reads C%2B%2B+tips as C+++tips. Turn on Form value to get C++ tips. The two escaped plus signs stay literal in both modes."],
+        toolSlugs: ["url-parser"],
+      },
+      {
         id: "hex-bytes",
         heading: "Decode hex bytes or a URL component",
         paragraphs: ["For caf%C3%A9, decode the URL component here. For a byte list such as 63 61 66 C3 A9, use the UTF-8 decoder in Hex mode. Both examples produce café."],
@@ -1160,7 +1174,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "id": "encode-url-value",
             "heading": "URL-encode spaces, symbols and UTF-8 text",
             "paragraphs": [
-                  "Choose Encode and paste one query value or path segment. A space becomes %20, a literal plus becomes %2B and an ampersand becomes %26. Unicode characters are represented as percent-encoded UTF-8 bytes.",
+                  "With Form value off, choose Encode and paste one query value or path segment. A space becomes %20, a literal plus becomes %2B and an ampersand becomes %26. Unicode characters are represented as percent-encoded UTF-8 bytes.",
                   "Keep the scheme, hostname and URL separators outside the input. Encoding an entire address also encodes its structural characters. Use the URL Parser to inspect a complete URL and its individual parameters."
             ],
             "toolSlugs": [
@@ -1181,7 +1195,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "id": "decode-percent-encoding",
             "heading": "Decode percent encoding without changing literal plus signs",
             "paragraphs": [
-                  "Choose Decode to reverse one layer of valid percent encoding. The example returns a space from %20 and a literal plus from %2B. A plus sign already present in the input remains a plus.",
+                  "With Form value off, choose Decode to reverse one layer of valid percent encoding. The example returns a space from %20 and a literal plus from %2B. A plus sign already present in the input remains a plus.",
                   "Form-style query decoding treats + as a space, which is a different convention. If you are inspecting a complete query string from a form or campaign link, use the URL Parser rather than replacing every plus sign by hand."
             ],
             "toolSlugs": [
@@ -1209,6 +1223,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       }
 ],
     references: [
+      {title: "URLSearchParams and plus signs", publisher: "MDN Web Docs", url: "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams"},
       {
             "title": "decodeURIComponent()",
             "publisher": "MDN Web Docs",
@@ -1226,6 +1241,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   },
   "base64-encoder-decoder": {
     sections: [
+      {
+        id: "image-payload",
+        heading: "Decode Base64 image data",
+        paragraphs: ["A data URL beginning with data:image/png;base64, contains binary image bytes. Use the image converter to preview or download those bytes. Use this text tool for UTF-8 strings."],
+        toolSlugs: ["image-to-base64"],
+      },
       {
         id: "utf8-bytes",
         heading: "Compare Base64 and raw bytes",
@@ -1443,6 +1464,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "uuid-generator": {
     sections: [
       {
+        id: "check-existing-ids",
+        heading: "Check an existing UUID or GUID",
+        paragraphs: ["Copy a generated batch into UUID Validator. Repeat one row in uppercase and look for its original line number. The checker also reads version 7 timestamps from existing IDs."],
+        toolSlugs: ["uuid-validator"],
+      },
+      {
             "id": "generate-uuid-online",
             "heading": "Generate UUID v4 or GUID values online",
             "paragraphs": [
@@ -1565,6 +1592,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   },
   "image-compressor": {
     sections: [
+      {
+        id: "encode-small-images",
+        heading: "Turn a compressed image into a data URL",
+        paragraphs: ["Download the smaller image, then choose it in Image to Base64. Compare the character count to the limit of the field where you plan to use it."],
+        toolSlugs: ["image-to-base64"],
+      },
       {
             "id": "compress-images-online",
             "heading": "Compress JPG, PNG and WebP images in a local batch",
