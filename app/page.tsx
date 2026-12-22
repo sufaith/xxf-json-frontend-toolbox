@@ -45,7 +45,7 @@ const homeFaqs = [
 const taskRoutes = [
   {
     title: "Convert MP4 to M3U8",
-    text: "Choose H.264 quality for an HLS package or make an M3U playlist of existing videos.",
+    text: "Set M3U8 encoder quality, copy an FFmpeg command or download the HLS package.",
     guide: "convert-mp4-to-m3u8-and-host-hls",
     tool: "video-to-m3u8",
     guideLabel: "MP4 to M3U8 conversion and hosting guide",
@@ -70,11 +70,27 @@ const taskRoutes = [
   },
   {
     title: "Check JWT expiry",
-    text: "Inspect a test token or Bearer header and read the time left before expiration.",
+    text: "Decode a test JWT, compare the intended audience and check the time left before expiry.",
     guide: "debug-jwt-tokens-safely",
     tool: "jwt-decoder",
     guideLabel: "How to read JWT time claims",
     label: "Open JWT Decoder"
+  },
+  {
+    title: "Decode UTF-8 bytes",
+    text: "Turn hex or decimal byte lists into text and check the bytes behind an emoji.",
+    guide: "decode-utf-8-hex-to-text",
+    tool: "utf-8-decoder",
+    guideLabel: "How to read a UTF-8 byte sequence",
+    label: "Open UTF-8 Decoder"
+  },
+  {
+    title: "Convert Java properties to YAML",
+    text: "Preview application.properties with nested or flat keys and preserve leading zeros.",
+    guide: "convert-application-properties-to-yaml",
+    tool: "properties-to-yaml",
+    guideLabel: "How to move Spring Boot settings to YAML",
+    label: "Open Properties to YAML"
   },
   {
     title: "Trace a redirect chain",
@@ -199,7 +215,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-21",
+        dateModified: "2026-12-22",
       },
       {
         "@type": "ItemList",

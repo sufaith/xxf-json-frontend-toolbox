@@ -1,3 +1,4 @@
+import { converterTools } from "./converter-content.ts";
 import { resetTool } from "./codex-reset-content.ts";
 import { extraJsonTools } from "./extra-json-content.ts";
 import { practicalTools } from "./practical-tools-content.ts";
@@ -26,7 +27,7 @@ export type ToolDefinition = {
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
+  kind?: "local-converter" | "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
 };
 
 const sharedPrivacy = {
@@ -38,6 +39,7 @@ const sharedPrivacy = {
 export const tools: ToolDefinition[] = [
   resetTool,
   ...textAnalysisTools,
+  ...converterTools,
   ...practicalTools,
   ...extraJsonTools,
   {
@@ -565,20 +567,21 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "jwt-decoder",
-    seoTitle: "JWT Decoder Online — Decode Tokens & Check Expiry",
-    contentUpdated: "2026-12-20",
+    seoTitle: "JWT Decoder Online – Check Expiry and Audience",
+    contentUpdated: "2026-12-22",
     name: "JWT Decoder",
     eyebrow: "Inspect tokens",
     category: "Frontend",
     description: "Inspect a test JWT or Bearer header locally. Check expiry without verifying the signature.",
-    seoDescription: "Decode a JWT or Bearer header in your browser. Read the payload, see exp, nbf and iat in UTC and check time left until expiry. No signature verification.",
-    keywords: ["jwt decoder online", "decode jwt header payload", "jwt claims inspector", "base64url jwt decoder", "jwt expiry checker", "decode jwt online", "bearer token decoder", "jwt decode online"],
+    seoDescription: "Decode a JWT or Bearer header online. Inspect the payload, check expiry in UTC and compare the aud claim locally. Use test tokens only. No signature verification.",
+    keywords: ["jwt decoder online", "decode jwt header payload", "jwt claims inspector", "base64url jwt decoder", "jwt expiry checker", "decode jwt online", "bearer token decoder", "jwt decode online", "jwt checker", "jwt audience checker", "jwt token decoder"],
     inputLabel: "Test JWT or Authorization Bearer header",
     outputLabel: "Decoded JWT",
     action: "Decode token",
     sample: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFkYSIsImlhdCI6MTUxNjIzOTAyMn0.signature',
     fileExtension: "json",
     faq: [
+      { question: "How do I compare a JWT audience?", answer: "Select Try an audience example and enter reports-api under Expected audience. The tool compares exact text with each aud entry. A match describes the decoded text only." },
       { question: "Can I decode a Bearer token online?", answer: "If the value is a three-part JWT, paste a synthetic token on its own, with Bearer, or as a single Authorization header. An opaque access token has no JWT payload to display. Keep live credentials out of online tools." },
       { question: "How can I check a JWT expiration time?", answer: "Decode the token and read the exp card below the JSON result. NumericDate values are seconds, and the UTC date is compared with your device clock at decode time. Recheck to refresh the comparison; this does not verify the token or apply clock-skew allowances." },
       { question: "Does this tool tell me whether a token is valid?", answer: "No. Readable JSON does not establish validity. Verify the signature and the expected algorithm, issuer, audience and time claims in trusted application code." },
@@ -771,14 +774,14 @@ export const tools: ToolDefinition[] = [
   },
   {
     slug: "video-to-m3u8",
-    seoTitle: "MP4 to M3U8 Converter — Free Online HLS Tool",
-    contentUpdated: "2026-12-20",
+    seoTitle: "MP4 to M3U8 Converter – Online HLS & M3U8 Encoder",
+    contentUpdated: "2026-12-22",
     name: "Video to M3U8",
     eyebrow: "Create HLS packages",
     category: "Video",
     description: "Convert a local MP4 or direct video URL to M3U8 and download the HLS ZIP.",
-    seoDescription: "Convert MP4 to M3U8 online from a local file or direct HTTPS video URL. Choose HLS segment length and quality, then download the playlist and TS files in a ZIP.",
-    keywords: ["mp4 to m3u8 converter", "video to m3u8", "convert mp4 to hls", "online hls converter", "mp4 to m3u8 online", "mp4 to ts segments", "m3u8 encoder", "video to m3u converter", "mp4 to m3u", "m3u playlist maker", "url to m3u8 converter online", "link to m3u8 converter", "video url to m3u8"],
+    seoDescription: "Convert MP4 to M3U8 online from a file or direct URL. Choose HLS segment length and quality, download the playlist and TS files, or copy the FFmpeg command.",
+    keywords: ["mp4 to m3u8 converter", "video to m3u8", "convert mp4 to hls", "online hls converter", "mp4 to m3u8 online", "mp4 to ts segments", "m3u8 encoder", "video to m3u converter", "mp4 to m3u", "m3u playlist maker", "url to m3u8 converter online", "link to m3u8 converter", "video url to m3u8", "hls encoder online", "ffmpeg mp4 to m3u8"],
     inputLabel: "Video file",
     outputLabel: "M3U8 HLS package",
     action: "Convert to M3U8",
@@ -787,6 +790,7 @@ export const tools: ToolDefinition[] = [
     usesInput: false,
     kind: "video-to-m3u8",
     faq: [
+      { question: "Can I reproduce the M3U8 encoder settings in FFmpeg?", answer: "Choose the segment duration and H.264 quality, then open Show FFmpeg command. Copy it into a macOS or Linux shell in a new directory with input.mp4. Different encoder builds can produce different file sizes." },
       { question: "Can I convert MP4 to M3U8 without uploading the video?", answer: "Yes. Choose a local MP4 under 500 MiB, select a segment duration and start conversion. FFmpeg runs in your browser and the result downloads as a ZIP. Keep the tab open until it finishes." },
       { question: "How do I convert a video URL to M3U8 online?", answer: "Paste a direct HTTPS video link, then choose Convert URL to M3U8. The host must allow browser downloads through CORS. Download and extract the ZIP and host all files together to get a shareable playlist URL." },
       { question: "Will a YouTube link or a private preview page work?", answer: "Watch pages and previews return HTML. Use a direct MP4, MOV or WebM link you have permission to download. The converter does not extract videos from web pages or sign into video services." },

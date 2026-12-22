@@ -1,3 +1,4 @@
+import { converterVerification } from "./converter-content.ts";
 import { resetVerification } from "./codex-reset-content.ts";
 import { extraJsonVerification } from "./extra-json-content.ts";
 import { practicalVerification } from "./practical-tools-content.ts";
@@ -14,6 +15,7 @@ export type ToolVerification = {
 export const toolVerification: Record<string, ToolVerification> = {
   "codex-reset-tracker": resetVerification,
   ...textAnalysisVerification,
+  ...converterVerification,
   ...practicalVerification,
   ...extraJsonVerification,
   "qr-code-decoder": {
@@ -151,8 +153,8 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "jwt-decoder": {
     level: "Automated",
-    reviewed: "2026-12-20",
-    method: "Compare synthetic JWT and Bearer input, compare fixed-clock exp and nbf boundaries, and test missing, fractional, nonnumeric and out-of-range time claims.",
+    reviewed: "2026-12-22",
+    method: "Test exact audience matching for strings and arrays. Compare synthetic JWT and Bearer input, compare fixed-clock exp and nbf boundaries, and test missing, fractional, nonnumeric and out-of-range time claims.",
     invariant: "Only the Base64URL header and payload are interpreted; no verification success is claimed.",
     boundary: "Authorization requires signature, issuer, audience, algorithm and time validation with trusted keys.",
   },
@@ -202,9 +204,9 @@ export const toolVerification: Record<string, ToolVerification> = {
     boundary: "CORS, DRM, authentication, region restrictions and codecs remain controlled by the stream host and browser.",
   },
   "video-to-m3u8": {
-    reviewed: "2026-12-20",
+    reviewed: "2026-12-22",
     level: "Manual",
-    method: "Convert the 13-second MP4 at 4, 6 and 10 seconds. At the six-second target, compare CRF 18, 23 and 28. Compare the direct sample URL with local input and check the M3U preview order.",
+    method: "Check the CLI arguments against each preset. Convert the 13-second MP4 at 4, 6 and 10 seconds. At the six-second target, compare CRF 18, 23 and 28. Compare the direct sample URL with local input and check the M3U preview order.",
     invariant: "The playlist references every generated segment by a relative path and the package stays together.",
     boundary: "The browser workflow creates one rendition, not a production adaptive-bitrate ladder.",
   },

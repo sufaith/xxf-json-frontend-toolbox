@@ -41,3 +41,12 @@ export function inspectJwtTimeClaims(payload: unknown, nowSeconds: number): JwtT
     return { claim, name, raw: String(value), iso: date.toISOString(), result };
   });
 }
+
+export function compareAudience(payload: unknown, expected: string) {
+  if (!payload || typeof payload !== "object" || !Object.hasOwn(payload, "aud")) return "No aud claim";
+  const { aud } = payload as { aud: unknown };
+  const list = Array.isArray(aud) ? aud : [aud];
+  if (!list.length || !list.every(value => typeof value === "string" && value.length)) return "Expected a nonempty string or list of strings";
+  if (!expected) return "Enter an expected audience to compare";
+  return list.includes(expected) ? "Exact text match · unverified" : "No exact text match";
+}

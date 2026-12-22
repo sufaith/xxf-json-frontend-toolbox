@@ -1,3 +1,4 @@
+import { LocalConverter } from "@/components/LocalConverter";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -201,8 +202,8 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seoSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <section className={isResetTracker ? undefined : (isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker) ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {isResetTracker ? <CodexResetTracker /> : tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+      <section className={isResetTracker ? undefined : (isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker || tool.kind === "local-converter") ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
+        {tool.kind === "local-converter" ? <LocalConverter tool={tool} /> : isResetTracker ? <CodexResetTracker /> : tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">

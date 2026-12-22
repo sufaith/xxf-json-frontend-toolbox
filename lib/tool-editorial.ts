@@ -1,3 +1,4 @@
+import { converterEditorial } from "./converter-content.ts";
 import { resetEditorial } from "./codex-reset-content.ts";
 import { extraJsonEditorial } from "./extra-json-content.ts";
 import { practicalEditorial } from "./practical-tools-content.ts";
@@ -16,6 +17,7 @@ export type ToolEditorial = {
 export const toolEditorial: Record<string, ToolEditorial> = {
   "codex-reset-tracker": resetEditorial,
   ...textAnalysisEditorial,
+  ...converterEditorial,
   ...practicalEditorial,
   ...extraJsonEditorial,
   "qr-code-decoder": {
@@ -661,6 +663,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "json-to-yaml": {
     sections: [
       {
+        id: "properties-input",
+        heading: "Starting with application.properties?",
+        paragraphs: ["Lines like server.port=8080 use Java properties syntax. Open Properties to YAML to choose a nested server mapping or keep the dotted key intact."],
+        toolSlugs: ["properties-to-yaml"],
+      },
+      {
             "id": "convert-json-to-yml",
             "heading": "Convert nested JSON objects and arrays to YAML / YML",
             "paragraphs": [
@@ -1143,6 +1151,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "url-encoder-decoder": {
     sections: [
       {
+        id: "hex-bytes",
+        heading: "Decode hex bytes or a URL component",
+        paragraphs: ["For caf%C3%A9, decode the URL component here. For a byte list such as 63 61 66 C3 A9, use the UTF-8 decoder in Hex mode. Both examples produce café."],
+        toolSlugs: ["utf-8-decoder"],
+      },
+      {
             "id": "encode-url-value",
             "heading": "URL-encode spaces, symbols and UTF-8 text",
             "paragraphs": [
@@ -1212,6 +1226,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   },
   "base64-encoder-decoder": {
     sections: [
+      {
+        id: "utf8-bytes",
+        heading: "Compare Base64 and raw bytes",
+        paragraphs: ["Base64 w6k= represents the bytes C3 A9. To inspect those hex pairs directly or convert decimal bytes to text, open the UTF-8 decoder."],
+        toolSlugs: ["utf-8-decoder"],
+      },
       {
             "id": "encode-utf8-base64",
             "heading": "Encode Unicode text to Base64 and decode it back",
@@ -1349,6 +1369,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   },
   "jwt-decoder": {
     sections: [
+      {
+        id: "compare-audience",
+        heading: "Compare an expected audience with an aud array",
+        paragraphs: ["Load the audience example and enter reports-api. Change it to Reports-API to see the case-sensitive mismatch. Neither result verifies a signature or grants access."],
+        toolSlugs: [],
+      },
       {
         "heading": "Inspect JWT claims without treating them as verified identity",
         "paragraphs": [
@@ -1710,6 +1736,12 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   },
   "video-to-m3u8": {
     sections: [
+      {
+        id: "local-ffmpeg-encoder",
+        heading: "Use the M3U8 encoder settings in FFmpeg",
+        paragraphs: ["Select a four-second segment target and CRF 18. Open the FFmpeg command below the converter and look for -hls_time 4 and -crf 18. Change the settings to update the command. The example uses input.mp4 so your private source URL stays out of the command."],
+        toolSlugs: [],
+      },
       {
             id: "direct-video-link",
             heading: "URL to M3U8 converter for direct video links",

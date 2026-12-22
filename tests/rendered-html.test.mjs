@@ -16,9 +16,9 @@ function exportedHtmlPath(pathname) {
 test("home page keeps the tool directory and adds useful editorial content below it", async () => {
   const source = await html("index.html");
   assert.match(source, /<h1>Useful browser tools, with the edges explained\.<\/h1>/i);
-  assert.match(source, /<dt>38<\/dt><dd>working tools<\/dd>/i);
-  assert.match(source, /<dt>23<\/dt><dd>original guides<\/dd>/i);
-  assert.match(source, /<dt>25<\/dt><dd>verified outputs<\/dd>/i);
+  assert.match(source, /<dt>40<\/dt><dd>working tools<\/dd>/i);
+  assert.match(source, /<dt>25<\/dt><dd>original guides<\/dd>/i);
+  assert.match(source, /<dt>27<\/dt><dd>verified outputs<\/dd>/i);
   assert.match(source, /aria-label="Tool categories"/i);
   assert.match(source, /class="category-tabs"/i);
   assert.match(source, /class="tool-card-grid"/i);
@@ -63,10 +63,10 @@ test("home page keeps the tool directory and adds useful editorial content below
   assert.doesNotMatch(source, /codex-preview|react-loading-skeleton|Starter Project/);
 });
 
-test("all 38 tool pages are statically rendered with unique SEO signals", async () => {
+test("all 40 tool pages are statically rendered with unique SEO signals", async () => {
   const directory = new URL("tools/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 38);
+  assert.equal(slugs.length, 40);
   const titles = new Set();
   const descriptions = new Set();
   for (const slug of slugs) {
@@ -102,7 +102,7 @@ test("all 38 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, ["jwt-decoder", "video-to-m3u8", "m3u8-player"].includes(slug) ? /Reviewed December 20, 2026/ : slug === "codex-reset-tracker" ? /Reviewed December 17, 2026/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Reviewed December 21, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
+    assert.match(source, ["utf-8-decoder", "properties-to-yaml", "jwt-decoder", "video-to-m3u8"].includes(slug) ? /Reviewed December 22, 2026/ : slug === "m3u8-player" ? /Reviewed December 20, 2026/ : slug === "codex-reset-tracker" ? /Reviewed December 17, 2026/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Reviewed December 21, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 38 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, ["jwt-decoder", "video-to-m3u8", "m3u8-player"].includes(slug) ? /Checked 2026-12-20/ : slug === "codex-reset-tracker" ? /Checked 2026-12-17/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Checked 2026-12-21/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
+    assert.match(source, ["utf-8-decoder", "properties-to-yaml", "jwt-decoder", "video-to-m3u8"].includes(slug) ? /Checked 2026-12-22/ : slug === "m3u8-player" ? /Checked 2026-12-20/ : slug === "codex-reset-tracker" ? /Checked 2026-12-17/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Checked 2026-12-21/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -206,6 +206,11 @@ test("all 38 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /Native HLS/);
       assert.match(source, /video-player__placeholder/);
       assert.doesNotMatch(source, /editor-panel__head-tools|Redirect Checker workspace/);
+    } else if (["utf-8-decoder", "properties-to-yaml"].includes(slug)) {
+      assert.match(source, /id="converter-input"/);
+      assert.match(source, /id="converter-output"/);
+      assert.match(source, /Copy result/);
+      assert.match(source, slug === "utf-8-decoder" ? /Swap input and result/ : /Flat keys/);
     } else if (slug === "video-to-m3u8") {
       assert.match(source, /Video to M3U8 workspace/);
       assert.match(source, /Drop a video here/);
@@ -227,8 +232,8 @@ test("all 38 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /fold-icon--collapse/);
     }
   }
-  assert.equal(titles.size, 38);
-  assert.equal(descriptions.size, 38);
+  assert.equal(titles.size, 40);
+  assert.equal(descriptions.size, 40);
 });
 
 test("HLS sample links work without scripts and copy buttons wait for hydration", async () => {
@@ -243,7 +248,7 @@ test("HLS sample links work without scripts and copy buttons wait for hydration"
 test("twenty-three editorial guides include primary references and relevant tools", async () => {
   const directory = new URL("guides/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 23);
+  assert.equal(slugs.length, 25);
   for (const slug of slugs) {
     const source = await html(`guides/${slug}/index.html`);
     assert.match(source, /TechArticle/);
@@ -257,9 +262,10 @@ test("twenty-three editorial guides include primary references and relevant tool
     assert.match(source, /aria-label="Article contents"/);
     assert.match(source, /class="article-code"/);
     const fresh = ['convert-mp4-to-m3u8-and-host-hls', 'combine-photos-side-by-side', 'read-qr-code-from-screenshot'];
-    const updated = ["diagnose-http-redirect-chains", "how-to-format-and-validate-json", "read-qr-code-from-screenshot"].includes(slug) ? "2026-12-21" : ["url-to-m3u8", "understand-m3u8-hls-playback", "debug-jwt-tokens-safely", "convert-mp4-to-m3u8-and-host-hls"].includes(slug) ? "2026-12-20" : ["hls-test-streams","diagnose-http-redirect-chains"].includes(slug) ? "2026-12-16" : ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text','test-javascript-regex-and-read-capture-groups','count-words-unicode-characters-and-utf8-bytes'].includes(slug) ? '2026-12-14' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
+    const newConverterGuide = ["decode-utf-8-hex-to-text", "convert-application-properties-to-yaml"].includes(slug);
+    const updated = newConverterGuide ? "2026-12-22" : ["diagnose-http-redirect-chains", "how-to-format-and-validate-json", "read-qr-code-from-screenshot"].includes(slug) ? "2026-12-21" : ["url-to-m3u8", "understand-m3u8-hls-playback", "debug-jwt-tokens-safely", "convert-mp4-to-m3u8-and-host-hls"].includes(slug) ? "2026-12-20" : ["hls-test-streams","diagnose-http-redirect-chains"].includes(slug) ? "2026-12-16" : ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text','test-javascript-regex-and-read-capture-groups','count-words-unicode-characters-and-utf8-bytes'].includes(slug) ? '2026-12-14' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
-    assert.ok(source.includes(`"datePublished":"${slug === "url-to-m3u8" ? "2026-12-20" : slug === "hls-test-streams" ? "2026-12-16" : ["compare-json-and-handle-escaped-strings","create-qr-code-and-test-scan","remove-duplicate-lines-and-sort-text","test-javascript-regex-and-read-capture-groups","count-words-unicode-characters-and-utf8-bytes"].includes(slug) ? "2026-12-14" : fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
+    assert.ok(source.includes(`"datePublished":"${newConverterGuide ? "2026-12-22" : slug === "url-to-m3u8" ? "2026-12-20" : slug === "hls-test-streams" ? "2026-12-16" : ["compare-json-and-handle-escaped-strings","create-qr-code-and-test-scan","remove-duplicate-lines-and-sort-text","test-javascript-regex-and-read-capture-groups","count-words-unicode-characters-and-utf8-bytes"].includes(slug) ? "2026-12-14" : fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
     assert.match(source, /href="\/tools\//);
     assert.match(source, /href="\/guides\/">Guides<\/a>/);
@@ -278,7 +284,7 @@ test("guide hub exposes every article by topic", async () => {
   assert.match(source, /Primary references included/);
   assert.match(source, /Editorial method/);
   assert.match(source, /Read the full review standards/);
-  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 23);
+  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 25);
   assert.match(source, /https:\/\/xxf\.app\/guides\//);
 });
 
@@ -290,7 +296,7 @@ test("crawler and app files expose the complete canonical surface", async () => 
     readFile(new URL("llms.txt", out), "utf8"),
     readFile(new URL("ads.txt", out), "utf8"),
   ]);
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 71);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 75);
   assert.doesNotMatch(sitemap, /https:\/\/xxf\.app\/animal\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/site-map\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/contact\//);
@@ -477,7 +483,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
   const canonicals = new Set();
   const adScript = /<script async(?:="")? src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-5078282844971985" crossorigin="anonymous"><\/script>/i;
 
-  assert.equal(paths.length, 71);
+  assert.equal(paths.length, 75);
   for (const pathname of paths) {
     const source = await html(exportedHtmlPath(pathname));
     const title = source.match(/<title>(.*?)<\/title>/i)?.[1];
@@ -629,7 +635,10 @@ test("video to M3U8 conversion stays local and packages HLS output", async () =>
   const source = await readFile(new URL("../components/VideoToM3u8Workbench.tsx", import.meta.url), "utf8");
   assert.match(source, /import\("@ffmpeg\/ffmpeg"\)/);
   assert.match(source, /import\("@ffmpeg\/util"\)/);
-  assert.match(source, /-f", "hls"/);
+  assert.match(source, /ffmpeg\.exec\(hlsArgs\(inputName, segmentDuration, quality\)\)/);
+  const { hlsArgs } = await import("../lib/hls-encoder.ts");
+  const args = hlsArgs("input.mp4", "6", "23");
+  assert.equal(args[args.indexOf("-f") + 1], "hls");
   assert.match(source, /playlist\.m3u8/);
   assert.match(source, /segment-\\d\+\\.ts/);
   assert.match(source, /Download HLS package/);
@@ -675,7 +684,7 @@ test("troubleshooting shortcuts resolve to visible checks with useful tool actio
 
 test("JWT page exposes time-claim guidance and never claims signature verification", async () => {
   const source = await html("tools/jwt-decoder/index.html");
-  assert.match(source, /JWT Decoder Online — Decode Tokens &amp; Check Expiry/);
+  assert.match(source, /JWT Decoder Online – Check Expiry and Audience/);
   assert.match(source, /JWT expiry and time claims/);
   assert.match(source, /Signature not verified/);
   assert.match(source, /no clock-skew allowance/);
@@ -690,7 +699,7 @@ test('common task shortcuts resolve to concrete examples on low-click tool pages
       assert.ok(source.includes(`href="#${section.id}"`), `${slug}: task link`);
       assert.equal(source.split(`id="${section.id}"`).length - 1, 1, `${slug}: unique task target`);
     }
-    assert.match(source, ["jwt-decoder", "video-to-m3u8", "m3u8-player"].includes(slug) ? /Content updated <time dateTime="2026-12-20"/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Content updated <time dateTime="2026-12-21"/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Content updated <time dateTime="2026-12-14"/ : /Content updated <time dateTime="2026-12-13"/);
+    assert.match(source, ["utf-8-decoder", "properties-to-yaml", "jwt-decoder", "video-to-m3u8"].includes(slug) ? /Content updated <time dateTime="2026-12-22"/ : slug === "m3u8-player" ? /Content updated <time dateTime="2026-12-20"/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Content updated <time dateTime="2026-12-21"/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Content updated <time dateTime="2026-12-14"/ : /Content updated <time dateTime="2026-12-13"/);
   }
 });
 

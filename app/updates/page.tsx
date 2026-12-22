@@ -9,6 +9,16 @@ export const metadata: Metadata = {
 
 const updates = [
   {
+    date: "2026-12-22",
+    title: "UTF-8 decoding and Java properties conversion",
+    summary: "Two new local tools handle byte lists and configuration files.",
+    changes: [
+      "Decode hex, decimal and percent-escaped UTF-8 or swap directions to encode text",
+      "Convert properties to nested or flat YAML and find key conflicts",
+      "Compare JWT audience text and reproduce M3U8 encoder settings with FFmpeg",
+    ],
+  },
+  {
     date: "2026-12-21",
     title: "Redirect changes, JSON formatting and QR locations",
     summary: "Inspect what changed in a redirect chain or what a file contains before copying the result.",

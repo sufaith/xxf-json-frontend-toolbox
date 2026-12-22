@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type For
 import { M3uPlaylistBuilder } from "./M3uPlaylistBuilder";
 import Link from "next/link";
 import { fetchVideo, maxVideoBytes } from "@/lib/video-url";
+import { hlsArgs, hlsCommand } from "@/lib/hls-encoder";
 import { inspectVod } from "@/lib/hls-report";
 import type { FFmpeg } from "@ffmpeg/ffmpeg";
 
@@ -181,25 +182,7 @@ export function VideoToM3u8Workbench() {
         if (Number.isFinite(progress)) setProgress(Math.max(1, Math.min(98, Math.round(progress * 100))));
       };
       ffmpeg.on("progress", onProgress);
-      const exitCode = await ffmpeg.exec([
-        "-protocol_whitelist", "file",
-        "-i", inputName,
-        "-map", "0:v:0", "-map", "0:a:0?",
-        "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2",
-        "-force_key_frames", "expr:gte(t,n_forced*" + segmentDuration + ")",
-        "-c:v", "libx264",
-        "-preset", "veryfast",
-        "-crf", quality,
-        "-pix_fmt", "yuv420p",
-        "-c:a", "aac",
-        "-b:a", "128k",
-        "-f", "hls",
-        "-hls_time", segmentDuration,
-        "-hls_playlist_type", "vod",
-        "-hls_flags", "independent_segments",
-        "-hls_segment_filename", "segment-%03d.ts",
-        "playlist.m3u8",
-      ]).finally(() => ffmpeg.off("progress", onProgress));
+      const exitCode = await ffmpeg.exec(hlsArgs(inputName, segmentDuration, quality)).finally(() => ffmpeg.off("progress", onProgress));
       if (exitCode !== 0) throw new Error("FFmpeg could not convert this video. Try a smaller or standard video file.");
 
       const playlistData = await ffmpeg.readFile("playlist.m3u8", "utf8");
@@ -345,6 +328,11 @@ export function VideoToM3u8Workbench() {
         </section>
       )}
 
+      <details className="encoder-command" id="ffmpeg-command">
+        <summary>Show FFmpeg command for these M3U8 encoder settings</summary>
+        <p>For macOS or Linux, use a new folder containing input.mp4 and an FFmpeg build with libx264. The command writes playlist.m3u8 and TS files. It uses the selected segment length and CRF.</p>
+        <pre><code>{hlsCommand(segmentDuration, quality)}</code></pre>
+      </details>
       <p className="video-converter__note">The first conversion downloads the FFmpeg engine from jsDelivr. The ZIP contains the playlist and every referenced segment. Upload the extracted files to the same folder on your server or CDN before using the M3U8 URL.</p>
       <M3uPlaylistBuilder />
     </section>

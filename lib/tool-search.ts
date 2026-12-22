@@ -1,6 +1,8 @@
 import type { ToolDefinition, ToolCategory } from "./tools";
 
 const aliases: Record<string, string> = {
+  "utf-8-decoder": "UTF8解码 UTF8编码 字节转文本 十六进制转文字 百分号编码 hex utf8 to string",
+  "properties-to-yaml": "配置文件转换 properties转yaml properties转yml Java配置 YML Spring Boot",
   "codex-reset-tracker": "Codex额度重置 倒计时 重置时间 周限额 剩余额度 用量 刷新时间 每周重置 预测 5小时 重置追踪",
   "regex-tester": "正则测试 正则表达式 正则 匹配 捕获组 regex regexp regular expression tester",
   "word-counter": "字数字符统计 字数统计 字符统计 字符数 单词统计 字节统计 UTF8 中文字数 word count character count text counter",

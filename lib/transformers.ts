@@ -1,3 +1,5 @@
+import { convertUtf8 } from "./utf8.ts";
+import { propertiesToYaml } from "./properties-to-yaml.ts";
 import { XMLBuilder, XMLParser, XMLValidator } from "fast-xml-parser";
 import * as yaml from "js-yaml";
 import Papa from "papaparse";
@@ -340,6 +342,10 @@ export async function runTool(slug: string, input: string, options: TransformOpt
   const direction = options.direction ?? 0;
 
   switch (slug) {
+    case "utf-8-decoder":
+      return convertUtf8(input, direction === 1, "hex").output;
+    case "properties-to-yaml":
+      return propertiesToYaml(input).output;
     case "word-counter":
       return JSON.stringify(countText(input), null, indent);
     case "duplicate-line-remover":

@@ -187,6 +187,11 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
         <button type="button" className={mobilePanel === "output" ? "is-active" : ""} aria-pressed={mobilePanel === "output"} onClick={() => setMobilePanel("output")}>Output {output ? <span>●</span> : null}</button>
       </div>
 
+      {tool.slug === "jwt-decoder" && <div className="json-format-mode">
+        <span>Decode a synthetic JWT or Bearer header. Compare audience and expiry locally. Never paste a live credential.</span>
+        <button type="button" onClick={() => setInput("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsicmVwb3J0cy1hcGkiLCJmaWxlcy1hcGkiXSwic3ViIjoiZGVtbyIsImV4cCI6MTg5MzQ1NjAwMH0.signature")}>Try an audience example</button>
+      </div>}
+
       {tool.slug === "url-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Could not convert this value: {conversionError}. Check for incomplete percent escapes or invalid UTF-8 and restore the original input.</p>}
 
       {tool.slug === "json-formatter" && <>
