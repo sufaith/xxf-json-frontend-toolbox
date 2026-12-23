@@ -1780,6 +1780,16 @@ button, select { cursor: pointer; }
 .hls-export .primary-button:disabled { opacity: .55; cursor: not-allowed; }
 .hls-export .video-converter__dropzone b { white-space: normal; }
 .file-video .video-source { align-content: start; }
+.clip-editor .clip-queue + label { min-height: 78px; }
+.clip-editor .video-source img { background: #202327; }
+.clip-editor .clip-queue { display: grid; margin: 0; gap: 6px; list-style: none; padding: 0; max-height: 320px; overflow: auto; }
+.clip-queue li { display: grid; grid-template-columns: minmax(0,1fr) repeat(3,40px); gap: 4px; }
+.clip-queue button, .clip-preview { color: #202327; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 7px; cursor: pointer; min-height: 42px; font-weight: 650; }
+.clip-queue button:first-child { text-align: left; overflow-wrap: anywhere; font-size: 14px; }
+.clip-queue button[aria-pressed=true], .clip-preview { background: #b5ede4; }
+.clip-queue button:disabled { opacity: .42; cursor: default; }
+.clip-editor input[type=range] { width: 100%; min-width: 0; margin: 0; accent-color: var(--acid); height: 28px; cursor: pointer; }
+.clip-editor .hls-reset { min-height: 36px; font-size: 14px; }
 .file-video .video-converter__dropzone { min-height: 244px; }
 .file-video .file-video__info + label { min-height: 76px; }
 .file-video__info { display: grid; gap: 4px; font-size: 14px; overflow-wrap: anywhere; }

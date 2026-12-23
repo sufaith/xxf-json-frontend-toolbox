@@ -1,3 +1,4 @@
+import { clipTools } from "./clip-tools.ts";
 import { videoTools } from "./video-tools.ts";
 import { exportTool, tsTool } from "./hls-export-content.ts";
 import { utilityTools } from "./utility-content.ts";
@@ -43,6 +44,7 @@ export const tools: ToolDefinition[] = [
   resetTool,
   exportTool,
   tsTool,
+  ...clipTools,
   ...videoTools,
   ...textAnalysisTools,
   ...converterTools,

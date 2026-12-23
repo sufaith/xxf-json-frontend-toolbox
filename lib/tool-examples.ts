@@ -11,9 +11,11 @@ export type ToolExample = {
   observation: string;
 };
 
+import { clipExamples } from "./clip-editorial.ts";
 import { videoExamples } from "./video-editorial.ts";
 
 export const toolExamples: Record<string, ToolExample> = {
+  ...clipExamples,
   ...videoExamples,
   "m3u8-to-mp4": exportExample,
   "ts-to-mp4": tsExample,

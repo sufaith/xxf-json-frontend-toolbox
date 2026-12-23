@@ -44,6 +44,46 @@ const homeFaqs = [
 
 const taskRoutes = [
   {
+    title: "Convert GIF to MP4",
+    text: "Set a fixed play count and turn a short animation into a silent MP4.",
+    guide: "convert-gif-to-looping-mp4",
+    tool: "gif-to-mp4",
+    guideLabel: "How to repeat a GIF in an MP4",
+    label: "Open GIF to MP4 Converter",
+  },
+  {
+    title: "Trim a video",
+    text: "Set start and end times, preview the cut and rotate the saved MP4.",
+    guide: "trim-video-by-time",
+    tool: "video-cutter",
+    guideLabel: "How to trim a video by time",
+    label: "Open Video Cutter",
+  },
+  {
+    title: "Cut an MP3",
+    text: "Listen to a selection and soften the edges with short fades.",
+    guide: "cut-mp3-with-fades",
+    tool: "mp3-cutter",
+    guideLabel: "How to trim MP3 without abrupt cuts",
+    label: "Open MP3 Cutter",
+  },
+  {
+    title: "Convert WebM to MP4",
+    text: "Make a browser recording easier to play and share with H.264 video.",
+    guide: "convert-webm-recording-to-mp4",
+    tool: "webm-to-mp4",
+    guideLabel: "How to convert a WebM screen recording",
+    label: "Open WebM to MP4 Converter",
+  },
+  {
+    title: "Merge videos",
+    text: "Arrange clips, choose a frame shape and keep mixed orientations in view.",
+    guide: "merge-videos-different-sizes",
+    tool: "merge-videos",
+    guideLabel: "How to join landscape and portrait clips",
+    label: "Open Video Merger",
+  },
+  {
     title: "Extract audio from MP4",
     text: "Choose a start point, trim an excerpt and compare MP3 bitrates.",
     guide: "extract-audio-from-mp4",

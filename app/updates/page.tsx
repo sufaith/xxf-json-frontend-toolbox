@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-23",
+    title: "Cut clips, join videos and export GIF or WebM as MP4",
+    summary: "Five new tools include sample files, local editing and playback checks.",
+    changes: [
+      "Preview a video or MP3 selection before exporting it",
+      "Arrange up to six clips in a landscape, square or portrait frame",
+      "Choose how many times a GIF plays or convert WebM sound to AAC",
+    ],
+  },
+  {
+    date: "2026-12-23",
     title: "Extract audio, make GIFs and convert local videos",
     summary: "Use a five-second test clip or a local video in four new browser tools.",
     changes: [

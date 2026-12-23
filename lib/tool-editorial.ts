@@ -16,9 +16,11 @@ export type ToolEditorial = {
   guideSlugs: string[];
 };
 
+import { clipEditorial } from "./clip-editorial.ts";
 import { videoEditorial } from "./video-editorial.ts";
 
 export const toolEditorial: Record<string, ToolEditorial> = {
+  ...clipEditorial,
   ...videoEditorial,
   "m3u8-to-mp4": exportEditorial,
   "ts-to-mp4": tsEditorial,

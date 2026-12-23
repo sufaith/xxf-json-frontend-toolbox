@@ -24,7 +24,7 @@ export function checkVideo(file: Pick<File, "name" | "size">, mode: VideoMode) {
 }
 
 // Cap the longer edge in either orientation and keep both dimensions even.
-function scale(edge: number) {
+export function scale(edge: number) {
   return "scale=w='min(iw," + edge + ")':h='min(ih," + edge + ")':force_original_aspect_ratio=decrease:force_divisible_by=2";
 }
 
