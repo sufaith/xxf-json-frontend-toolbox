@@ -1,3 +1,4 @@
+import { videoTools } from "./video-tools.ts";
 import { exportTool, tsTool } from "./hls-export-content.ts";
 import { utilityTools } from "./utility-content.ts";
 import { converterTools } from "./converter-content.ts";
@@ -29,7 +30,7 @@ export type ToolDefinition = {
   directions?: [string, string];
   usesInput?: boolean;
   faq: Array<{ question: string; answer: string }>;
-  kind?: "ts-to-mp4" | "m3u8-to-mp4" | "image-base64" | "local-converter" | "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
+  kind?: "video-file" | "ts-to-mp4" | "m3u8-to-mp4" | "image-base64" | "local-converter" | "standard" | "url-parser" | "redirect-checker" | "m3u8-player" | "video-to-m3u8" | "qr-code-decoder" | "json-diff" | "qr-code-generator" | "text-lines" | "regex-tester" | "text-counter" | "codex-reset";
 };
 
 const sharedPrivacy = {
@@ -42,6 +43,7 @@ export const tools: ToolDefinition[] = [
   resetTool,
   exportTool,
   tsTool,
+  ...videoTools,
   ...textAnalysisTools,
   ...converterTools,
   ...utilityTools,

@@ -10,7 +10,7 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - Link-accessible /n/ note spaces are a separate feature whose text is transmitted and stored for sharing.
 - Link-accessible /c/ chat rooms store messages and device profiles in D1 and shared image or video files in Cloudflare R2.
 - No account or payment is required.
-- The site includes dedicated pages for 44 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
+- The site includes dedicated pages for 48 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
 
 ## Primary sections
 
@@ -31,6 +31,14 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - QR Code Decoder: https://xxf.app/tools/qr-code-decoder/
 - Image Compressor: https://xxf.app/tools/image-compressor/
 - M3U8 Video Player: https://xxf.app/tools/m3u8-player/
+- Extract audio from MP4: https://xxf.app/tools/mp4-to-mp3/
+- How to trim audio and choose a bitrate: https://xxf.app/guides/extract-audio-from-mp4/
+- Make a GIF from a video: https://xxf.app/tools/video-to-gif/
+- How to make a smaller looping GIF: https://xxf.app/guides/make-a-gif-from-video/
+- Compress video for sharing: https://xxf.app/tools/video-compressor/
+- How to fit a video under an upload limit: https://xxf.app/guides/reduce-video-file-size/
+- Convert MOV to MP4: https://xxf.app/tools/mov-to-mp4/
+- How to share iPhone MOV files on Windows: https://xxf.app/guides/convert-iphone-mov-to-mp4/
 - TS to MP4 converter: https://xxf.app/tools/ts-to-mp4/
 - TS file ordering guide: https://xxf.app/guides/merge-ts-files-to-mp4/
 - M3U8 to MP4 and TS merger: https://xxf.app/tools/m3u8-to-mp4/

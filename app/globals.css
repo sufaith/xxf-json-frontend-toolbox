@@ -1779,6 +1779,25 @@ button, select { cursor: pointer; }
 .hls-export .hls-reset { background: transparent; color: white; border: 0; text-decoration: underline; cursor: pointer; }
 .hls-export .primary-button:disabled { opacity: .55; cursor: not-allowed; }
 .hls-export .video-converter__dropzone b { white-space: normal; }
+.file-video .video-source { align-content: start; }
+.file-video .video-converter__dropzone { min-height: 244px; }
+.file-video .file-video__info + label { min-height: 76px; }
+.file-video__info { display: grid; gap: 4px; font-size: 14px; overflow-wrap: anywhere; }
+.file-video .ghost-button { min-height: 44px; }
+.file-video fieldset, .file-video fieldset label { margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 10px; line-height: 1.4; }
+.file-video fieldset { gap: 16px; }
+.file-video__range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.file-video input[type="number"] { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #62686a; border-radius: 8px; color: var(--acid); background: #17191c; }
+.file-video fieldset .file-video__mute { display: flex; align-items: center; cursor: pointer; }
+.file-video input[type="checkbox"] { accent-color: var(--acid); width: 18px; height: 18px; }
+.file-video audio, .file-video img { width: 100%; max-height: 300px; object-fit: contain; border-radius: 10px; }
+.file-video .primary-button { min-height: 46px; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+@media (max-width: 680px) {
+  .file-video .video-converter__layout { grid-template-columns: minmax(0,1fr); }
+  .file-video .video-converter__dropzone { min-height: 150px; }
+  .file-video .utility-workbench__hero { flex-wrap: wrap; }
+  .file-video .video-converter__engine { display: none; }
+}
 .hls-export .video-converter__actions { margin: 0; }
 .hls-export .video-converter__actions button { min-height: 42px; }
 .hls-export > p:last-child { margin-top: 14px; font-size: 14px; }

@@ -17,6 +17,8 @@ import { TextCounterWorkbench } from "@/components/TextCounterWorkbench";
 import { RedirectCheckerWorkbench } from "@/components/RedirectCheckerWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { UrlParserWorkbench } from "@/components/UrlParserWorkbench";
+import { VideoFileWorkbench } from "@/components/VideoFileWorkbench";
+import { videoModes, settings } from "@/lib/video-jobs";
 import { HlsExportWorkbench } from "@/components/HlsExportWorkbench";
 import { VideoToM3u8Workbench } from "@/components/VideoToM3u8Workbench";
 import { guideMap, type Guide } from "@/lib/guides";
@@ -28,7 +30,7 @@ import { getRelatedTools, toolMap, tools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const mediaWorkbenchSlugs = new Set(["ts-to-mp4", "m3u8-to-mp4", "image-to-base64", "qr-code-decoder", "qr-code-generator", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
+const mediaWorkbenchSlugs = new Set([...videoModes, "ts-to-mp4", "m3u8-to-mp4", "image-to-base64", "qr-code-decoder", "qr-code-generator", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
 
 export const dynamicParams = false;
 
@@ -91,7 +93,8 @@ export default async function ToolPage({ params }: Props) {
   const isVideoPlayer = tool.kind === "m3u8-player";
   const isVideoConverter = tool.kind === "video-to-m3u8";
   const isExport = tool.kind === "m3u8-to-mp4" || tool.kind === "ts-to-mp4";
-  const isVideoTool = isExport || isVideoPlayer || isVideoConverter;
+  const fileMode = videoModes.find(mode => mode === tool.slug);
+  const isVideoTool = !!fileMode || isExport || isVideoPlayer || isVideoConverter;
   const isImageTool = isPhotoCollage || isImageCompressor || isQrDecoder || isQrGenerator;
   const canonical = `https://xxf.app/tools/${tool.slug}/`;
   const organizationId = "https://xxf.app/#organization";
@@ -156,6 +159,7 @@ export default async function ToolPage({ params }: Props) {
           ? ["URL component breakdown", "Query parameter inspection", "Nested URL expansion", "Copy parameter values"]
           : isRedirectChecker
           ? ["Redirect chain tracing", "Desktop and mobile user agents", "HTTP status inspection", "Expected URL comparison", "Copy redirect chain"]
+            : fileMode ? settings[fileMode].features
             : tool.kind === "ts-to-mp4"
               ? ["Numeric TS sorting", "Manual reordering", "Sequence gap warnings", "MP4 preview"]
             : isExport
@@ -212,7 +216,8 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className={isResetTracker ? undefined : (isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker || tool.kind === "local-converter" || tool.kind === "image-base64") ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {isExport ? <HlsExportWorkbench tsOnly={tool.kind === "ts-to-mp4"} /> : tool.kind === "image-base64" ? <ImageBase64Workbench /> : tool.kind === "local-converter" ? <LocalConverter tool={tool} /> : isResetTracker ? <CodexResetTracker /> : tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
+        {fileMode ? <VideoFileWorkbench mode={fileMode} name={tool.name} description={tool.description} action={tool.action} /> :
+          isExport ? <HlsExportWorkbench tsOnly={tool.kind === "ts-to-mp4"} /> : tool.kind === "image-base64" ? <ImageBase64Workbench /> : tool.kind === "local-converter" ? <LocalConverter tool={tool} /> : isResetTracker ? <CodexResetTracker /> : tool.kind === "regex-tester" ? <RegexTesterWorkbench /> : tool.kind === "text-counter" ? <TextCounterWorkbench /> : isQrGenerator ? <QrCodeGeneratorWorkbench /> : tool.kind === "text-lines" ? <TextLinesWorkbench /> : tool.kind === "json-diff" ? <JsonDiffWorkbench /> : isQrDecoder ? <QrCodeDecoderWorkbench /> : isPhotoCollage ? <PhotoCollageWorkbench /> : isImageCompressor ? <ImageCompressorWorkbench /> : isUrlParser ? <UrlParserWorkbench /> : isRedirectChecker ? <RedirectCheckerWorkbench /> : isVideoPlayer ? <M3u8PlayerWorkbench /> : isVideoConverter ? <VideoToM3u8Workbench /> : <ToolWorkbench initialSlug={tool.slug} />}
       </section>
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">

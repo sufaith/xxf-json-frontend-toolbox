@@ -187,6 +187,7 @@ export function HlsExportWorkbench({ tsOnly = false }: { tsOnly?: boolean }) {
         </div>
       </div>
       <p className="video-converter__note">Use recordings you own or have permission to save. Up to 128 MiB and 300 continuous MPEG-TS segments. Use H.264 with optional AAC. No live or encrypted streams. {!tsOnly && "URL mode requests files directly from one HTTPS origin with CORS and no redirects."} FFmpeg loads from jsDelivr on conversion.</p>
+      <p>After saving your MP4, you can <Link className="video-demo-link" href="/tools/mp4-to-mp3/">extract its audio as MP3</Link>, <Link className="video-demo-link" href="/tools/video-compressor/">reduce its file size</Link> or <Link className="video-demo-link" href="/tools/video-to-gif/">make a short GIF</Link>.</p>
       <p>{tsOnly ? <Link className="video-demo-link" href="/tools/m3u8-to-mp4/">Have a playlist? Convert M3U8 to MP4</Link> : <Link className="video-demo-link" href="/tools/ts-to-mp4/">Reorder and merge TS files</Link>} · <Link className="video-demo-link" href="/tools/m3u8-player/">Play live HLS</Link> · <Link className="video-demo-link" href="/tools/video-to-m3u8/">Convert MP4 to M3U8</Link></p>
     </section>
   );

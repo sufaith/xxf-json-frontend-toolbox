@@ -14,7 +14,10 @@ export type ToolVerification = {
   boundary: string;
 };
 
+import { videoVerification } from "./video-editorial.ts";
+
 export const toolVerification: Record<string, ToolVerification> = {
+  ...videoVerification,
   "m3u8-to-mp4": exportVerification,
   "ts-to-mp4": tsVerification,
   "codex-reset-tracker": resetVerification,

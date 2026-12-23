@@ -304,6 +304,7 @@ export function VideoToM3u8Workbench() {
           {downloading && <button type="button" className="ghost-button" onClick={() => downloadRef.current?.abort()}>Cancel download</button>}
           <button type="button" className="ghost-button" onClick={clearWorkspace} disabled={isConverting}>Clear</button>
           <span>Runs locally · nothing is uploaded · under 500 MiB</span>
+          <Link className="video-demo-link" href="/tools/mov-to-mp4/">Need a single MP4 from a MOV?</Link>
           <a href="/samples/hls/xxf-test.mp4" className="video-demo-link" download>Download 13s sample MP4</a>
         </div>
       </form>

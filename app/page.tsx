@@ -9,7 +9,7 @@ import { tools } from "@/lib/tools";
 export const metadata: Metadata = {
   title: "Free Online JSON, Image & Video Tools",
   description:
-    `Use ${tools.length} free online tools to format and compare JSON, convert data, compress images, make photo collages and work with HLS video. No account required.`,
+    `Use ${tools.length} free online tools to format and compare JSON, convert data, compress images and videos, convert MP4 to MP3 or GIF and play HLS. No account required.`,
   twitter: { card: "summary_large_image", title: "Free Online JSON, Image & Video Tools — XXF Tools", description: `Explore ${tools.length} free tools for JSON, images, encoding and HLS video.`, images: ["/og.jpg"] },
   alternates: { canonical: "/" },
   openGraph: {
@@ -43,6 +43,38 @@ const homeFaqs = [
 ];
 
 const taskRoutes = [
+  {
+    title: "Extract audio from MP4",
+    text: "Choose a start point, trim an excerpt and compare MP3 bitrates.",
+    guide: "extract-audio-from-mp4",
+    tool: "mp4-to-mp3",
+    guideLabel: "How to trim audio and choose a bitrate",
+    label: "Convert MP4 to MP3",
+  },
+  {
+    title: "Make a GIF from a video",
+    text: "Trim a short MP4 or MOV and check the loop before sharing it.",
+    guide: "make-a-gif-from-video",
+    tool: "video-to-gif",
+    guideLabel: "How to make a smaller looping GIF",
+    label: "Convert video to GIF",
+  },
+  {
+    title: "Compress video for sharing",
+    text: "Compare the original file against a smaller MP4 or an estimated MB target.",
+    guide: "reduce-video-file-size",
+    tool: "video-compressor",
+    guideLabel: "How to fit a video under an upload limit",
+    label: "Open Video Compressor",
+  },
+  {
+    title: "Convert MOV to MP4",
+    text: "Choose a fast copy or make an H.264 MP4 for wider playback.",
+    guide: "convert-iphone-mov-to-mp4",
+    tool: "mov-to-mp4",
+    guideLabel: "How to share iPhone MOV files on Windows",
+    label: "Open MOV to MP4 Converter",
+  },
   {
     title: "Convert TS to MP4",
     text: "Join consecutive TS segments, spot numbering gaps and preview the result.",

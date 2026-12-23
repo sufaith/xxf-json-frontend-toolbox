@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-23",
+    title: "Extract audio, make GIFs and convert local videos",
+    summary: "Use a five-second test clip or a local video in four new browser tools.",
+    changes: [
+      "Trim the first audio track to MP3 or turn a short scene into a looping GIF",
+      "Compress an MP4 against a size estimate and compare the result",
+      "Convert QuickTime MOV files with fast copy or H.264 encoding",
+    ],
+  },
+  {
+    date: "2026-12-23",
     title: "Save recorded HLS as MP4",
     summary: "Choose a rendition from an HLS master playlist or combine local MPEG-TS segments.",
     changes: [
