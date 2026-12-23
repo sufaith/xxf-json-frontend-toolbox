@@ -1,4 +1,5 @@
 import { imageTools } from "./image-tools.ts";
+import { pdfAndFormatTools } from "./pdf-and-format-tools.ts";
 import { audioTools } from "./audio-tools.ts";
 import { clipTools } from "./clip-tools.ts";
 import { videoTools } from "./video-tools.ts";
@@ -46,6 +47,7 @@ export const tools: ToolDefinition[] = [
   resetTool,
   exportTool,
   tsTool,
+  ...pdfAndFormatTools,
   ...imageTools,
   ...audioTools,
   ...clipTools,

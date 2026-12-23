@@ -44,3 +44,4 @@ next-env.d.ts
 
 # FFmpeg module worker copied from the locked package at build time
 /public/workers/ffmpeg/*.js
+/public/workers/pdfjs/*.mjs

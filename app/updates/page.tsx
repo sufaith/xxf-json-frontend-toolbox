@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-23",
+    title: "PDF toolkit and HEIC / SVG / AVIF / Cropper tools",
+    summary: "Eight browser-local tools covering PDF merging, splitting, rendering, compression and modern image formats.",
+    changes: [
+      "Merge PDFs, extract custom page ranges, render PDF pages at 72–216 DPI and compress scanned PDFs locally",
+      "Convert iPhone HEIC, vector SVG (files or pasted code) and AVIF images to universal JPG or PNG",
+      "Crop, rotate 90° and flip PNG, JPG and WebP images with social aspect ratio presets",
+    ],
+  },
+  {
+    date: "2026-12-23",
     title: "JPG to PDF, image resizing and PNG / WebP converters",
     summary: "Five browser-local image and PDF tools with matte background controls and batch ZIP export.",
     changes: [

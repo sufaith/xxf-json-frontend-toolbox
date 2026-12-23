@@ -30,6 +30,22 @@ XXF Tools is a free, browser-based JSON, frontend, image, audio and video toolbo
 - JWT Decoder: https://xxf.app/tools/jwt-decoder/
 - QR Code Decoder: https://xxf.app/tools/qr-code-decoder/
 - Image Compressor: https://xxf.app/tools/image-compressor/
+- Merge PDF: https://xxf.app/tools/merge-pdf/
+- Split PDF: https://xxf.app/tools/split-pdf/
+- PDF to JPG Converter: https://xxf.app/tools/pdf-to-jpg/
+- Compress PDF: https://xxf.app/tools/compress-pdf/
+- HEIC to JPG Converter: https://xxf.app/tools/heic-to-jpg/
+- SVG to PNG Converter: https://xxf.app/tools/svg-to-png/
+- AVIF to JPG Converter: https://xxf.app/tools/avif-to-jpg/
+- Image Cropper: https://xxf.app/tools/image-cropper/
+- Merge PDF files privately: https://xxf.app/guides/merge-pdf-files-without-uploading/
+- Split PDF pages and extract ranges: https://xxf.app/guides/split-pdf-pages-and-extract-ranges/
+- Convert PDF pages to JPG resolution guide: https://xxf.app/guides/convert-pdf-pages-to-jpg-resolution/
+- Compress PDF without losing readability: https://xxf.app/guides/compress-pdf-without-losing-readability/
+- Convert iPhone HEIC to JPG privately: https://xxf.app/guides/convert-iphone-heic-to-jpg-privately/
+- Convert SVG to Retina PNG: https://xxf.app/guides/convert-svg-to-png-retina-resolution/
+- Convert AVIF to JPG for compatibility: https://xxf.app/guides/convert-avif-to-jpg-for-compatibility/
+- Crop images for social and web ratios: https://xxf.app/guides/crop-images-for-social-and-web-ratios/
 - JPG to PDF Converter: https://xxf.app/tools/jpg-to-pdf/
 - Combine JPG and PNG images into one PDF: https://xxf.app/guides/convert-jpg-and-png-to-pdf/
 - Image Resizer: https://xxf.app/tools/image-resizer/

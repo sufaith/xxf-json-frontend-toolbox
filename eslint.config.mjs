@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "public/samples/hls/**",
     "public/workers/ffmpeg/**",
+    "public/workers/pdfjs/**",
     "build/**",
     "next-env.d.ts",
   ]),
