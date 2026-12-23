@@ -10,7 +10,7 @@ XXF Tools is a free, browser-based JSON, frontend, image, audio and video toolbo
 - Link-accessible /n/ note spaces are a separate feature whose text is transmitted and stored for sharing.
 - Link-accessible /c/ chat rooms store messages and device profiles in D1 and shared image or video files in Cloudflare R2.
 - No account or payment is required.
-- The site includes dedicated pages for 58 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
+- The site includes dedicated pages for 68 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
 
 ## Primary sections
 
@@ -30,6 +30,16 @@ XXF Tools is a free, browser-based JSON, frontend, image, audio and video toolbo
 - JWT Decoder: https://xxf.app/tools/jwt-decoder/
 - QR Code Decoder: https://xxf.app/tools/qr-code-decoder/
 - Image Compressor: https://xxf.app/tools/image-compressor/
+- JPG to PDF Converter: https://xxf.app/tools/jpg-to-pdf/
+- Combine JPG and PNG images into one PDF: https://xxf.app/guides/convert-jpg-and-png-to-pdf/
+- Image Resizer: https://xxf.app/tools/image-resizer/
+- Resize images without distortion: https://xxf.app/guides/resize-images-without-distortion/
+- PNG to JPG Converter: https://xxf.app/tools/png-to-jpg/
+- Convert PNG to JPG without black backgrounds: https://xxf.app/guides/convert-png-to-jpg-transparent-background/
+- WebP to JPG Converter: https://xxf.app/tools/webp-to-jpg/
+- Convert WebP images to JPG: https://xxf.app/guides/convert-webp-to-jpg-for-compatibility/
+- WebP to PNG Converter: https://xxf.app/tools/webp-to-png/
+- Convert WebP to PNG keeping transparency: https://xxf.app/guides/convert-webp-to-png-keep-transparency/
 - M3U8 Video Player: https://xxf.app/tools/m3u8-player/
 - Transcribe a video: https://xxf.app/tools/video-to-text/
 - Turn MP4 speech into timestamped notes: https://xxf.app/guides/transcribe-video-to-text-with-timestamps/

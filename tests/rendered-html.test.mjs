@@ -16,8 +16,8 @@ function exportedHtmlPath(pathname) {
 test("home page keeps the tool directory and adds useful editorial content below it", async () => {
   const source = await html("index.html");
   assert.match(source, /<h1>Useful browser tools, with the edges explained\.<\/h1>/i);
-  assert.match(source, /<dt>63<\/dt><dd>working tools<\/dd>/i);
-  assert.match(source, /<dt>48<\/dt><dd>original guides<\/dd>/i);
+  assert.match(source, /<dt>68<\/dt><dd>working tools<\/dd>/i);
+  assert.match(source, /<dt>53<\/dt><dd>original guides<\/dd>/i);
   assert.match(source, /<dt>28<\/dt><dd>verified outputs<\/dd>/i);
   assert.match(source, /aria-label="Tool categories"/i);
   assert.match(source, /class="category-tabs"/i);
@@ -63,10 +63,10 @@ test("home page keeps the tool directory and adds useful editorial content below
   assert.doesNotMatch(source, /codex-preview|react-loading-skeleton|Starter Project/);
 });
 
-test("all 63 tool pages are statically rendered with unique SEO signals", async () => {
+test("all 68 tool pages are statically rendered with unique SEO signals", async () => {
   const directory = new URL("tools/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 63);
+  assert.equal(slugs.length, 68);
   const titles = new Set();
   const descriptions = new Set();
   for (const slug of slugs) {
@@ -102,7 +102,7 @@ test("all 63 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="worked-example"/);
     assert.match(source, /Worked example/);
     assert.match(source, /What to notice/);
-    assert.match(source, ["video-to-text", "audio-to-text", "m4a-to-mp3", "flac-to-mp3", "mp3-compressor", "mp3-to-wav", "wav-to-mp3", "audio-joiner", "remove-audio-from-video", "video-to-subtitles", "gif-to-mp4", "video-cutter", "mp3-cutter", "webm-to-mp4", "merge-videos", "mp4-to-mp3", "video-to-gif", "video-compressor", "mov-to-mp4", "ts-to-mp4", "m3u8-to-mp4"].includes(slug) ? /Reviewed December 23, 2026/ : ["image-to-base64", "uuid-validator", "json-validator", "uuid-generator", "url-encoder-decoder", "utf-8-decoder", "properties-to-yaml", "jwt-decoder", "video-to-m3u8"].includes(slug) ? /Reviewed December 22, 2026/ : slug === "m3u8-player" ? /Reviewed December 20, 2026/ : slug === "codex-reset-tracker" ? /Reviewed December 17, 2026/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Reviewed December 21, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
+    assert.match(source, ["jpg-to-pdf", "image-resizer", "png-to-jpg", "webp-to-jpg", "webp-to-png", "video-to-text", "audio-to-text", "m4a-to-mp3", "flac-to-mp3", "mp3-compressor", "mp3-to-wav", "wav-to-mp3", "audio-joiner", "remove-audio-from-video", "video-to-subtitles", "gif-to-mp4", "video-cutter", "mp3-cutter", "webm-to-mp4", "merge-videos", "mp4-to-mp3", "video-to-gif", "video-compressor", "mov-to-mp4", "ts-to-mp4", "m3u8-to-mp4"].includes(slug) ? /Reviewed December 23, 2026/ : ["image-to-base64", "uuid-validator", "json-validator", "uuid-generator", "url-encoder-decoder", "utf-8-decoder", "properties-to-yaml", "jwt-decoder", "video-to-m3u8"].includes(slug) ? /Reviewed December 22, 2026/ : slug === "m3u8-player" ? /Reviewed December 20, 2026/ : slug === "codex-reset-tracker" ? /Reviewed December 17, 2026/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Reviewed December 21, 2026/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Reviewed December 14, 2026/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Reviewed December 13, 2026/ : /Reviewed October 6, 2026/);
     assert.match(source, /How XXF reviews tool guidance/);
     assert.match(source, /When this tool helps/);
     assert.match(source, /Accuracy and safety notes/);
@@ -112,7 +112,7 @@ test("all 63 tool pages are statically rendered with unique SEO signals", async 
     assert.match(source, /class="verification-card"/);
     assert.match(source, /Verification record/);
     assert.match(source, /Known boundary/);
-    assert.match(source, ["video-to-text", "audio-to-text", "m4a-to-mp3", "flac-to-mp3", "mp3-compressor", "mp3-to-wav", "wav-to-mp3", "audio-joiner", "remove-audio-from-video", "video-to-subtitles", "gif-to-mp4", "video-cutter", "mp3-cutter", "webm-to-mp4", "merge-videos", "mp4-to-mp3", "video-to-gif", "video-compressor", "mov-to-mp4", "ts-to-mp4", "m3u8-to-mp4"].includes(slug) ? /Checked 2026-12-23/ : ["image-to-base64", "uuid-validator", "json-validator", "uuid-generator", "url-encoder-decoder", "utf-8-decoder", "properties-to-yaml", "jwt-decoder", "video-to-m3u8"].includes(slug) ? /Checked 2026-12-22/ : slug === "m3u8-player" ? /Checked 2026-12-20/ : slug === "codex-reset-tracker" ? /Checked 2026-12-17/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Checked 2026-12-21/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
+    assert.match(source, ["jpg-to-pdf", "image-resizer", "png-to-jpg", "webp-to-jpg", "webp-to-png", "video-to-text", "audio-to-text", "m4a-to-mp3", "flac-to-mp3", "mp3-compressor", "mp3-to-wav", "wav-to-mp3", "audio-joiner", "remove-audio-from-video", "video-to-subtitles", "gif-to-mp4", "video-cutter", "mp3-cutter", "webm-to-mp4", "merge-videos", "mp4-to-mp3", "video-to-gif", "video-compressor", "mov-to-mp4", "ts-to-mp4", "m3u8-to-mp4"].includes(slug) ? /Checked 2026-12-23/ : ["image-to-base64", "uuid-validator", "json-validator", "uuid-generator", "url-encoder-decoder", "utf-8-decoder", "properties-to-yaml", "jwt-decoder", "video-to-m3u8"].includes(slug) ? /Checked 2026-12-22/ : slug === "m3u8-player" ? /Checked 2026-12-20/ : slug === "codex-reset-tracker" ? /Checked 2026-12-17/ : ["redirect-checker", "json-formatter", "qr-code-decoder"].includes(slug) ? /Checked 2026-12-21/ : ["json-to-xml", "json-key-sorter", "json-to-csv", "json-minifier", "image-compressor", "photo-collage-maker", "json-diff", "json-escape-unescape", "qr-code-generator", "duplicate-line-remover", "regex-tester", "word-counter"].includes(slug) ? /Checked 2026-12-14/ : ["qr-code-decoder", "url-encoder-decoder", "html-entities", "json-validator", "csv-to-json", "url-parser", "sha256-hash", "uuid-generator", "base64-encoder-decoder", "json-to-typescript", "yaml-to-json", "json-to-yaml", "json-to-markdown-table", "json-to-json-schema"].includes(slug) ? /Checked 2026-12-13/ : /Checked 2026-10-06/);
     assert.match(source, /href="\/authors\/sufaith\/">Sufaith<\/a>/);
     assert.match(source, /class="editorial-guides"/);
     assert.match(source, /class="tool-breadcrumbs"/);
@@ -204,6 +204,10 @@ test("all 63 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /Android/);
       assert.match(source, /redirect-checker__empty/);
       assert.doesNotMatch(source, /editor-panel__head-tools|URL Parser workspace/);
+    } else if (["jpg-to-pdf", "image-resizer", "png-to-jpg", "webp-to-jpg", "webp-to-png"].includes(slug)) {
+      assert.match(source, /Try sample/);
+      assert.match(source, /Nothing is uploaded/);
+      assert.match(source, /Drop images here/);
     } else if (["video-to-text", "audio-to-text", "m4a-to-mp3", "flac-to-mp3", "mp3-compressor", "mp3-to-wav", "wav-to-mp3", "audio-joiner", "remove-audio-from-video", "video-to-subtitles"].includes(slug)) {
       assert.match(source, /Try (two |speech )?sample/);
       assert.match(source, /Files stay in your browser/);
@@ -253,8 +257,8 @@ test("all 63 tool pages are statically rendered with unique SEO signals", async 
       assert.match(source, /fold-icon--collapse/);
     }
   }
-  assert.equal(titles.size, 63);
-  assert.equal(descriptions.size, 63);
+  assert.equal(titles.size, 68);
+  assert.equal(descriptions.size, 68);
 });
 
 test("HLS sample links work without scripts and copy buttons wait for hydration", async () => {
@@ -269,7 +273,7 @@ test("HLS sample links work without scripts and copy buttons wait for hydration"
 test("all editorial guides include primary references and relevant tools", async () => {
   const directory = new URL("guides/", out);
   const slugs = (await readdir(directory, { withFileTypes: true })).filter((item) => item.isDirectory()).map((item) => item.name);
-  assert.equal(slugs.length, 48);
+  assert.equal(slugs.length, 53);
   for (const slug of slugs) {
     const source = await html(`guides/${slug}/index.html`);
     assert.match(source, /TechArticle/);
@@ -284,9 +288,9 @@ test("all editorial guides include primary references and relevant tools", async
     assert.match(source, /class="article-code"/);
     const fresh = ['convert-mp4-to-m3u8-and-host-hls', 'combine-photos-side-by-side', 'read-qr-code-from-screenshot'];
     const newConverterGuide = ["check-uuid-version-and-timestamp", "convert-images-to-base64-data-urls", "decode-utf-8-hex-to-text", "convert-application-properties-to-yaml"].includes(slug);
-    const updated = ["transcribe-video-to-text-with-timestamps", "transcribe-audio-to-text", "convert-iphone-voice-memos-to-mp3", "convert-flac-to-mp3-320kbps", "compress-mp3-to-fit-size-limit", "convert-mp3-to-wav-for-editing", "convert-wav-to-mp3-bitrate", "join-audio-files-in-order", "mute-video-without-reencoding", "generate-srt-subtitles-from-video", "convert-gif-to-looping-mp4", "trim-video-by-time", "cut-mp3-with-fades", "convert-webm-recording-to-mp4", "merge-videos-different-sizes", "extract-audio-from-mp4", "make-a-gif-from-video", "reduce-video-file-size", "convert-iphone-mov-to-mp4", "merge-ts-files-to-mp4", "convert-m3u8-to-mp4"].includes(slug) ? "2026-12-23" : newConverterGuide || ["how-to-format-and-validate-json", "frontend-encoding-cheat-sheet"].includes(slug) ? "2026-12-22" : ["diagnose-http-redirect-chains", "read-qr-code-from-screenshot"].includes(slug) ? "2026-12-21" : ["url-to-m3u8", "understand-m3u8-hls-playback", "debug-jwt-tokens-safely", "convert-mp4-to-m3u8-and-host-hls"].includes(slug) ? "2026-12-20" : ["hls-test-streams","diagnose-http-redirect-chains"].includes(slug) ? "2026-12-16" : ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text','test-javascript-regex-and-read-capture-groups','count-words-unicode-characters-and-utf8-bytes'].includes(slug) ? '2026-12-14' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
+    const updated = ["convert-jpg-and-png-to-pdf", "resize-images-without-distortion", "convert-png-to-jpg-transparent-background", "convert-webp-to-jpg-for-compatibility", "convert-webp-to-png-keep-transparency", "transcribe-video-to-text-with-timestamps", "transcribe-audio-to-text", "convert-iphone-voice-memos-to-mp3", "convert-flac-to-mp3-320kbps", "compress-mp3-to-fit-size-limit", "convert-mp3-to-wav-for-editing", "convert-wav-to-mp3-bitrate", "join-audio-files-in-order", "mute-video-without-reencoding", "generate-srt-subtitles-from-video", "convert-gif-to-looping-mp4", "trim-video-by-time", "cut-mp3-with-fades", "convert-webm-recording-to-mp4", "merge-videos-different-sizes", "extract-audio-from-mp4", "make-a-gif-from-video", "reduce-video-file-size", "convert-iphone-mov-to-mp4", "merge-ts-files-to-mp4", "convert-m3u8-to-mp4"].includes(slug) ? "2026-12-23" : newConverterGuide || ["how-to-format-and-validate-json", "frontend-encoding-cheat-sheet"].includes(slug) ? "2026-12-22" : ["diagnose-http-redirect-chains", "read-qr-code-from-screenshot"].includes(slug) ? "2026-12-21" : ["url-to-m3u8", "understand-m3u8-hls-playback", "debug-jwt-tokens-safely", "convert-mp4-to-m3u8-and-host-hls"].includes(slug) ? "2026-12-20" : ["hls-test-streams","diagnose-http-redirect-chains"].includes(slug) ? "2026-12-16" : ['compare-json-and-handle-escaped-strings','create-qr-code-and-test-scan','remove-duplicate-lines-and-sort-text','test-javascript-regex-and-read-capture-groups','count-words-unicode-characters-and-utf8-bytes'].includes(slug) ? '2026-12-14' : [...fresh, 'how-to-format-and-validate-json', 'convert-json-and-csv-safely', 'json-to-typescript-workflow', 'understand-m3u8-hls-playback', 'prepare-images-for-the-web', 'frontend-encoding-cheat-sheet'].includes(slug) ? '2026-12-12' : '2026-12-11';
     assert.match(source, new RegExp(`Updated (?:<!-- -->)?${updated}`));
-    assert.ok(source.includes(`"datePublished":"${["transcribe-video-to-text-with-timestamps", "transcribe-audio-to-text", "convert-iphone-voice-memos-to-mp3", "convert-flac-to-mp3-320kbps", "compress-mp3-to-fit-size-limit", "convert-mp3-to-wav-for-editing", "convert-wav-to-mp3-bitrate", "join-audio-files-in-order", "mute-video-without-reencoding", "generate-srt-subtitles-from-video", "convert-gif-to-looping-mp4", "trim-video-by-time", "cut-mp3-with-fades", "convert-webm-recording-to-mp4", "merge-videos-different-sizes", "extract-audio-from-mp4", "make-a-gif-from-video", "reduce-video-file-size", "convert-iphone-mov-to-mp4", "merge-ts-files-to-mp4", "convert-m3u8-to-mp4"].includes(slug) ? "2026-12-23" : newConverterGuide ? "2026-12-22" : slug === "url-to-m3u8" ? "2026-12-20" : slug === "hls-test-streams" ? "2026-12-16" : ["compare-json-and-handle-escaped-strings","create-qr-code-and-test-scan","remove-duplicate-lines-and-sort-text","test-javascript-regex-and-read-capture-groups","count-words-unicode-characters-and-utf8-bytes"].includes(slug) ? "2026-12-14" : fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
+    assert.ok(source.includes(`"datePublished":"${["convert-jpg-and-png-to-pdf", "resize-images-without-distortion", "convert-png-to-jpg-transparent-background", "convert-webp-to-jpg-for-compatibility", "convert-webp-to-png-keep-transparency", "transcribe-video-to-text-with-timestamps", "transcribe-audio-to-text", "convert-iphone-voice-memos-to-mp3", "convert-flac-to-mp3-320kbps", "compress-mp3-to-fit-size-limit", "convert-mp3-to-wav-for-editing", "convert-wav-to-mp3-bitrate", "join-audio-files-in-order", "mute-video-without-reencoding", "generate-srt-subtitles-from-video", "convert-gif-to-looping-mp4", "trim-video-by-time", "cut-mp3-with-fades", "convert-webm-recording-to-mp4", "merge-videos-different-sizes", "extract-audio-from-mp4", "make-a-gif-from-video", "reduce-video-file-size", "convert-iphone-mov-to-mp4", "merge-ts-files-to-mp4", "convert-m3u8-to-mp4"].includes(slug) ? "2026-12-23" : newConverterGuide ? "2026-12-22" : slug === "url-to-m3u8" ? "2026-12-20" : slug === "hls-test-streams" ? "2026-12-16" : ["compare-json-and-handle-escaped-strings","create-qr-code-and-test-scan","remove-duplicate-lines-and-sort-text","test-javascript-regex-and-read-capture-groups","count-words-unicode-characters-and-utf8-bytes"].includes(slug) ? "2026-12-14" : fresh.includes(slug) ? "2026-12-12" : "2026-09-01"}"`));
     assert.match(source, new RegExp(`"dateModified":"${updated}"`));
     assert.match(source, /href="\/tools\//);
     assert.match(source, /href="\/guides\/">Guides<\/a>/);
@@ -305,7 +309,7 @@ test("guide hub exposes every article by topic", async () => {
   assert.match(source, /Primary references included/);
   assert.match(source, /Editorial method/);
   assert.match(source, /Read the full review standards/);
-  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 48);
+  assert.equal((source.match(/class="guide-index-card"/g) ?? []).length, 53);
   assert.match(source, /https:\/\/xxf\.app\/guides\//);
 });
 
@@ -317,7 +321,7 @@ test("crawler and app files expose the complete canonical surface", async () => 
     readFile(new URL("llms.txt", out), "utf8"),
     readFile(new URL("ads.txt", out), "utf8"),
   ]);
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 121);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 131);
   assert.doesNotMatch(sitemap, /https:\/\/xxf\.app\/animal\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/site-map\//);
   assert.match(sitemap, /https:\/\/xxf\.app\/contact\//);
@@ -504,7 +508,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
   const canonicals = new Set();
   const adScript = /<script async(?:="")? src="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-5078282844971985" crossorigin="anonymous"><\/script>/i;
 
-  assert.equal(paths.length, 121);
+  assert.equal(paths.length, 131);
   for (const pathname of paths) {
     const source = await html(exportedHtmlPath(pathname));
     const title = source.match(/<title>(.*?)<\/title>/i)?.[1];
@@ -520,7 +524,7 @@ test("every indexable page has unique metadata and an intentional ad decision", 
     titles.add(title);
     descriptions.add(description);
     canonicals.add(canonical);
-    if (["/site-map/", "/about/", "/authors/sufaith/", "/updates/", "/contact/", "/privacy/", "/terms/", "/editorial-policy/", "/guides/", "/tools/codex-reset-tracker/", "/tools/image-to-base64/", "/tools/qr-code-decoder/", "/tools/qr-code-generator/", "/tools/image-compressor/", "/tools/photo-collage-maker/", "/tools/m3u8-player/", "/tools/video-to-text/", "/tools/audio-to-text/", "/tools/m4a-to-mp3/", "/tools/flac-to-mp3/", "/tools/mp3-compressor/", "/tools/mp3-to-wav/", "/tools/wav-to-mp3/", "/tools/audio-joiner/", "/tools/remove-audio-from-video/", "/tools/video-to-subtitles/", "/tools/gif-to-mp4/", "/tools/video-cutter/", "/tools/mp3-cutter/", "/tools/webm-to-mp4/", "/tools/merge-videos/", "/tools/mp4-to-mp3/", "/tools/video-to-gif/", "/tools/video-compressor/", "/tools/mov-to-mp4/", "/tools/ts-to-mp4/", "/tools/m3u8-to-mp4/", "/tools/video-to-m3u8/"].includes(pathname)) assert.doesNotMatch(source, adScript);
+    if (["/site-map/", "/about/", "/authors/sufaith/", "/updates/", "/contact/", "/privacy/", "/terms/", "/editorial-policy/", "/guides/", "/tools/codex-reset-tracker/", "/tools/image-to-base64/", "/tools/qr-code-decoder/", "/tools/qr-code-generator/", "/tools/image-compressor/", "/tools/photo-collage-maker/", "/tools/jpg-to-pdf/", "/tools/image-resizer/", "/tools/png-to-jpg/", "/tools/webp-to-jpg/", "/tools/webp-to-png/", "/tools/m3u8-player/", "/tools/video-to-text/", "/tools/audio-to-text/", "/tools/m4a-to-mp3/", "/tools/flac-to-mp3/", "/tools/mp3-compressor/", "/tools/mp3-to-wav/", "/tools/wav-to-mp3/", "/tools/audio-joiner/", "/tools/remove-audio-from-video/", "/tools/video-to-subtitles/", "/tools/gif-to-mp4/", "/tools/video-cutter/", "/tools/mp3-cutter/", "/tools/webm-to-mp4/", "/tools/merge-videos/", "/tools/mp4-to-mp3/", "/tools/video-to-gif/", "/tools/video-compressor/", "/tools/mov-to-mp4/", "/tools/ts-to-mp4/", "/tools/m3u8-to-mp4/", "/tools/video-to-m3u8/"].includes(pathname)) assert.doesNotMatch(source, adScript);
     else assert.match(source, adScript, `${pathname} includes the site script`);
   }
 });

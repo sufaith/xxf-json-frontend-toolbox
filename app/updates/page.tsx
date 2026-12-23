@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-23",
+    title: "JPG to PDF, image resizing and PNG / WebP converters",
+    summary: "Five browser-local image and PDF tools with matte background controls and batch ZIP export.",
+    changes: [
+      "Combine up to 30 JPG, PNG or WebP images into a single A4, US Letter or fit-to-image PDF",
+      "Resize images by exact pixels, presets or percentage with aspect-ratio lock and no-upscale protection",
+      "Convert PNG to JPG, WebP to JPG and transparent WebP to lossless PNG locally",
+    ],
+  },
+  {
+    date: "2026-12-23",
     title: "Audio and video transcripts, MP3 conversion and compression",
     summary: "Five local tools for voice notes, music libraries and spoken video.",
     changes: [

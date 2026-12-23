@@ -17,6 +17,8 @@ import { TextCounterWorkbench } from "@/components/TextCounterWorkbench";
 import { RedirectCheckerWorkbench } from "@/components/RedirectCheckerWorkbench";
 import { ToolWorkbench } from "@/components/ToolWorkbench";
 import { UrlParserWorkbench } from "@/components/UrlParserWorkbench";
+import { ImageTransformWorkbench } from "@/components/ImageTransformWorkbench";
+import { imageToolModes, imageToolSpecs } from "@/lib/image-jobs";
 import { transcriptModes } from "@/lib/transcript";
 import { TranscriptWorkbench } from "@/components/TranscriptWorkbench";
 import { SubtitleWorkbench } from "@/components/SubtitleWorkbench";
@@ -36,7 +38,7 @@ import { getRelatedTools, toolMap, tools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const mediaWorkbenchSlugs = new Set(["video-to-subtitles", ...transcriptModes, ...soundModes, ...clipModes, ...videoModes, "ts-to-mp4", "m3u8-to-mp4", "image-to-base64", "qr-code-decoder", "qr-code-generator", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
+const mediaWorkbenchSlugs = new Set([...imageToolModes, "video-to-subtitles", ...transcriptModes, ...soundModes, ...clipModes, ...videoModes, "ts-to-mp4", "m3u8-to-mp4", "image-to-base64", "qr-code-decoder", "qr-code-generator", "image-compressor", "photo-collage-maker", "m3u8-player", "video-to-m3u8"]);
 
 export const dynamicParams = false;
 
@@ -102,10 +104,11 @@ export default async function ToolPage({ params }: Props) {
   const fileMode = videoModes.find(mode => mode === tool.slug);
   const clipMode = clipModes.find(m => m === tool.slug);
   const soundMode = soundModes.find(m => m === tool.slug);
+  const imageTransformMode = imageToolModes.find((m) => m === tool.slug);
   const transcript = transcriptModes.find(m=>m===tool.slug);
   const subtitles = tool.slug === "video-to-subtitles";
   const isVideoTool = !!transcript || subtitles || !!soundMode || !!clipMode || !!fileMode || isExport || isVideoPlayer || isVideoConverter;
-  const isImageTool = isPhotoCollage || isImageCompressor || isQrDecoder || isQrGenerator;
+  const isImageTool = !!imageTransformMode || isPhotoCollage || isImageCompressor || isQrDecoder || isQrGenerator;
   const canonical = `https://xxf.app/tools/${tool.slug}/`;
   const organizationId = "https://xxf.app/#organization";
   const applicationId = `${canonical}#application`;
@@ -169,6 +172,7 @@ export default async function ToolPage({ params }: Props) {
           ? ["URL component breakdown", "Query parameter inspection", "Nested URL expansion", "Copy parameter values"]
           : isRedirectChecker
           ? ["Redirect chain tracing", "Desktop and mobile user agents", "HTTP status inspection", "Expected URL comparison", "Copy redirect chain"]
+            : imageTransformMode ? imageToolSpecs[imageTransformMode].features
             : transcript ? ["On-device speech recognition","Replay and edit sections","Text export with optional timestamps"]
             : subtitles ? ["Local speech recognition", "Manual caption editing", "SRT, WebVTT and TXT export"]
             : soundMode ? soundSpecs[soundMode].features
@@ -230,7 +234,8 @@ export default async function ToolPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className={isResetTracker ? undefined : (isQrDecoder || isQrGenerator) ? "utility-tool-page" : isImageTool ? (isPhotoCollage ? "photo-tool-page" : "image-compressor-page") : (isUrlParser || isRedirectChecker || tool.kind === "local-converter" || tool.kind === "image-base64") ? "utility-tool-page" : isVideoTool ? "video-tool-page" : "tool-page-workbench shell"}>
-        {transcript ? <TranscriptWorkbench key={tool.slug} mode={transcript} name={tool.name} description={tool.description} action={tool.action}/> :
+        {imageTransformMode ? <ImageTransformWorkbench key={tool.slug} mode={imageTransformMode} name={tool.name} /> :
+          transcript ? <TranscriptWorkbench key={tool.slug} mode={transcript} name={tool.name} description={tool.description} action={tool.action}/> :
           subtitles ? <SubtitleWorkbench name={tool.name} description={tool.description}/> :
           soundMode || clipMode ? <ClipWorkbench key={tool.slug} mode={(soundMode ?? clipMode)!} name={tool.name} description={tool.description} action={tool.action} /> :
           fileMode ? <VideoFileWorkbench mode={fileMode} name={tool.name} description={tool.description} action={tool.action} /> :

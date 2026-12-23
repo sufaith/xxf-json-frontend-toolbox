@@ -44,6 +44,46 @@ const homeFaqs = [
 
 const taskRoutes = [
   {
+    title: "Combine JPG and PNG into PDF",
+    text: "Reorder photos, pick A4, US Letter or fit-to-image pages and build one PDF locally.",
+    guide: "convert-jpg-and-png-to-pdf",
+    tool: "jpg-to-pdf",
+    guideLabel: "Choose PDF page size and margins for photos",
+    label: "Open JPG to PDF Converter",
+  },
+  {
+    title: "Resize an image cleanly",
+    text: "Scale JPG, PNG or WebP by pixels or percent while keeping aspect ratio locked.",
+    guide: "resize-images-without-distortion",
+    tool: "image-resizer",
+    guideLabel: "Resize images without stretching or upscaling",
+    label: "Open Image Resizer",
+  },
+  {
+    title: "Convert PNG to JPG",
+    text: "Fill transparent backgrounds with white or a custom color and compare byte savings.",
+    guide: "convert-png-to-jpg-transparent-background",
+    tool: "png-to-jpg",
+    guideLabel: "Avoid black backgrounds when converting PNG to JPG",
+    label: "Open PNG to JPG Converter",
+  },
+  {
+    title: "Convert WebP to JPG",
+    text: "Turn downloaded WebP images into standard JPGs for uploaders and office apps.",
+    guide: "convert-webp-to-jpg-for-compatibility",
+    tool: "webp-to-jpg",
+    guideLabel: "Convert WebP images for universal compatibility",
+    label: "Open WebP to JPG Converter",
+  },
+  {
+    title: "Convert WebP to PNG",
+    text: "Export lossless PNG files while preserving transparent edges and alpha channels.",
+    guide: "convert-webp-to-png-keep-transparency",
+    tool: "webp-to-png",
+    guideLabel: "Keep transparency when converting WebP to PNG",
+    label: "Open WebP to PNG Converter",
+  },
+  {
     title: "Transcribe a video",
     text: "Replay a spoken passage and export notes with optional timestamps.",
     guide: "transcribe-video-to-text-with-timestamps",
