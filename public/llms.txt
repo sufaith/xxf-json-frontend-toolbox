@@ -1,10 +1,10 @@
 # XXF Tools
 
-XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at https://xxf.app/.
+XXF Tools is a free, browser-based JSON, frontend, image, audio and video toolbox at https://xxf.app/.
 
 ## Core facts
 
-- Text, image and video conversions run locally in the visitor's browser.
+- Text, image, audio and video conversions run locally in the visitor's browser.
 - M3U8 playback is streamed directly by the visitor's browser from the supplied URL.
 - Converter input is not uploaded to XXF for conversion.
 - Link-accessible /n/ note spaces are a separate feature whose text is transmitted and stored for sharing.
@@ -31,6 +31,16 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - QR Code Decoder: https://xxf.app/tools/qr-code-decoder/
 - Image Compressor: https://xxf.app/tools/image-compressor/
 - M3U8 Video Player: https://xxf.app/tools/m3u8-player/
+- Transcribe a video: https://xxf.app/tools/video-to-text/
+- Turn MP4 speech into timestamped notes: https://xxf.app/guides/transcribe-video-to-text-with-timestamps/
+- Turn audio into text: https://xxf.app/tools/audio-to-text/
+- Transcribe a voice recording: https://xxf.app/guides/transcribe-audio-to-text/
+- Convert M4A to MP3: https://xxf.app/tools/m4a-to-mp3/
+- Convert an iPhone voice memo: https://xxf.app/guides/convert-iphone-voice-memos-to-mp3/
+- Convert FLAC to MP3: https://xxf.app/tools/flac-to-mp3/
+- Choose an MP3 bitrate for music: https://xxf.app/guides/convert-flac-to-mp3-320kbps/
+- Compress an MP3: https://xxf.app/tools/mp3-compressor/
+- Fit a recording under a size limit: https://xxf.app/guides/compress-mp3-to-fit-size-limit/
 - Convert MP3 to WAV: https://xxf.app/tools/mp3-to-wav/
 - Choose the right WAV settings: https://xxf.app/guides/convert-mp3-to-wav-for-editing/
 - Convert WAV to MP3: https://xxf.app/tools/wav-to-mp3/

@@ -1787,6 +1787,10 @@ button, select { cursor: pointer; }
 .caption-edit p[role=alert] { color: #973510; }
 .caption-edit fieldset { gap: 12px; }
 .caption-row { display: grid; gap: 10px; align-items: center; grid-template-columns: 40px 92px 92px minmax(0,1fr) auto; border-top: 1px solid var(--line); padding-top: 12px; }
+.caption-row.transcript-line { grid-template-columns: auto minmax(0,1fr); }
+@media (max-width: 600px) {
+  .caption-row.transcript-line { grid-template-columns: minmax(0,1fr); }
+}
 .caption-row label { font-size: 13px; font-weight: 600; }
 .caption-row input[type=number], .caption-row textarea { min-width: 0; width: 100%; padding: 10px; background: white; color: #192021; border: 1px solid #8f9d9d; font: 16px/1.4 system-ui; border-radius: 8px; }
 .caption-row div, .caption-downloads { display: flex; gap: 6px; flex-wrap: wrap; }

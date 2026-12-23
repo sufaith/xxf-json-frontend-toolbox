@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-23",
+    title: "Audio and video transcripts, MP3 conversion and compression",
+    summary: "Five local tools for voice notes, music libraries and spoken video.",
+    changes: [
+      "Transcribe sections of audio and video with optional timestamps and replay",
+      "Convert M4A and FLAC recordings into MP3 listening copies",
+      "Compare estimated and actual MP3 sizes before sharing",
+    ],
+  },
+  {
+    date: "2026-12-23",
     title: "Audio converters, video muting and timed captions",
     summary: "Convert MP3 and WAV, arrange recordings and prepare a video for silent playback.",
     changes: [

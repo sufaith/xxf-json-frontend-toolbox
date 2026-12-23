@@ -1,6 +1,25 @@
 import { scale } from "./video-jobs.ts";
 
+export function mediaInputFormat(name:string) {
+  const ext = name.split(".").pop()?.toLowerCase();
+  switch (ext) {
+    case "webm": return "matroska";
+    case "mp4": case "m4v": case "m4a": case "mov": return "mov";
+    case "mp3": case "flac": case "wav": return ext;
+    default: throw new Error("Unsupported media extension.");
+  }
+}
+
+export const compressionRates = [32,48,64,80,96,112,128,160,192,224,256];
+export function savings(before:number,after:number) {
+  if (after>=before) return "No size reduction. Try a lower bitrate or keep the original.";
+  return ((1-after/before)*100).toFixed(1)+"% smaller · "+(before-after).toLocaleString("en-US")+" bytes saved.";
+}
+
 export const soundSpecs = {
+  "m4a-to-mp3": {accepts:".m4a", sample:["xxf-tone.m4a"], output:"MP3", features:["M4A voice memo conversion","96 to 320 kbps MP3","Mono or stereo"]},
+  "flac-to-mp3": {accepts:".flac", sample:["xxf-tone.flac"], output:"MP3", features:["FLAC decoding","320 kbps MP3 option","Preview before saving"]},
+  "mp3-compressor": {accepts:".mp3", sample:["xxf-tone.mp3"], output:"MP3", features:["MP3 size estimate","32 to 256 kbps","Actual bytes saved"]},
   "mp3-to-wav": {accepts:".mp3", sample:["xxf-tone.mp3"], output:"WAV", features:["16-bit PCM WAV","Sample rate selection","Mono or stereo"]},
   "wav-to-mp3": {accepts:".wav", sample:["xxf-short.wav"], output:"MP3", features:["MP3 bitrate selection","Mono or stereo","Audio preview"]},
   "audio-joiner": {accepts:".mp3,.wav,.m4a", sample:["xxf-tone.mp3","xxf-short.wav"], output:"MP3", features:["Reorder recordings","Optional gaps","MP3 or WAV output"]},
@@ -35,10 +54,11 @@ export function soundArgs(mode:SoundMode,names:string[],o:Settings) {
   }
   if (mode==="audio-joiner" && (names.length<2 || names.length>6)) throw new Error("Add two to six audio files.");
   if (![0,0.5,1,2].includes(o.gap) || ![44100,48000,16000].includes(o.rate) || ![1,2].includes(o.channels)) throw new Error("Choose supported audio settings.");
+  if (mode==="mp3-compressor" && !compressionRates.includes(o.bitrate)) throw new Error("Choose a supported compression bitrate.");
   const wav = soundFormat(mode,o)==="WAV";
   const rate=wav ? o.rate : 44100;
   const layout=o.channels===1?"mono":"stereo";
-  names.forEach((name,i)=>args.push("-f",/\.wav$/i.test(name)?"wav":/\.mp3$/i.test(name)?"mp3":"mov","-i","source"+i));
+  names.forEach((name,i)=>args.push("-f",mediaInputFormat(name),"-i","source"+i));
   if (mode==="audio-joiner") {
     const graph=names.map((_,i)=>{
       const pad = i < names.length-1 && o.gap ? ",apad=pad_len="+Math.round(o.gap*rate) : "";

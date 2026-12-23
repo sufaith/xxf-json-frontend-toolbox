@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { clipDefaults, clipSpecs, range, validateClips, type ClipMode, type ClipOptions } from "@/lib/clip-jobs";
-import { soundDefaults, isSoundMode, soundSpecs, soundFormat, checkSounds, type SoundMode } from "@/lib/audio-jobs";
+import { savings, soundDefaults, isSoundMode, soundSpecs, soundFormat, checkSounds, type SoundMode } from "@/lib/audio-jobs";
 import { renderSounds } from "@/lib/render-sounds";
 import { SoundSettings } from "./SoundSettings";
 import { renderClips } from "@/lib/encode-clips";
@@ -19,7 +19,9 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
   const [files,setFiles] = useState<Source[]>([]);
   const [current,setCurrent] = useState(0);
   const [duration,setDuration] = useState<number>();
-  const [options,setOptions] = useState({...clipDefaults,...soundDefaults});
+  const defaults = {...clipDefaults,...soundDefaults,
+    bitrate:mode==="mp3-compressor" ? 80 : mode==="flac-to-mp3" ? 320 : mode==="m4a-to-mp3" ? 128 : clipDefaults.bitrate};
+  const [options,setOptions] = useState(defaults);
   const output = isSoundMode(mode) ? soundFormat(mode,options) : clipSpecs[mode].output;
   const [status,setStatus] = useState("");
   const [error,setError] = useState("");
@@ -64,7 +66,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
       URL.revokeObjectURL(item.url);
       urls.current.delete(item.url);
     }
-    change(items.length && join ? {} : {...clipDefaults,...soundDefaults});
+    change(items.length && join ? {} : defaults);
     if (items[index] !== active) setDuration(undefined);
     setFiles(items);
     setCurrent(index);
@@ -120,7 +122,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
           : await renderClips(mode,inputs,options,duration,signal,setStatus);
         signal.throwIfAborted();
         setResult({url:URL.createObjectURL(blob),size:blob.size});
-        setStatus(output+" ready. Check the preview before saving.");
+        setStatus(mode==="mp3-compressor" ? size(total)+" → "+size(blob.size)+". "+savings(total,blob.size) : output+" ready. Check the preview before saving.");
       }
     } catch (e) {
       setStatus(signal.aborted ? "Cancelled." : "");
@@ -160,7 +162,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
   const start = Number(options.start);
   const end = options.end === "" ? duration : Number(options.end);
   const length = end === undefined ? undefined : Number((end-start).toFixed(3));
-  const filename = join ? "merged" : (active?.file.name.replace(/\.[^.]+$/,"") ?? "clip") + (cut ? "-trimmed" : mode==="remove-audio-from-video" ? "-muted" : "");
+  const filename = join ? "merged" : (active?.file.name.replace(/\.[^.]+$/,"") ?? "clip") + (cut ? "-trimmed" : mode==="mp3-compressor" ? "-compressed" : mode==="remove-audio-from-video" ? "-muted" : "");
   const media = {
     src:active?.url, controls:true, preload:"metadata",
     onLoadedMetadata:(e: React.SyntheticEvent<HTMLMediaElement>)=>loaded(e.currentTarget),
@@ -236,7 +238,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
               <button className="clip-preview" onClick={preview}>Play selection{length && length > 0 ? " · "+length+" s" : ""}</button>
             </>}
           </>}
-          {isSoundMode(mode) ? <SoundSettings mode={mode} options={options} change={change} filename={active?.file.name} seconds={duration} count={files.length}/> : audio ? <>
+          {isSoundMode(mode) ? <SoundSettings mode={mode} options={options} change={change} filename={active?.file.name} seconds={duration} sourceBytes={total} count={files.length}/> : audio ? <>
             <label>Fade in and out<select value={options.fade} onChange={e=>change({fade:Number(e.target.value)})}>
               <option value="0">Off</option>
               {[0.1,0.25,0.5,1].map(n=><option key={n} value={n}>{n} s each</option>)}

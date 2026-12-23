@@ -1,16 +1,17 @@
+import { speechArgs, type Passage } from "./transcript";
 import { withMediaEngine } from "./encode-video";
 import { makeCues, type Cue } from "./subtitles";
 
-export async function transcribe(file: File, language: string, signal: AbortSignal, notify:(text:string)=>void) {
+export async function transcribe(file: File, language: string, signal: AbortSignal, notify:(text:string)=>void, passage?:Passage) {
   notify("Loading FFmpeg from jsDelivr…");
   const pcm = await withMediaEngine(signal, async engine=>{
     notify("Extracting speech locally…");
     const bytes = new Uint8Array(await file.arrayBuffer());
     signal.throwIfAborted();
     await engine.writeFile("recording",bytes);
-    const code = await engine.exec(["-hide_banner","-f",/\.webm$/i.test(file.name) ? "matroska":"mov",
-      "-i","recording","-map","0:a:0","-vn","-ac","1","-ar","16000","-t","301","-f","f32le","audio.raw"],120000);
-    if (code!==0) throw new Error("No readable audio track. Choose a video with speech or enter captions manually.");
+    const code = await engine.exec(speechArgs(file.name,passage),120000);
+
+    if (code!==0) throw new Error("No readable audio track. Choose a recording with speech.");
     const raw = await engine.readFile("audio.raw");
     if (typeof raw==="string" || raw.length<6400) throw new Error("Audio is too short for recognition.");
     if (raw.length>16000*4*300.1) throw new Error("Trim the recording to five minutes or less first.");
@@ -38,7 +39,12 @@ export async function transcribe(file: File, language: string, signal: AbortSign
     worker.onmessage = ({data})=>{
       if (data.error) finish(new Error(data.error));
       else if (data.status) notify(data.status);
-      else finish(undefined,makeCues(data.chunks,seconds));
+      else {
+        const offset = passage?.start ?? 0;
+        finish(undefined,makeCues(data.chunks,seconds).map(c=>({
+          ...c,start:String(+c.start+offset),end:String(+c.end+offset),
+        })));
+      }
     };
     worker.postMessage({audio,language},[audio.buffer]);
   });

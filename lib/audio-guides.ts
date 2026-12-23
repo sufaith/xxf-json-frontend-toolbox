@@ -5,7 +5,96 @@ const formats = {title:"Audio codecs and sample formats",publisher:"MDN",url:"ht
 const resample = {title:"Audio resampling",publisher:"FFmpeg",url:"https://ffmpeg.org/ffmpeg-resampler.html"};
 const streams = {title:"Selecting streams",publisher:"FFmpeg",url:"https://ffmpeg.org/ffmpeg.html#Stream-selection"};
 
+const speech = {title:"Whisper capabilities and limitations",publisher:"OpenAI",url:"https://github.com/openai/whisper/blob/main/model-card.md"};
+const apple = {title:"Share a recording in Voice Memos on iPhone",publisher:"Apple",url:"https://support.apple.com/guide/iphone/share-a-recording-iph3d6dc359/ios"};
+const lame = {title:"MP3 encoding with libmp3lame",publisher:"FFmpeg",url:"https://ffmpeg.org/ffmpeg-codecs.html#libmp3lame"};
+
 export const audioGuides:Guide[] = [
+  {
+    ...common,topic:"Video",slug:"transcribe-video-to-text-with-timestamps",
+    title:"How to transcribe MP4 video to text with timestamps",
+    description:"Turn a spoken video excerpt into editable notes. Set the start point, append passages in order and check the timestamps before saving a TXT file.",
+    summary:"Suppose you need the explanation three minutes into a training video. Start the transcript near that point and keep the original clock, so a colleague can find the same passage in the full video.",
+    references:[speech,streams],relatedTools:["video-to-text","video-cutter","video-to-subtitles"],relatedGuides:["transcribe-audio-to-text","generate-srt-subtitles-from-video"],
+    sections:[
+      {heading:"Start at the sentence you need",paragraphs:["Open the local video and listen for the sentence just before the explanation. Pause and choose Set start here. Starting a second or two early can protect the first word. The tool listens to the first audio track, so check that it contains the right language."],
+        toolLinks:[{slug:"video-to-text",label:"Select a section of a video"}]},
+      {heading:"Keep times relative to the full recording",paragraphs:["For a minute beginning at 03:15, enter 195 for Start and 60 for Length. Choose the spoken language and transcribe. A sentence that begins eight seconds into that selection should have a timestamp near 03:23. Recognition can place boundaries slightly earlier or later."],
+        codeBlocks:[{label:"Example selection",code:"Start = 3 × 60 + 15 = 195 seconds\nLength = 60 seconds\nNext section begins at 255 seconds (04:15)"}]},
+      {heading:"Review the next passage",paragraphs:["If the player knows the duration, Append starts at the end of the last selection and keeps your edits. Replay a few seconds on both sides of the boundary. A word cut in half can disappear or appear twice. Correct the text before downloading. If the file exceeds 128 MiB, trim a smaller copy and note that its clock starts at zero."],
+        toolLinks:[{slug:"video-cutter",label:"Trim a local recording"}]},
+      {heading:"Choose the right file for the reader",paragraphs:["Enable timestamps for review notes, or leave them off to paste the speech into a document. A player needs end times as well. For on-screen captions, use the subtitle editor and export SRT or WebVTT."],
+        toolLinks:[{slug:"video-to-subtitles",label:"Make timed subtitles"}]},
+    ],
+  },
+  {
+    ...common,topic:"Audio",slug:"transcribe-audio-to-text",
+    title:"How to transcribe an audio recording to editable text",
+    description:"Transcribe a voice memo, MP3 or WAV in the browser. Check names and numbers by replaying passages and save a corrected transcript as plain text.",
+    summary:"An interview transcript is most useful when someone can verify the quotes. Start with the original speech, review the passages most likely to contain mistakes and keep a timed copy before making a reading copy.",
+    references:[speech,formats],relatedTools:["audio-to-text","m4a-to-mp3","mp3-cutter"],relatedGuides:["convert-iphone-voice-memos-to-mp3","transcribe-video-to-text-with-timestamps"],
+    sections:[
+      {heading:"Use the clearest recording",paragraphs:["Choose the original MP3, M4A, WAV or FLAC. Avoid another round of compression. Select the language actually spoken and try 30 seconds containing a proper name. The first run downloads the speech model and can take longer than later runs."],
+        toolLinks:[{slug:"audio-to-text",label:"Open Audio to Text"}]},
+      {heading:"Check similar-sounding words",paragraphs:["Listen again while reading the draft. Check the spelling of names against your own notes and verify every number. If people talk over each other, mark unclear speech and ask the speaker before quoting it. The following example shows why checking the original matters."],
+        codeBlocks:[{label:"Illustrative correction",code:"Draft     The order is for fifteen units.\nVerified  The order is for fifty units."}]},
+      {heading:"Continue a long recording",paragraphs:["Set a length of up to 300 seconds. If the browser knows the duration, use Append to process the next part and retain earlier corrections. Save after each pass. To focus on a short portion of a large MP3, trim a working copy first."],
+        toolLinks:[{slug:"mp3-cutter",label:"Cut a short MP3 excerpt"}]},
+      {heading:"Save two versions",paragraphs:["Enable timestamps and download a copy for checking quotes. Then disable timestamps and copy the edited text for your notes. Empty passages are skipped. If someone also needs the voice memo as an MP3, make a separate listening copy from the M4A."],
+        toolLinks:[{slug:"m4a-to-mp3",label:"Convert a voice memo to MP3"}]},
+    ],
+  },
+  {
+    ...common,topic:"Audio",slug:"convert-iphone-voice-memos-to-mp3",
+    title:"How to convert an iPhone voice memo from M4A to MP3",
+    description:"Save a local M4A recording, choose a practical MP3 bitrate for speech and verify that the copy works on the receiving device.",
+    summary:"An iPhone voice memo may already work in your preferred player. When a recipient needs an MP3, make one compatible copy and keep the M4A as your original.",
+    references:[apple,formats],relatedTools:["m4a-to-mp3","audio-to-text","mp3-compressor"],relatedGuides:["transcribe-audio-to-text","compress-mp3-to-fit-size-limit"],
+    sections:[
+      {heading:"Save the recording as a file",paragraphs:["Select the recording in Voice Memos and open its sharing options. Save a copy to Files if that option is available. If you see export choices, choose a rendered M4A. Check the file extension and play it once before opening the converter."],
+        toolLinks:[{slug:"m4a-to-mp3",label:"Open M4A to MP3"}]},
+      {heading:"Pick a bitrate for the receiving device",paragraphs:["For one person speaking into a single microphone, try Mono and 128 kbps. Keep stereo if the two channels carry different information. At a fixed bitrate both settings use a similar number of bytes. The estimate below uses decimal megabytes."],
+        codeBlocks:[{label:"Three minutes at 128 kbps",code:"180 seconds × 128,000 bits/s ÷ 8 = 2,880,000 bytes\nAbout 2.88 MB plus MP3 overhead"}]},
+      {heading:"Check the first and last words",paragraphs:["Play the new MP3 and compare the beginning, ending and loudest sentence with the original. Check it on the receiving device. If the copy is too large, lower the rate and export from the M4A again. If you only have the MP3, try the compressor."],
+        toolLinks:[{slug:"mp3-compressor",label:"Reduce an existing MP3"}]},
+      {heading:"Keep speech recognition separate",paragraphs:["For typed notes, start with the M4A in Audio to Text. Listen again to any uncertain words before copying the draft. Converting to MP3 first would add an unnecessary encode."],
+        toolLinks:[{slug:"audio-to-text",label:"Transcribe the original M4A"}]},
+    ],
+  },
+  {
+    ...common,topic:"Audio",slug:"convert-flac-to-mp3-320kbps",
+    title:"How to convert FLAC to MP3 at 320 or 192 kbps",
+    description:"Compare 320 and 192 kbps MP3 copies of a FLAC track. Estimate space for a playlist, listen for artifacts and keep your original lossless files.",
+    summary:"An offline player with 100 MB free can hold roughly ten four-minute songs at 320 kbps. If the playlist is larger, try 192 kbps and compare a familiar track on the actual player.",
+    references:[formats,lame],relatedTools:["flac-to-mp3","mp3-compressor","wav-to-mp3"],relatedGuides:["compress-mp3-to-fit-size-limit","convert-wav-to-mp3-bitrate"],
+    sections:[
+      {heading:"Choose a demanding passage",paragraphs:["Open one FLAC file, choose 320 kbps and Stereo, then save the MP3 with the bitrate in its name. Use the same FLAC to make a 192 kbps version. Keep playback volume consistent when switching between them."],
+        toolLinks:[{slug:"flac-to-mp3",label:"Make a 320 kbps MP3"}]},
+      {heading:"Estimate playlist storage",paragraphs:["Multiply duration in seconds by the bitrate in kilobits per second and divide by 8,000 for decimal MB. The MP3 encoder adds a little padding. FLAC size varies with the content, so estimate from playing time."],
+        codeBlocks:[{label:"Four minutes of stereo audio",code:"320 kbps × 240 s ÷ 8,000 = 9.60 MB\n192 kbps × 240 s ÷ 8,000 = 5.76 MB\nDifference per ten tracks ≈ 38.4 MB"}]},
+      {heading:"Listen for changes",paragraphs:["Compare cymbals, reverberation and quiet sounds behind the main vocal. If the smaller copy sounds fine on your device, keep it for travel. Metadata and artwork are omitted, so give each file a recognizable name. For a WAV master, use the WAV converter."],
+        toolLinks:[{slug:"wav-to-mp3",label:"Make an MP3 from WAV"}]},
+      {heading:"Keep the lossless master",paragraphs:["The MP3 export uses 44.1 kHz and one or two channels. Retain the FLAC for future work. If a smaller file is needed and the master is gone, compress the MP3 once and keep both versions until you have checked the result."],
+        toolLinks:[{slug:"mp3-compressor",label:"Reduce an existing MP3"}]},
+    ],
+  },
+  {
+    ...common,topic:"Audio",slug:"compress-mp3-to-fit-size-limit",
+    title:"How to compress an MP3 to fit a 5 MB or 10 MB limit",
+    description:"Calculate the bitrate for an attachment limit, check the actual MP3 size and decide when trimming is better than reducing audio quality.",
+    summary:"Start with the maximum bytes the destination accepts and the duration you need to keep. A five-minute recording at 128 kbps usually fits under 5 MB. A ten-minute recording needs about half that bitrate to fit the same budget.",
+    references:[lame,formats],relatedTools:["mp3-compressor","mp3-cutter","m4a-to-mp3"],relatedGuides:["cut-mp3-with-fades","convert-iphone-voice-memos-to-mp3"],
+    sections:[
+      {heading:"Calculate a bitrate ceiling",paragraphs:["Multiply the limit in decimal MB by 8,000 and divide by seconds. Pick an available rate below that ceiling to allow for padding. If the service limits a whole email, leave extra space for message encoding and other attachments."],
+        toolLinks:[{slug:"mp3-compressor",label:"Estimate an MP3 size"}]},
+      {heading:"Test common size limits",paragraphs:["The table gives approximate audio payloads before padding. Check the actual file size after encoding. When the original average is already below your chosen rate, try a lower setting or keep your source."],
+        codeBlocks:[{label:"Limit     Length     Select      Estimate",code:"5 MB      5 min      128 kbps    4.8 MB\n5 MB     10 min       64 kbps    4.8 MB\n10 MB    10 min      128 kbps    9.6 MB"}]},
+      {heading:"Check the result by ear",paragraphs:["Replay a passage containing soft speech and sharp consonants. If the voice sounds rough, try one step higher. Remove long pauses at either end with MP3 Cutter if every acceptable bitrate exceeds the limit."],
+        toolLinks:[{slug:"mp3-cutter",label:"Trim the MP3 before sharing"}]},
+      {heading:"Avoid a second conversion",paragraphs:["If the original was an M4A voice memo, choose the final bitrate directly when making the first MP3. Each additional lossy encode can introduce artifacts. Keep the original until the recipient has checked the file."],
+        toolLinks:[{slug:"m4a-to-mp3",label:"Make an MP3 from a voice memo"}]},
+    ],
+  },
   {
     ...common, topic:"Audio",slug:"convert-mp3-to-wav-for-editing",
     title:"How to convert MP3 to WAV at 16, 44.1 or 48 kHz",
@@ -30,7 +119,7 @@ export const audioGuides:Guide[] = [
     description:"Compare 96, 128, 192 and 320 kbps MP3 settings for voice and music. Estimate file size before conversion and check a demanding passage.",
     summary:"A ten-minute recording at 128 kbps needs about 9.6 MB before file overhead. If your attachment limit is close, check the measured download size. For a first listening test, start at 128 kbps for voice or 192 kbps for a mixed recording.",
     references:[formats,{title:"MP3 encoding with libmp3lame",publisher:"FFmpeg",url:"https://ffmpeg.org/ffmpeg-codecs.html#libmp3lame"}],
-    relatedTools:["wav-to-mp3","mp3-cutter","mp3-to-wav"],relatedGuides:["convert-mp3-to-wav-for-editing","cut-mp3-with-fades"],
+    relatedTools:["wav-to-mp3","mp3-cutter","mp3-to-wav"],relatedGuides:["convert-mp3-to-wav-for-editing","cut-mp3-with-fades","convert-flac-to-mp3-320kbps"],
     sections:[
       {heading:"Pick a passage that exposes artifacts",paragraphs:["A quiet introduction can hide problems. Choose a section with consonants, applause, overlapping speech or ringing cymbals. Keep a note of the timestamp so you can find the same moment after encoding."],
         toolLinks:[{slug:"wav-to-mp3",label:"Convert a WAV recording to MP3"}]},
@@ -83,7 +172,7 @@ export const audioGuides:Guide[] = [
     description:"Transcribe a short video in your browser, split long captions, correct overlapping times and export an SRT, WebVTT or plain text transcript.",
     summary:"Start from the exact video you plan to share. Cutting the beginning after transcription shifts every caption. Finish your edits, then generate the timed text and check it while listening to the original.",
     references:[{title:"Whisper Tiny model",publisher:"Hugging Face",url:"https://huggingface.co/Xenova/whisper-tiny"},{title:"WebVTT format",publisher:"MDN",url:"https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API/Web_Video_Text_Tracks_Format"},{title:"SubRip subtitle format",publisher:"Library of Congress",url:"https://www.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml"}],
-    relatedTools:["video-to-subtitles","video-cutter","remove-audio-from-video"],relatedGuides:["trim-video-by-time","mute-video-without-reencoding"],
+    relatedTools:["video-to-subtitles","video-cutter","remove-audio-from-video"],relatedGuides:["trim-video-by-time","mute-video-without-reencoding","transcribe-video-to-text-with-timestamps"],
     sections:[
       {heading:"Generate a draft or type the first line",paragraphs:["Choose a video up to five minutes and 128 MiB. Pick the spoken language if you know it. The first automatic run downloads the speech engine and model. Keep the tab open while recognition runs. The audio stays on your device.",
         "For a silent clip, a weak connection or a line the model misses, pause at the desired moment and add a caption manually. Include meaningful sounds such as a doorbell when they help a viewer follow the action."],

@@ -71,7 +71,7 @@ test("SRT, WebVTT and text use independent wrappers and consistent timestamps",(
   assert.throws(()=>serializeCues([{...a[0],text:"  "}],"srt"));
 });
 test("media tools and guides are discoverable through search, home and sitemap",async()=>{
-  const terms={"mp3-to-wav":"MP3转WAV","wav-to-mp3":"WAV转MP3","audio-joiner":"音频合并","remove-audio-from-video":"视频去声音","video-to-subtitles":"视频转字幕"};
+  const terms={"video-to-text":"视频转文字","audio-to-text":"音频转文字","m4a-to-mp3":"M4A转MP3","flac-to-mp3":"FLAC转MP3","mp3-compressor":"MP3压缩","mp3-to-wav":"MP3转WAV","wav-to-mp3":"WAV转MP3","audio-joiner":"音频合并","remove-audio-from-video":"视频去声音","video-to-subtitles":"视频转字幕"};
   const home=await read("index.html"), sitemap=await read("sitemap.xml");
   for (const tool of audioTools) {
     const {slug}=tool;
@@ -84,7 +84,7 @@ test("media tools and guides are discoverable through search, home and sitemap",
     }
     assert.ok((await read(t+"index.html")).includes('href="/'+u+'"'));
     assert.ok((await read(u+"index.html")).includes('href="/'+t+'"'));
-    for(const f of soundSpecs[slug]?.sample??["xxf-speech.mp4"])assert.ok((await readFile(new URL("../out/samples/"+f,import.meta.url))).length>100);
+    for(const f of soundSpecs[slug]?.sample??[slug==="audio-to-text"?"xxf-speech.m4a":"xxf-speech.mp4"])assert.ok((await readFile(new URL("../out/samples/"+f,import.meta.url))).length>100);
   }
 });
 test("speech recognition loads only on request under a separate worker policy",async()=>{

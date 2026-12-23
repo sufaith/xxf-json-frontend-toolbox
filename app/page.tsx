@@ -44,6 +44,46 @@ const homeFaqs = [
 
 const taskRoutes = [
   {
+    title: "Transcribe a video",
+    text: "Replay a spoken passage and export notes with optional timestamps.",
+    guide: "transcribe-video-to-text-with-timestamps",
+    tool: "video-to-text",
+    guideLabel: "Turn MP4 speech into timestamped notes",
+    label: "Open Video to Text",
+  },
+  {
+    title: "Turn audio into text",
+    text: "Review a voice memo or interview and copy the corrected transcript.",
+    guide: "transcribe-audio-to-text",
+    tool: "audio-to-text",
+    guideLabel: "Transcribe a voice recording",
+    label: "Open Audio to Text",
+  },
+  {
+    title: "Convert M4A to MP3",
+    text: "Create an MP3 copy of a voice memo for another player.",
+    guide: "convert-iphone-voice-memos-to-mp3",
+    tool: "m4a-to-mp3",
+    guideLabel: "Convert an iPhone voice memo",
+    label: "Open M4A to MP3 Converter",
+  },
+  {
+    title: "Convert FLAC to MP3",
+    text: "Compare 192 and 320 kbps while keeping your lossless master.",
+    guide: "convert-flac-to-mp3-320kbps",
+    tool: "flac-to-mp3",
+    guideLabel: "Choose an MP3 bitrate for music",
+    label: "Open FLAC to MP3 Converter",
+  },
+  {
+    title: "Compress an MP3",
+    text: "Estimate the file size and check how many bytes you saved.",
+    guide: "compress-mp3-to-fit-size-limit",
+    tool: "mp3-compressor",
+    guideLabel: "Fit a recording under a size limit",
+    label: "Open MP3 Compressor",
+  },
+  {
     title: "Convert MP3 to WAV",
     text: "Pick a PCM sample rate and channel count for your editor.",
     guide: "convert-mp3-to-wav-for-editing",
