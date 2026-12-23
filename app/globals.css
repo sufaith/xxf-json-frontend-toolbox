@@ -395,6 +395,7 @@ button, select { cursor: pointer; }
 .tool-card--frontend { --tool-accent: #a89cff; }
 .tool-card--encoding { --tool-accent: #ff9b82; }
 .tool-card--image { --tool-accent: #ffd56a; }
+.tool-card--audio { --tool-accent: #e9c6fa; }
 .tool-card--video { --tool-accent: #73e4d1; }
 .tool-card:hover { z-index: 2; border-color: rgba(18,20,22,.65); background: #fff; transform: translateY(-4px); box-shadow: 0 18px 42px rgba(18,20,22,.12); }
 .tool-card:hover::after { opacity: .24; transform: scale(1.15); }
@@ -1780,6 +1781,23 @@ button, select { cursor: pointer; }
 .hls-export .primary-button:disabled { opacity: .55; cursor: not-allowed; }
 .hls-export .video-converter__dropzone b { white-space: normal; }
 .file-video .video-source { align-content: start; }
+.caption-edit { margin-top: 20px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fffefa; }
+.caption-edit h2 { margin: 0 0 8px; letter-spacing: -.04em; }
+.caption-edit p { font-size: 14px; line-height: 1.6; margin: 8px 0 16px; }
+.caption-edit p[role=alert] { color: #973510; }
+.caption-edit fieldset { gap: 12px; }
+.caption-row { display: grid; gap: 10px; align-items: center; grid-template-columns: 40px 92px 92px minmax(0,1fr) auto; border-top: 1px solid var(--line); padding-top: 12px; }
+.caption-row label { font-size: 13px; font-weight: 600; }
+.caption-row input[type=number], .caption-row textarea { min-width: 0; width: 100%; padding: 10px; background: white; color: #192021; border: 1px solid #8f9d9d; font: 16px/1.4 system-ui; border-radius: 8px; }
+.caption-row div, .caption-downloads { display: flex; gap: 6px; flex-wrap: wrap; }
+.caption-row button { min-height: 40px; padding: 8px 12px; border-radius: 8px; border: 1px solid #bcc4c2; background: #eff5f1; cursor: pointer; }
+.caption-row button:disabled { opacity: .45; }
+.caption-downloads { margin-top: 16px; }
+.caption-downloads a { display: inline-flex; align-items: center; justify-content: center; flex: 1 1 142px; }
+@media (max-width:900px) {
+  .caption-row { grid-template-columns: 30px repeat(2,minmax(0,1fr)); }
+  .caption-row label:last-of-type, .caption-row div { grid-column: 1 / -1; }
+}
 .clip-editor .clip-queue + label { min-height: 78px; }
 .clip-editor .video-source img { background: #202327; }
 .clip-editor .clip-queue { display: grid; margin: 0; gap: 6px; list-style: none; padding: 0; max-height: 320px; overflow: auto; }

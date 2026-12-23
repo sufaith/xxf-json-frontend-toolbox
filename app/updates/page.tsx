@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-23",
+    title: "Audio converters, video muting and timed captions",
+    summary: "Convert MP3 and WAV, arrange recordings and prepare a video for silent playback.",
+    changes: [
+      "Set WAV sample rates, choose MP3 bitrates or add gaps between clips",
+      "Remove all audio tracks from the exported MP4",
+      "Review local speech recognition or type captions and download SRT, WebVTT or TXT",
+    ],
+  },
+  {
+    date: "2026-12-23",
     title: "Cut clips, join videos and export GIF or WebM as MP4",
     summary: "Five new tools include sample files, local editing and playback checks.",
     changes: [

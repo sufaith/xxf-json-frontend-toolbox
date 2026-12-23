@@ -43,7 +43,7 @@ export const clipGuides: Guide[] = [
     ],
   },
   {
-    ...common, slug:"cut-mp3-with-fades",
+    ...common, topic:"Audio", slug:"cut-mp3-with-fades",
     title:"How to cut an MP3 and fade the start and end",
     description:"Trim a voice recording or ringtone by time. Choose short fades that fit inside the clip and compare the original selection with the exported audio.",
     summary:"To make a 20-second excerpt starting at 12.5 seconds, set the end to 32.5 seconds. The fades take place inside that interval, so leave a little room around words or beats you want to preserve.",

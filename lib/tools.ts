@@ -1,3 +1,4 @@
+import { audioTools } from "./audio-tools.ts";
 import { clipTools } from "./clip-tools.ts";
 import { videoTools } from "./video-tools.ts";
 import { exportTool, tsTool } from "./hls-export-content.ts";
@@ -8,7 +9,7 @@ import { extraJsonTools } from "./extra-json-content.ts";
 import { practicalTools } from "./practical-tools-content.ts";
 import { textAnalysisTools } from "./text-analysis-content.ts";
 
-export type ToolCategory = "JSON" | "Data" | "Frontend" | "Encoding" | "Image" | "Video";
+export type ToolCategory = "JSON" | "Data" | "Frontend" | "Encoding" | "Image" | "Video" | "Audio";
 
 export type ToolDefinition = {
   slug: string;
@@ -44,6 +45,7 @@ export const tools: ToolDefinition[] = [
   resetTool,
   exportTool,
   tsTool,
+  ...audioTools,
   ...clipTools,
   ...videoTools,
   ...textAnalysisTools,
@@ -845,7 +847,7 @@ export const tools: ToolDefinition[] = [
   },
 ];
 
-export const categories: ToolCategory[] = ["JSON", "Data", "Frontend", "Encoding", "Image", "Video"];
+export const categories: ToolCategory[] = ["JSON", "Data", "Frontend", "Encoding", "Image", "Video", "Audio"];
 
 export const toolMap = new Map(tools.map((tool) => [tool.slug, tool]));
 

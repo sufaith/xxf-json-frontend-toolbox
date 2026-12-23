@@ -9,7 +9,7 @@ import { tools } from "@/lib/tools";
 export const metadata: Metadata = {
   title: "Free Online JSON, Image & Video Tools",
   description:
-    `Use ${tools.length} free online tools to format and compare JSON, convert data, compress images and videos, convert MP4 to MP3 or GIF and play HLS. No account required.`,
+    `Use ${tools.length} free online tools to format and compare JSON, convert MP3 and WAV, create subtitles, compress video and play HLS. No account required.`,
   twitter: { card: "summary_large_image", title: "Free Online JSON, Image & Video Tools — XXF Tools", description: `Explore ${tools.length} free tools for JSON, images, encoding and HLS video.`, images: ["/og.jpg"] },
   alternates: { canonical: "/" },
   openGraph: {
@@ -43,6 +43,46 @@ const homeFaqs = [
 ];
 
 const taskRoutes = [
+  {
+    title: "Convert MP3 to WAV",
+    text: "Pick a PCM sample rate and channel count for your editor.",
+    guide: "convert-mp3-to-wav-for-editing",
+    tool: "mp3-to-wav",
+    guideLabel: "Choose the right WAV settings",
+    label: "Open MP3 to WAV Converter",
+  },
+  {
+    title: "Convert WAV to MP3",
+    text: "Compare MP3 bitrates and estimate the download size.",
+    guide: "convert-wav-to-mp3-bitrate",
+    tool: "wav-to-mp3",
+    guideLabel: "Compare voice and music bitrates",
+    label: "Open WAV to MP3 Converter",
+  },
+  {
+    title: "Merge audio files",
+    text: "Order recordings and add optional silence between them.",
+    guide: "join-audio-files-in-order",
+    tool: "audio-joiner",
+    guideLabel: "How to join MP3 and WAV clips",
+    label: "Open Audio Joiner",
+  },
+  {
+    title: "Mute a video",
+    text: "Remove sound while keeping a compatible video stream intact.",
+    guide: "mute-video-without-reencoding",
+    tool: "remove-audio-from-video",
+    guideLabel: "How to verify a silent MP4",
+    label: "Open Remove Audio from Video",
+  },
+  {
+    title: "Generate subtitles",
+    text: "Create timed captions, review the words and save SRT or WebVTT.",
+    guide: "generate-srt-subtitles-from-video",
+    tool: "video-to-subtitles",
+    guideLabel: "How to create and check an SRT file",
+    label: "Open Video to Subtitles",
+  },
   {
     title: "Convert GIF to MP4",
     text: "Set a fixed play count and turn a short animation into a silent MP4.",
@@ -362,7 +402,7 @@ export default function Home() {
             <span className="kicker">Free · browser-local · no account</span>
             <h1>Useful browser tools, with the edges explained.</h1>
           </div>
-          <p>Convert JSON, data, images and video without uploading working files. Every tool includes a reproducible example, review notes and format-specific limitations.</p>
+          <p>Convert JSON, data, images, audio and video without uploading working files. Every tool includes a reproducible example, review notes and format-specific limitations.</p>
           <dl aria-label="XXF content summary">
             <div><dt>{tools.length}</dt><dd>working tools</dd></div>
             <div><dt>{guides.length}</dt><dd>original guides</dd></div>

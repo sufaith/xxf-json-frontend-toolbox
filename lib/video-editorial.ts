@@ -10,6 +10,7 @@ export const videoEditorial: Record<string, ToolEditorial> = {
     overview: ["Use this video to MP3 converter to save a recording for listening. The size estimate updates when you change the bitrate or shorten the excerpt."],
     steps: ["Choose a video with sound or try the five-second sample.", "Play to the first word, pause and set the start at the playhead. Set a length in seconds or leave it blank.", "Pick the bitrate, convert to MP3 and listen to both ends before downloading."],
     sections: [
+      {id:"pcm",heading:"Prepare the audio for an editor",paragraphs:["For an editor that only accepts PCM, choose the matching sample rate when converting a saved MP3 to WAV. To capture the spoken words as text, make subtitles directly from the video."],toolSlugs:["mp3-to-wav","video-to-subtitles"]},
       {id:"fade",heading:"Add a fade to a saved MP3",paragraphs:["Download the audio and open it in MP3 Cutter. Leave a short margin before the first word and after the last one so the fades have room."],toolSlugs:["mp3-cutter"]},
       {id:"clip", heading:"Extract audio from the middle of a video", paragraphs:["For a 12-second quote starting at 1 minute 15 seconds, enter 75 for Start and 12 for Length. If you hear a clipped consonant, move the start back a fraction of a second and extend the length by the same amount."], toolSlugs:[]},
       {id:"soundtrack", heading:"Keep a picture with the sound", paragraphs:["When the visuals explain a speaker’s point, send a smaller MP4. Leave Remove audio unchecked so the viewer can follow the demonstration."], toolSlugs:["video-compressor"]},
@@ -35,6 +36,7 @@ export const videoEditorial: Record<string, ToolEditorial> = {
     steps:["Choose an MP4, M4V or MOV. Check the original size and duration.", "Select a maximum long edge and a preset, or enter a target in decimal MB. Turn off audio only if it is unnecessary.", "Compress and review the smallest text, the busiest scene and the size comparison before saving."],
     sections:[
       {id:"trim",heading:"Remove unused footage first",paragraphs:["Cut long pauses before compressing. For a WebM source, create an MP4 first if you need to keep the entire recording."],toolSlugs:["video-cutter","webm-to-mp4"]},
+      {id:"mute",heading:"Keep video quality when only sound has to go",paragraphs:["If you only want to strip audio, use Fast mode in the dedicated muting tool for compatible MP4 files. That keeps the video stream intact."],toolSlugs:["remove-audio-from-video"]},
       {id:"budget",heading:"Compress video for an upload limit",paragraphs:["A 15 MB limit leaves little room for a long recording. Try a 13 MB target with a 1280 px cap. If the result looks blocky, shorten the source or try a smaller resolution. A target needs a duration that the browser can read."],toolSlugs:[]},
       {id:"audio",heading:"Reduce size when only the speech matters",paragraphs:["If a recipient needs only the discussion, an audio file avoids spending the budget on an unchanging picture."],toolSlugs:["mp4-to-mp3"]},
     ],

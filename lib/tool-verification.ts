@@ -14,10 +14,12 @@ export type ToolVerification = {
   boundary: string;
 };
 
+import { audioVerification } from "./audio-editorial.ts";
 import { clipVerification } from "./clip-editorial.ts";
 import { videoVerification } from "./video-editorial.ts";
 
 export const toolVerification: Record<string, ToolVerification> = {
+  ...audioVerification,
   ...clipVerification,
   ...videoVerification,
   "m3u8-to-mp4": exportVerification,

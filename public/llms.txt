@@ -10,7 +10,7 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - Link-accessible /n/ note spaces are a separate feature whose text is transmitted and stored for sharing.
 - Link-accessible /c/ chat rooms store messages and device profiles in D1 and shared image or video files in Cloudflare R2.
 - No account or payment is required.
-- The site includes dedicated pages for 53 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
+- The site includes dedicated pages for 58 browser utilities, including URL inspection, redirect checking, M3U8 video playback, video-to-M3U8 conversion, a local image compressor and photo collage maker, plus practical technical guides.
 
 ## Primary sections
 
@@ -31,6 +31,16 @@ XXF Tools is a free, browser-based JSON, frontend, image and video toolbox at ht
 - QR Code Decoder: https://xxf.app/tools/qr-code-decoder/
 - Image Compressor: https://xxf.app/tools/image-compressor/
 - M3U8 Video Player: https://xxf.app/tools/m3u8-player/
+- Convert MP3 to WAV: https://xxf.app/tools/mp3-to-wav/
+- Choose the right WAV settings: https://xxf.app/guides/convert-mp3-to-wav-for-editing/
+- Convert WAV to MP3: https://xxf.app/tools/wav-to-mp3/
+- Compare voice and music bitrates: https://xxf.app/guides/convert-wav-to-mp3-bitrate/
+- Merge audio files: https://xxf.app/tools/audio-joiner/
+- How to join MP3 and WAV clips: https://xxf.app/guides/join-audio-files-in-order/
+- Mute a video: https://xxf.app/tools/remove-audio-from-video/
+- How to verify a silent MP4: https://xxf.app/guides/mute-video-without-reencoding/
+- Generate subtitles: https://xxf.app/tools/video-to-subtitles/
+- How to create and check an SRT file: https://xxf.app/guides/generate-srt-subtitles-from-video/
 - Convert GIF to MP4: https://xxf.app/tools/gif-to-mp4/
 - How to repeat a GIF in an MP4: https://xxf.app/guides/convert-gif-to-looping-mp4/
 - Trim a video: https://xxf.app/tools/video-cutter/

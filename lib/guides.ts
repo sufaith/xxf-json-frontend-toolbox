@@ -13,7 +13,7 @@ export type Guide = {
   readTime: string;
   updated: string;
   published?: string;
-  topic: "JSON" | "Data formats" | "Web platform" | "Images" | "Video" | "Security";
+  topic: "JSON" | "Data formats" | "Web platform" | "Images" | "Audio" | "Video" | "Security";
   relatedTools: string[];
   references: Array<{ title: string; publisher: string; url: string }>;
   sections: GuideSection[];

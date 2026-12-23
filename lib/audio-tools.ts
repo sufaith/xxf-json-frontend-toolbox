@@ -1,0 +1,87 @@
+import type { ToolDefinition } from "./tools";
+
+const published = "2026-12-23";
+
+export const audioTools: ToolDefinition[] = [
+  {
+    slug: "mp3-to-wav", name: "MP3 to WAV Converter", eyebrow: "Convert MP3 to WAV", category: "Audio",
+    kind: "video-file", usesInput: false, published, contentUpdated: published,
+    seoTitle: "MP3 to WAV Converter – Free 16-bit PCM WAV Online",
+    description: "Convert MP3 to a 16-bit PCM WAV. Choose a sample rate and mono or stereo, check the estimated size and listen before saving.",
+    seoDescription: "Convert MP3 to WAV online for free. Choose 16, 44.1 or 48 kHz PCM, mono or stereo, and preview the audio. Your MP3 stays in your browser.",
+    keywords: ["mp3 to wav","convert mp3 to wav online free","mp3 to wav converter","mp3 to pcm","mp3 to wav 16khz mono","48khz wav converter"],
+    inputLabel: "MP3 audio", outputLabel: "PCM WAV",
+    action: "Convert to WAV", fileExtension: "wav", sample: "xxf-tone.mp3 · 5 seconds",
+    faq: [
+      { question: "Will converting an MP3 to WAV improve it?", answer: "The WAV contains decoded samples. Any detail lost in the MP3 encoding stays lost. Use an original lossless recording when available." },
+      { question: "Which sample rate should I choose?", answer: "Use the rate your project requests. Choose 16000 Hz mono for a speech system that specifies it, 44100 Hz for a matching audio session or 48000 Hz for a matching video timeline." },
+      { question: "Why is the WAV much larger?", answer: "Uncompressed 16-bit PCM uses two bytes per sample per channel. Stereo at 48000 Hz uses about 11.52 MB per minute." },
+      { question: "Can I convert several MP3 clips into one WAV?", answer: "Open Audio Joiner, add the clips in order and choose WAV for the output." },
+    ],
+  },
+  {
+    slug: "wav-to-mp3", name: "WAV to MP3 Converter", eyebrow: "Convert WAV to MP3", category: "Audio",
+    kind: "video-file", usesInput: false, published, contentUpdated: published,
+    seoTitle: "WAV to MP3 Converter Online – Choose 96 to 320 kbps",
+    description: "Convert a WAV recording to MP3. Choose a bitrate and channel count, check the size estimate and listen to the result.",
+    seoDescription: "Convert WAV to MP3 online for free. Select 96, 128, 192, 256 or 320 kbps, compare the estimated size and download an MP3 without uploading audio.",
+    keywords: ["wav to mp3","wav to mp3 converter online free","convert wav to mp3 320kbps","compress wav file","wav audio converter"],
+    inputLabel: "WAV audio", outputLabel: "MP3 audio",
+    action: "Convert to MP3", fileExtension: "mp3", sample: "xxf-short.wav · 2 seconds",
+    faq: [
+      { question: "Which MP3 bitrate works for speech?", answer: "Try 96 or 128 kbps for one speaker and compare a passage containing s sounds. Use a higher rate if the result sounds harsh." },
+      { question: "Does a 320 kbps MP3 preserve everything?", answer: "MP3 is lossy at every bitrate. Keep the WAV for later edits, particularly when it contains music or several speakers." },
+      { question: "Will mono halve the MP3 size?", answer: "The selected bitrate applies to the whole MP3. At a fixed bitrate, switching to mono mainly changes how the encoder spends those bits." },
+      { question: "Why did my short file get bigger?", answer: "A low-rate mono WAV may already use fewer bits per second than your MP3 setting. Headers and padding also matter in very short clips." },
+    ],
+  },
+  {
+    slug: "audio-joiner", name: "Audio Joiner", eyebrow: "Merge audio files", category: "Audio",
+    kind: "video-file", usesInput: false, published, contentUpdated: published,
+    seoTitle: "Audio Joiner – Merge MP3, WAV and M4A Online Free",
+    description: "Join two to six audio files in order. Reorder the tracks, insert a pause between clips and download one MP3 or WAV.",
+    seoDescription: "Merge MP3, WAV and M4A files online for free. Listen to each recording, set the order, add optional gaps and preview the joined audio in your browser.",
+    keywords: ["audio joiner","merge audio files","mp3 merger","merge mp3 files online","join wav files","combine audio files","audio merger online free"],
+    inputLabel: "Audio files", outputLabel: "Joined audio",
+    action: "Join audio", fileExtension: "mp3", sample: "xxf-tone.mp3 + xxf-short.wav",
+    faq: [
+      { question: "Can I combine MP3 and WAV files?", answer: "Yes. The joiner decodes the first audio track from each recording and converts them to the same sample rate and channel layout before joining." },
+      { question: "Can I play two tracks at the same time?", answer: "The output plays recordings one after another. Use a multitrack mixer to layer narration over music." },
+      { question: "Does No added gap remove silence?", answer: "It adds no extra pause. Existing silence and any padding in the decoded source stay in the recording. Trim unwanted quiet sections first." },
+      { question: "Can I change the order after selecting files?", answer: "Use the arrows beside each filename. Select a filename to listen to the source, then play across each join in the final preview." },
+    ],
+  },
+  {
+    slug: "remove-audio-from-video", name: "Remove Audio from Video", eyebrow: "Mute a video", category: "Video",
+    kind: "video-file", usesInput: false, published, contentUpdated: published,
+    seoTitle: "Remove Audio from Video Online – Mute MP4 for Free",
+    description: "Make a silent MP4 from MP4, MOV, M4V or WebM. Copy compatible video without re-encoding or choose H.264 for playback.",
+    seoDescription: "Remove sound from a video online for free. Strip all audio tracks from MP4 or MOV, mute a WebM recording and save a silent MP4 with no watermark.",
+    keywords: ["remove audio from video","mute video online","remove sound from video","mute mp4","video muter","remove audio from mp4 without re encoding"],
+    inputLabel: "Video file", outputLabel: "Silent video",
+    action: "Remove audio", fileExtension: "mp4", sample: "xxf-pattern.mp4 · 5 seconds · H.264 + AAC",
+    faq: [
+      { question: "Does this remove every audio track?", answer: "Yes. The export selects a single video stream and excludes all audio tracks, even if the source has several languages." },
+      { question: "Does the video lose quality?", answer: "Fast copies compatible encoded video directly. Compatible creates a new H.264 encode and may soften details. WebM always uses the latter mode." },
+      { question: "Can I remove background music but keep speech?", answer: "The silent export removes both. Keeping just the voice would require audio separation." },
+      { question: "Will the original file change?", answer: "The browser creates a separate MP4 with a muted suffix. Keep the original if you may need its soundtrack or extra subtitle tracks." },
+    ],
+  },
+  {
+    slug: "video-to-subtitles", name: "Video to Subtitles", eyebrow: "Generate subtitles", category: "Video",
+    kind: "video-file", usesInput: false, published, contentUpdated: published,
+    seoTitle: "Video to Subtitles – Free SRT and VTT Generator",
+    description: "Generate subtitles from video with on-device speech recognition. Edit text and timing, split captions and save SRT, WebVTT or TXT.",
+    seoDescription: "Turn MP4, MOV or WebM speech into subtitles online. Generate and edit timed captions in your browser, then download SRT, VTT or a plain text transcript for free.",
+    keywords: ["video to subtitles","subtitle generator","auto subtitle generator","video to srt","mp4 to srt","video to text","video transcription","generate captions from video","webvtt generator"],
+    inputLabel: "Video file", outputLabel: "Captions",
+    action: "Generate subtitles", fileExtension: "srt", sample: "xxf-speech.mp4 · 11 seconds · English",
+    faq: [
+      { question: "Can I create subtitles for a video automatically?", answer: "Choose the video and spoken language, then select Generate subtitles. Whisper Tiny works in this tab. Check names, numbers and pauses against the recording." },
+      { question: "Can I make Chinese subtitles?", answer: "Choose Chinese for a Mandarin recording and correct the transcript as needed. Language selection describes the speech in the recording. It does not translate between languages." },
+      { question: "How do I save an SRT without downloading a model?", answer: "Choose a video and use Add caption manually. Enter each start, end and line of text, then download SRT. Only automatic recognition needs the speech model." },
+      { question: "Will the subtitles appear inside the MP4?", answer: "This tool saves a separate caption file. Load it alongside the video in a player or import it into an editor to burn the words into the image." },
+      { question: "Is my video sent to a transcription service?", answer: "Recognition runs in your browser. The first automatic run downloads software from jsDelivr and model files from Hugging Face. These hosts receive download requests. Your recording stays local." },
+    ],
+  },
+];

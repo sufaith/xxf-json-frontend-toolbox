@@ -2,20 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 import { clipDefaults, clipSpecs, range, validateClips, type ClipMode, type ClipOptions } from "@/lib/clip-jobs";
+import { soundDefaults, isSoundMode, soundSpecs, soundFormat, checkSounds, type SoundMode } from "@/lib/audio-jobs";
+import { renderSounds } from "@/lib/render-sounds";
+import { SoundSettings } from "./SoundSettings";
 import { renderClips } from "@/lib/encode-clips";
 
-type Props = { mode: ClipMode; name: string; description: string; action: string };
+type Props = { mode: ClipMode | SoundMode; name: string; description: string; action: string };
 type Source = {file: File; url: string};
 const size = (n: number) => n < 1e6 ? (n/1000).toFixed(1)+" KB" : (n/1e6).toFixed(2)+" MB";
 
 export function ClipWorkbench({mode,name,description,action}: Props) {
-  const spec = clipSpecs[mode];
-  const audio = mode === "mp3-cutter", cut = mode === "video-cutter" || audio;
-  const join = mode === "merge-videos", gif = mode === "gif-to-mp4";
+  const spec = isSoundMode(mode) ? soundSpecs[mode] : clipSpecs[mode];
+  const audio = mode === "mp3-cutter" || (isSoundMode(mode) && mode !== "remove-audio-from-video");
+  const cut = mode === "video-cutter" || mode === "mp3-cutter";
+  const join = mode === "merge-videos" || mode === "audio-joiner", gif = mode === "gif-to-mp4";
   const [files,setFiles] = useState<Source[]>([]);
   const [current,setCurrent] = useState(0);
   const [duration,setDuration] = useState<number>();
-  const [options,setOptions] = useState(clipDefaults);
+  const [options,setOptions] = useState({...clipDefaults,...soundDefaults});
+  const output = isSoundMode(mode) ? soundFormat(mode,options) : clipSpecs[mode].output;
   const [status,setStatus] = useState("");
   const [error,setError] = useState("");
   const [busy,setBusy] = useState(false);
@@ -46,7 +51,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
     source()?.pause();
   }
 
-  function change(patch: Partial<ClipOptions>) {
+  function change(patch: Partial<ClipOptions & typeof soundDefaults>) {
     pause();
     setOptions(prev=>({...prev,...patch}));
     setResult(undefined);
@@ -59,7 +64,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
       URL.revokeObjectURL(item.url);
       urls.current.delete(item.url);
     }
-    change(items.length && join ? {} : clipDefaults);
+    change(items.length && join ? {} : {...clipDefaults,...soundDefaults});
     if (items[index] !== active) setDuration(undefined);
     setFiles(items);
     setCurrent(index);
@@ -69,7 +74,9 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
     if (!picked.length) return;
     const keep = join ? files : [];
     try {
-      validateClips(mode,[...keep.map(f=>f.file),...picked]);
+      const inputs = [...keep.map(f=>f.file),...picked];
+      if (isSoundMode(mode)) checkSounds(mode,inputs);
+      else validateClips(mode,inputs);
       const added = picked.map(file => {
         const url = URL.createObjectURL(file);
         urls.current.add(url);
@@ -108,10 +115,12 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
         signal.throwIfAborted();
         select(picked);
       } else {
-        const blob = await renderClips(mode,files.map(f=>f.file),options,duration,signal,setStatus);
+        const inputs = files.map(f=>f.file);
+        const blob = isSoundMode(mode) ? await renderSounds(mode,inputs,options,signal,setStatus)
+          : await renderClips(mode,inputs,options,duration,signal,setStatus);
         signal.throwIfAborted();
         setResult({url:URL.createObjectURL(blob),size:blob.size});
-        setStatus(spec.output+" ready. Check the preview before saving.");
+        setStatus(output+" ready. Check the preview before saving.");
       }
     } catch (e) {
       setStatus(signal.aborted ? "Cancelled." : "");
@@ -151,7 +160,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
   const start = Number(options.start);
   const end = options.end === "" ? duration : Number(options.end);
   const length = end === undefined ? undefined : Number((end-start).toFixed(3));
-  const filename = join ? "merged" : (active?.file.name.replace(/\.[^.]+$/,"") ?? "clip") + (cut ? "-trimmed" : "");
+  const filename = join ? "merged" : (active?.file.name.replace(/\.[^.]+$/,"") ?? "clip") + (cut ? "-trimmed" : mode==="remove-audio-from-video" ? "-muted" : "");
   const media = {
     src:active?.url, controls:true, preload:"metadata",
     onLoadedMetadata:(e: React.SyntheticEvent<HTMLMediaElement>)=>loaded(e.currentTarget),
@@ -162,7 +171,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
   return <section className="video-converter-workbench hls-export file-video clip-editor" aria-label={name+" workspace"}>
     <header className="utility-workbench__hero">
       <div><h1>{name}</h1><p>{description}</p></div>
-      <span className="video-converter__engine">LOCAL · {spec.output}</span>
+      <span className="video-converter__engine">LOCAL · {output}</span>
     </header>
     <div className="video-converter__layout">
       <div className="video-source">
@@ -196,14 +205,14 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
             e.target.value = "";
           }}/>
           {!active && <span className="video-converter__drop-icon" aria-hidden="true">+</span>}
-          <b>{join ? active ? "Add more clips" : "Choose or drop videos" : active ? "Choose a different file" : "Choose or drop a file"}</b>
+          <b>{join ? active ? "Add more clips" : audio ? "Choose or drop audio files" : "Choose or drop videos" : active ? "Choose a different file" : "Choose or drop a file"}</b>
           <small>{spec.accepts.replaceAll(","," · ")} · 128 MiB total</small>
         </label>
         {!active && <button className="ghost-button" disabled={busy} onClick={()=>run(true)}>{join ? "Try two sample clips" : "Try sample"}</button>}
         <p className="video-converter__note">Files stay in your browser. The FFmpeg engine loads from jsDelivr on export. Use short files. Encoding stops after five minutes.{!gif && " The sample includes a soft tone."}</p>
       </div>
       <div className="video-converter__settings">
-        <h2>{cut ? "Select a range" : join ? "Merge settings" : "MP4 settings"}</h2>
+        <h2>{isSoundMode(mode) ? (join ? "Join settings" : output+" settings") : cut ? "Select a range" : join ? "Merge settings" : "MP4 settings"}</h2>
         <fieldset disabled={busy}>
           {cut && <>
             <div className="file-video__range">
@@ -227,7 +236,7 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
               <button className="clip-preview" onClick={preview}>Play selection{length && length > 0 ? " · "+length+" s" : ""}</button>
             </>}
           </>}
-          {audio ? <>
+          {isSoundMode(mode) ? <SoundSettings mode={mode} options={options} change={change} filename={active?.file.name} seconds={duration} count={files.length}/> : audio ? <>
             <label>Fade in and out<select value={options.fade} onChange={e=>change({fade:Number(e.target.value)})}>
               <option value="0">Off</option>
               {[0.1,0.25,0.5,1].map(n=><option key={n} value={n}>{n} s each</option>)}
@@ -258,8 +267,8 @@ export function ClipWorkbench({mode,name,description,action}: Props) {
         <p role="status">{status}</p>
         {error && <p role="alert">{error}</p>}
         {busy ? <button className="primary-button" onClick={()=>job.current?.abort()}>Cancel</button> : result ? <>
-          {audio ? <audio controls aria-label="MP3 preview" src={result.url}/> : <video playsInline controls aria-label="MP4 preview" src={result.url}/>}
-          <a className="primary-button" download={filename+"."+spec.output.toLowerCase()} href={result.url}>Download {spec.output} · {size(result.size)}</a>
+          {audio ? <audio controls aria-label={output+" preview"} src={result.url}/> : <video playsInline controls aria-label="MP4 preview" src={result.url}/>}
+          <a className="primary-button" download={filename+"."+output.toLowerCase()} href={result.url}>Download {output} · {size(result.size)}</a>
         </> : <button className="primary-button" disabled={!active || (join && files.length<2)} onClick={()=>run(false)}>{action}</button>}
         {active && !busy && <button className="hls-reset" onClick={()=>update([],0)}>Clear</button>}
       </div>

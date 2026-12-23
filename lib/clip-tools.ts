@@ -37,7 +37,7 @@ export const clipTools: ToolDefinition[] = [
     ],
   },
   {
-    ...common, slug: "mp3-cutter", name: "MP3 Cutter", eyebrow: "Cut an MP3",
+    ...common, category: "Audio", slug: "mp3-cutter", name: "MP3 Cutter", eyebrow: "Cut an MP3",
     seoTitle: "MP3 Cutter Online – Trim Audio with Fade In and Out",
     description: "Trim an MP3 by ear or by time. Preview your selection, soften both ends with a fade and download a new audio clip.",
     seoDescription: "Cut MP3 online for free. Mark the start and end, preview a ringtone or voice clip, add short fades and choose an MP3 bitrate. Audio stays on your device.",

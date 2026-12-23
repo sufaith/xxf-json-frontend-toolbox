@@ -21,6 +21,7 @@ export const clipEditorial: Record<string,ToolEditorial> = {
     overview:["Use the player to find a scene and the two markers to refine its boundaries. The export keeps the time between the markers and encodes a new H.264 MP4."],
     steps:["Choose an MP4, M4V, MOV or WebM and pause at the first frame to keep.", "Set the start and end positions in seconds, then play the selection to check timing.", "Choose rotation and sound settings. Cut the video and review the exported MP4."],
     sections:[
+      {id:"silent",heading:"Share the final clip with captions",paragraphs:["Generate timed captions after trimming so they match the new timeline. If you need to remove the recording’s sound, keep the caption file and make a separate silent MP4."],toolSlugs:["video-to-subtitles","remove-audio-from-video"]},
       {id:"middle",heading:"Remove a section in the middle",paragraphs:["To remove seconds 8 to 12 from a 20-second video, save 0 to 8 first. Keep the source open and change the markers to 12 and 20. Save that second clip separately and join both in order."],toolSlugs:["merge-videos"]},
       {id:"size",heading:"Trim an MP4 before sharing",paragraphs:["Keep the moments that explain the issue. Remove waiting time at the beginning and end, then check the download size. Use a compression target if the upload form still rejects the clip."],toolSlugs:["video-compressor"]},
     ],
@@ -32,6 +33,7 @@ export const clipEditorial: Record<string,ToolEditorial> = {
     overview:["Listen to the original and choose two timestamps. Short fades can soften abrupt changes when a clip begins or ends in the middle of a sustained sound."],
     steps:["Open a local MP3 and pause where the excerpt should start.", "Set both markers and play the selection. For a clean ending, leave a little silence after the last word.", "Choose a fade duration and bitrate. Cut MP3, listen to the saved version and download it."],
     sections:[
+      {id:"assemble",heading:"Join several saved excerpts",paragraphs:["Download each range under a distinct name and arrange the files in Audio Joiner. If you have a WAV original, use WAV to MP3 for a listening copy."],toolSlugs:["audio-joiner","wav-to-mp3"]},
       {id:"ringtone",heading:"Cut a short ringtone from an MP3",paragraphs:["Find the first beat and add the desired length to its timestamp. A clip starting at 12.5 seconds needs an end of 32.5 for a 20-second result. Check the format your phone accepts."],toolSlugs:[]},
       {id:"voice",heading:"Clip speech from a video",paragraphs:["Use MP4 to MP3 to take the audio from a video. If you only need a timed extract, set the range there to avoid a second audio encode. Use this cutter to add fades to an existing MP3."],toolSlugs:["mp4-to-mp3"]},
     ],
