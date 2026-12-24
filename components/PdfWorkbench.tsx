@@ -3,15 +3,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildImagePdf } from "@/lib/pdf-builder";
 import {
+  addPageNumbersToPdfBuffer,
   checkPdfFile,
+  deletePdfPagesBuffer,
+  formatPageNumberLabel,
   inspectPdfPageCount,
   makeSamplePdf,
   mergePdfBuffers,
   optimizePdfStructure,
   parsePageRanges,
   pdfToolSpecs,
+  rotatePdfBuffer,
   splitPdfBuffer,
   splitPdfEveryN,
+  type PageNumberFormat,
+  type PageNumberPosition,
   type PdfToolMode,
 } from "@/lib/pdf-jobs";
 import { formatBytes, sizeDelta } from "@/lib/image-jobs";
@@ -153,8 +159,10 @@ export function PdfWorkbench({ mode, name }: Props) {
   const [pageRangeInput, setPageRangeInput] = useState("1-2");
   const [chunkSize, setChunkSize] = useState(1);
 
-  // PDF to JPG options
-  const [renderMime, setRenderMime] = useState<"image/jpeg" | "image/png">("image/jpeg");
+  // PDF to JPG / PNG options
+  const [renderMime, setRenderMime] = useState<"image/jpeg" | "image/png">(
+    mode === "pdf-to-png" ? "image/png" : "image/jpeg",
+  );
   const [renderScale, setRenderScale] = useState(2);
   const [renderQuality, setRenderQuality] = useState(88);
   const [renderRange, setRenderRange] = useState("");
@@ -169,6 +177,21 @@ export function PdfWorkbench({ mode, name }: Props) {
     filename: string;
     pageCount: number;
   } | null>(null);
+
+  // Rotate options
+  const [rotateAngle, setRotateAngle] = useState<90 | 180 | 270>(90);
+  const [rotateRange, setRotateRange] = useState("");
+
+  // Delete pages options
+  const [deleteRange, setDeleteRange] = useState("2");
+
+  // Page numbers options
+  const [numPosition, setNumPosition] = useState<PageNumberPosition>("bottom-center");
+  const [numFormat, setNumFormat] = useState<PageNumberFormat>("page-n-of-total");
+  const [startFromPage, setStartFromPage] = useState(1);
+  const [firstNumber, setFirstNumber] = useState(1);
+  const [numFontSize, setNumFontSize] = useState(11);
+  const [numMargin, setNumMargin] = useState(24);
 
   const clearRenderedUrls = useCallback((items: RenderedPageItem[]) => {
     for (const item of items) URL.revokeObjectURL(item.url);
@@ -223,6 +246,8 @@ export function PdfWorkbench({ mode, name }: Props) {
         setFiles([first]);
         if (mode === "split-pdf") {
           setPageRangeInput(first.pageCount > 1 ? `1-${Math.min(2, first.pageCount)}` : "1");
+        } else if (mode === "delete-pdf-pages") {
+          setDeleteRange(first.pageCount > 1 ? `${first.pageCount}` : "");
         }
       } else {
         setFiles((prev) => [...prev, ...loaded].slice(0, spec.maxFiles));
@@ -243,16 +268,30 @@ export function PdfWorkbench({ mode, name }: Props) {
           { id: "sample-a", name: "proposal-part-a.pdf", size: a.byteLength, bytes: a, pageCount: 2 },
           { id: "sample-b", name: "appendix-part-b.pdf", size: b.byteLength, bytes: b, pageCount: 2 },
         ]);
-        setStatus("Loaded 2 sample PDFs (4 pages total). Click Merge & download PDF.");
+        setStatus("Loaded 2 sample PDFs (4 pages total). Click Merge to combine.");
       } else if (mode === "split-pdf") {
         const doc = await makeSamplePdf("Quarterly Pack", 4);
         setFiles([{ id: "sample-split", name: "quarterly-pack.pdf", size: doc.byteLength, bytes: doc, pageCount: 4 }]);
         setPageRangeInput("1-2, 4");
         setStatus("Loaded a 4-page sample PDF. Adjust the range or split every page.");
-      } else if (mode === "pdf-to-jpg") {
+      } else if (mode === "pdf-to-jpg" || mode === "pdf-to-png") {
         const doc = await makeSamplePdf("Slide Deck", 2);
         setFiles([{ id: "sample-render", name: "slide-deck.pdf", size: doc.byteLength, bytes: doc, pageCount: 2 }]);
-        setStatus("Loaded a 2-page sample PDF. Click Render pages to convert to JPG/PNG.");
+        setStatus(`Loaded a 2-page sample PDF. Click Render pages to export ${mode === "pdf-to-png" ? "PNG" : "JPG"} images.`);
+      } else if (mode === "rotate-pdf") {
+        const doc = await makeSamplePdf("Scanned Form", 3);
+        setFiles([{ id: "sample-rotate", name: "scanned-form.pdf", size: doc.byteLength, bytes: doc, pageCount: 3 }]);
+        setRotateRange("");
+        setStatus("Loaded a 3-page sample PDF. Pick an angle and click Rotate PDF.");
+      } else if (mode === "delete-pdf-pages") {
+        const doc = await makeSamplePdf("Draft Packet", 4);
+        setFiles([{ id: "sample-delete", name: "draft-packet.pdf", size: doc.byteLength, bytes: doc, pageCount: 4 }]);
+        setDeleteRange("2, 4");
+        setStatus("Loaded a 4-page sample PDF with pages 2, 4 marked for removal.");
+      } else if (mode === "add-page-numbers-to-pdf") {
+        const doc = await makeSamplePdf("Project Brief", 4);
+        setFiles([{ id: "sample-numbers", name: "project-brief.pdf", size: doc.byteLength, bytes: doc, pageCount: 4 }]);
+        setStatus("Loaded a 4-page sample PDF. Choose position/format and click Add page numbers.");
       } else {
         const doc = await makeBitmapHeavySamplePdf();
         setFiles([{ id: "sample-compress", name: "scanned-pages.pdf", size: doc.byteLength, bytes: doc, pageCount: 2 }]);
@@ -446,6 +485,83 @@ export function PdfWorkbench({ mode, name }: Props) {
     }
   };
 
+  const handleRotate = async () => {
+    const src = files[0];
+    if (!src) return;
+    setBusy(true);
+    setError("");
+    const base = src.name.replace(/\.pdf$/i, "") || "document";
+    try {
+      const parsed = parsePageRanges(rotateRange, src.pageCount);
+      if (parsed.error) {
+        setError(parsed.error);
+        return;
+      }
+      const { bytes, rotatedCount } = await rotatePdfBuffer(src.bytes, rotateAngle, parsed.pages);
+      const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
+      triggerDownload(blob, `${base}-rotated.pdf`);
+      setStatus(`Rotated ${rotatedCount} page(s) by ${rotateAngle}° (${formatBytes(blob.size)}) and started download.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to rotate PDF.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleDeletePages = async () => {
+    const src = files[0];
+    if (!src) return;
+    setBusy(true);
+    setError("");
+    const base = src.name.replace(/\.pdf$/i, "") || "document";
+    try {
+      if (!deleteRange.trim()) {
+        setError("Enter at least one page number or range to delete (for example: 2, 4-5).");
+        return;
+      }
+      const parsed = parsePageRanges(deleteRange, src.pageCount);
+      if (parsed.error) {
+        setError(parsed.error);
+        return;
+      }
+      const { bytes, remainingPages } = await deletePdfPagesBuffer(src.bytes, parsed.pages);
+      const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
+      triggerDownload(blob, `${base}-trimmed.pdf`);
+      setStatus(
+        `Removed ${parsed.pages.length} page(s). Exported ${remainingPages} remaining page(s) (${formatBytes(blob.size)}).`,
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to delete pages.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleAddPageNumbers = async () => {
+    const src = files[0];
+    if (!src) return;
+    setBusy(true);
+    setError("");
+    const base = src.name.replace(/\.pdf$/i, "") || "document";
+    try {
+      const { bytes, numberedCount } = await addPageNumbersToPdfBuffer(src.bytes, {
+        position: numPosition,
+        format: numFormat,
+        startFromPage,
+        firstNumber,
+        fontSize: numFontSize,
+        margin: numMargin,
+      });
+      const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
+      triggerDownload(blob, `${base}-numbered.pdf`);
+      setStatus(`Stamped page numbers on ${numberedCount} page(s) (${formatBytes(blob.size)}) and started download.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to add page numbers.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const totalPages = files.reduce((sum, item) => sum + item.pageCount, 0);
 
   return (
@@ -604,21 +720,11 @@ export function PdfWorkbench({ mode, name }: Props) {
             <div style={{ display: "grid", gap: "12px", padding: "14px", border: "1px solid var(--border)", borderRadius: "10px" }}>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
                 <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px" }}>
-                  <input
-                    type="radio"
-                    name="split-mode"
-                    checked={splitMode === "range"}
-                    onChange={() => setSplitMode("range")}
-                  />
+                  <input type="radio" name="split-mode" checked={splitMode === "range"} onChange={() => setSplitMode("range")} />
                   Extract page range into one PDF
                 </label>
                 <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px" }}>
-                  <input
-                    type="radio"
-                    name="split-mode"
-                    checked={splitMode === "every"}
-                    onChange={() => setSplitMode("every")}
-                  />
+                  <input type="radio" name="split-mode" checked={splitMode === "every"} onChange={() => setSplitMode("every")} />
                   Split every N pages (ZIP)
                 </label>
               </div>
@@ -654,7 +760,7 @@ export function PdfWorkbench({ mode, name }: Props) {
             </div>
           )}
 
-          {mode === "pdf-to-jpg" && (
+          {(mode === "pdf-to-jpg" || mode === "pdf-to-png") && (
             <div style={{ display: "grid", gap: "12px", padding: "14px", border: "1px solid var(--border)", borderRadius: "10px" }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "end" }}>
                 <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
@@ -664,8 +770,8 @@ export function PdfWorkbench({ mode, name }: Props) {
                     onChange={(e) => setRenderMime(e.target.value as "image/jpeg" | "image/png")}
                     style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px" }}
                   >
-                    <option value="image/jpeg">JPG (smaller)</option>
                     <option value="image/png">PNG (lossless)</option>
+                    <option value="image/jpeg">JPG (smaller)</option>
                   </select>
                 </label>
                 <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
@@ -684,13 +790,7 @@ export function PdfWorkbench({ mode, name }: Props) {
                 {renderMime === "image/jpeg" && (
                   <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
                     <span>JPG quality ({renderQuality}%)</span>
-                    <input
-                      type="range"
-                      min={50}
-                      max={100}
-                      value={renderQuality}
-                      onChange={(e) => setRenderQuality(Number(e.target.value))}
-                    />
+                    <input type="range" min={50} max={100} value={renderQuality} onChange={(e) => setRenderQuality(Number(e.target.value))} />
                   </label>
                 )}
                 <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
@@ -763,9 +863,7 @@ export function PdfWorkbench({ mode, name }: Props) {
                 <span>Compression preset</span>
                 <select
                   value={compressPreset}
-                  onChange={(e) =>
-                    setCompressPreset(e.target.value as "balanced" | "small" | "high" | "lossless")
-                  }
+                  onChange={(e) => setCompressPreset(e.target.value as "balanced" | "small" | "high" | "lossless")}
                   style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px" }}
                 >
                   <option value="balanced">Balanced (130 DPI, 76% JPG — recommended for scans)</option>
@@ -795,6 +893,146 @@ export function PdfWorkbench({ mode, name }: Props) {
                   {sizeDelta(compressResult.originalBytes, compressResult.outputBytes).label})
                 </div>
               )}
+            </div>
+          )}
+
+          {mode === "rotate-pdf" && (
+            <div style={{ display: "grid", gap: "12px", padding: "14px", border: "1px solid var(--border)", borderRadius: "10px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "end" }}>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>Rotation angle</span>
+                  <select
+                    value={rotateAngle}
+                    onChange={(e) => setRotateAngle(Number(e.target.value) as 90 | 180 | 270)}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px" }}
+                  >
+                    <option value={90}>90° clockwise</option>
+                    <option value={180}>180° (flip upside down)</option>
+                    <option value={270}>90° counter-clockwise (270°)</option>
+                  </select>
+                </label>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>Pages (blank = all 1–{files[0].pageCount})</span>
+                  <input
+                    type="text"
+                    value={rotateRange}
+                    onChange={(e) => setRotateRange(e.target.value)}
+                    placeholder={`1-${files[0].pageCount}`}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px", width: "180px" }}
+                  />
+                </label>
+              </div>
+              <div>
+                <button type="button" className="primary-button" onClick={handleRotate} disabled={busy}>
+                  {busy ? "Rotating..." : "Rotate & download PDF"}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {mode === "delete-pdf-pages" && (
+            <div style={{ display: "grid", gap: "12px", padding: "14px", border: "1px solid var(--border)", borderRadius: "10px" }}>
+              <label style={{ display: "grid", gap: "4px", maxWidth: "360px", fontSize: "13px" }}>
+                <span>Pages to remove (1–{files[0].pageCount}, e.g. 2, 4-5)</span>
+                <input
+                  type="text"
+                  value={deleteRange}
+                  onChange={(e) => setDeleteRange(e.target.value)}
+                  placeholder="2, 4"
+                  style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px" }}
+                />
+              </label>
+              <div>
+                <button type="button" className="primary-button" onClick={handleDeletePages} disabled={busy}>
+                  {busy ? "Removing..." : "Remove pages & download PDF"}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {mode === "add-page-numbers-to-pdf" && (
+            <div style={{ display: "grid", gap: "12px", padding: "14px", border: "1px solid var(--border)", borderRadius: "10px" }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "end" }}>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>Position</span>
+                  <select
+                    value={numPosition}
+                    onChange={(e) => setNumPosition(e.target.value as PageNumberPosition)}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px" }}
+                  >
+                    <option value="bottom-center">Bottom center</option>
+                    <option value="bottom-right">Bottom right</option>
+                    <option value="bottom-left">Bottom left</option>
+                    <option value="top-right">Top right</option>
+                    <option value="top-center">Top center</option>
+                  </select>
+                </label>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>Label format</span>
+                  <select
+                    value={numFormat}
+                    onChange={(e) => setNumFormat(e.target.value as PageNumberFormat)}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px" }}
+                  >
+                    <option value="page-n-of-total">Page 1 of {files[0].pageCount}</option>
+                    <option value="n-of-total">1 / {files[0].pageCount}</option>
+                    <option value="page-n">Page 1</option>
+                    <option value="n">1</option>
+                  </select>
+                </label>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>Start on page</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={files[0].pageCount}
+                    value={startFromPage}
+                    onChange={(e) => setStartFromPage(Math.max(1, Number(e.target.value) || 1))}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px", width: "90px" }}
+                  />
+                </label>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>First number</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={9999}
+                    value={firstNumber}
+                    onChange={(e) => setFirstNumber(Math.max(1, Number(e.target.value) || 1))}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px", width: "90px" }}
+                  />
+                </label>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>Font size (pt)</span>
+                  <input
+                    type="number"
+                    min={8}
+                    max={28}
+                    value={numFontSize}
+                    onChange={(e) => setNumFontSize(Math.max(8, Math.min(28, Number(e.target.value) || 11)))}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px", width: "80px" }}
+                  />
+                </label>
+                <label style={{ display: "grid", gap: "4px", fontSize: "13px" }}>
+                  <span>Margin (pt)</span>
+                  <input
+                    type="number"
+                    min={12}
+                    max={72}
+                    value={numMargin}
+                    onChange={(e) => setNumMargin(Math.max(12, Math.min(72, Number(e.target.value) || 24)))}
+                    style={{ padding: "8px 10px", border: "1px solid var(--border)", borderRadius: "8px", width: "80px" }}
+                  />
+                </label>
+              </div>
+              <div style={{ fontSize: "12px", color: "var(--muted)" }}>
+                Preview label: <strong>{formatPageNumberLabel(firstNumber, firstNumber + Math.max(0, files[0].pageCount - startFromPage), numFormat)}</strong>
+              </div>
+              <div>
+                <button type="button" className="primary-button" onClick={handleAddPageNumbers} disabled={busy}>
+                  {busy ? "Stamping..." : "Add page numbers & download PDF"}
+                </button>
+              </div>
             </div>
           )}
         </div>

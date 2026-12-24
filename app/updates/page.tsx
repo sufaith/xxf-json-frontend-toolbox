@@ -10,6 +10,16 @@ export const metadata: Metadata = {
 const updates = [
   {
     date: "2026-12-23",
+    title: "Advanced PDF tools and dedicated workflow hubs",
+    summary: "Four more local PDF utilities plus five topic collection hubs connecting tools and guides.",
+    changes: [
+      "Rotate PDF pages permanently, delete unwanted pages, stamp vector page numbers and export lossless high-DPI PNGs",
+      "Published dedicated /collections/ hubs for PDF Tools, Image Tools, Video Tools, Audio Tools and JSON & Developer Tools",
+      "Connected tool breadcrumbs, homepage navigation, XML/HTML sitemaps and llms.txt to every hub",
+    ],
+  },
+  {
+    date: "2026-12-23",
     title: "PDF toolkit and HEIC / SVG / AVIF / Cropper tools",
     summary: "Eight browser-local tools covering PDF merging, splitting, rendering, compression and modern image formats.",
     changes: [

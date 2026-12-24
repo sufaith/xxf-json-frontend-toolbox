@@ -13,11 +13,13 @@ export type ToolExample = {
 
 import { imageExamples } from "./image-editorial.ts";
 import { pdfAndFormatExamples } from "./pdf-and-format-editorial.ts";
+import { pdfExtraExamples } from "./pdf-extra-editorial.ts";
 import { audioExamples } from "./audio-editorial.ts";
 import { clipExamples } from "./clip-editorial.ts";
 import { videoExamples } from "./video-editorial.ts";
 
 export const toolExamples: Record<string, ToolExample> = {
+  ...pdfExtraExamples,
   ...pdfAndFormatExamples,
   ...imageExamples,
   ...audioExamples,

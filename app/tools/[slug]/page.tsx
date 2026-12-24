@@ -38,6 +38,7 @@ import { toolEditorial } from "@/lib/tool-editorial";
 import { toolResults } from "@/lib/tool-results";
 import { toolVerification } from "@/lib/tool-verification";
 import { toolExamples } from "@/lib/tool-examples";
+import { collectionHubForTool } from "@/lib/collections";
 import { getRelatedTools, toolMap, tools } from "@/lib/tools";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -88,6 +89,7 @@ export default async function ToolPage({ params }: Props) {
   if (!example) notFound();
   const verification = toolVerification[tool.slug];
   if (!verification) notFound();
+  const hub = collectionHubForTool(tool.slug);
   const related = getRelatedTools(tool);
   const relatedGuides = editorial.guideSlugs.map((guideSlug) => guideMap.get(guideSlug)).filter((guide): guide is Guide => Boolean(guide));
   const references = Array.from(new Map([...(editorial.references ?? []), ...relatedGuides.flatMap((guide) => guide.references)].map((reference) => [reference.url, reference])).values()).slice(0, 4);
@@ -254,7 +256,7 @@ export default async function ToolPage({ params }: Props) {
 
       <section className="tool-editorial shell" aria-labelledby="tool-guide-title">
         <article className="tool-editorial__article prose">
-          <nav className="tool-breadcrumbs" aria-label="Breadcrumb"><Link href="/">All tools</Link><span>/</span><span>{tool.category}</span><span>/</span><span>{tool.name}</span></nav>
+          <nav className="tool-breadcrumbs" aria-label="Breadcrumb"><Link href="/">All tools</Link><span>/</span>{hub ? <Link href={`/collections/${hub.slug}/`}>{hub.name}</Link> : <span>{tool.category}</span>}<span>/</span><span>{tool.name}</span></nav>
           <span className="kicker">Practical guide</span>
           <h2 id="tool-guide-title">How to use {tool.name}</h2>
           {editorial.sections?.some((section) => section.id) && <nav className="tool-task-links" aria-label="Common tasks"><ul>{editorial.sections.filter((section) => section.id).map((section) => <li key={section.id}><a href={`#${section.id}`}>{section.heading}</a></li>)}</ul></nav>}

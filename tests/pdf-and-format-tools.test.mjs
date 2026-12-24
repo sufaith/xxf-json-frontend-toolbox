@@ -78,7 +78,7 @@ test("computeCropBox and clampCropRect preserve centered ratios and pixel bounds
 });
 
 test("PDF and advanced image file validation and naming cover all eight tools", () => {
-  assert.equal(pdfToolModes.length, 4);
+  assert.equal(pdfToolModes.length, 8);
   assert.equal(advancedImageModes.length, 4);
   assert.equal(checkPdfFile({ name: "report.pdf", type: "application/pdf", size: 2048 }, "merge-pdf"), null);
   assert.match(checkPdfFile({ name: "photo.jpg", type: "image/jpeg", size: 2048 }, "split-pdf") ?? "", /not a PDF/i);

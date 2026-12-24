@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { collectionHubs } from "@/lib/collections";
 import { guides } from "@/lib/guides";
 import { tools } from "@/lib/tools";
 
@@ -9,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: "https://xxf.app/", lastModified: new Date("2026-12-23T00:00:00.000Z"), changeFrequency: "weekly", priority: 1 },
     { url: "https://xxf.app/guides/", lastModified: new Date("2026-12-23T00:00:00.000Z"), changeFrequency: "weekly", priority: 0.8 },
+    ...collectionHubs.map((hub) => ({ url: `${["https:", "", "xxf.app"].join("/")}/collections/${hub.slug}/`, lastModified: new Date(`${hub.updated}T00:00:00.000Z`), changeFrequency: "weekly" as const, priority: 0.9 })),
     ...tools.map((tool) => ({ url: `https://xxf.app/tools/${tool.slug}/`, lastModified: new Date(`${tool.contentUpdated ?? (tool.slug === "qr-code-decoder" ? "2026-11-27" : "2026-10-06")}T00:00:00.000Z`), changeFrequency: "monthly" as const, priority: 0.85 })),
     ...guides.map((guide) => ({ url: `https://xxf.app/guides/${guide.slug}/`, lastModified: new Date(`${guide.updated}T00:00:00.000Z`), changeFrequency: "monthly" as const, priority: 0.72 })),
     { url: "https://xxf.app/site-map/", lastModified: new Date("2026-12-23T00:00:00.000Z"), changeFrequency: "monthly", priority: 0.5 },

@@ -1,10 +1,14 @@
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, StandardFonts, degrees, rgb } from "pdf-lib";
 
 export const pdfToolModes = [
   "merge-pdf",
   "split-pdf",
   "pdf-to-jpg",
+  "pdf-to-png",
   "compress-pdf",
+  "rotate-pdf",
+  "delete-pdf-pages",
+  "add-page-numbers-to-pdf",
 ] as const;
 
 export type PdfToolMode = (typeof pdfToolModes)[number];
@@ -67,6 +71,21 @@ export const pdfToolSpecs: Record<PdfToolMode, PdfToolSpec> = {
       "Nothing is uploaded",
     ],
   },
+  "pdf-to-png": {
+    badge: "PNG",
+    accepts: "application/pdf,.pdf",
+    maxFiles: 1,
+    maxBytes: MAX_PDF_BYTES,
+    outputLabel: "PNG",
+    subtitle: "Export PDF pages as lossless high-DPI PNG images locally",
+    features: [
+      "Lossless PNG export with zero JPEG artifacts",
+      "72 to 216 DPI resolution scale",
+      "Optional page range selection",
+      "Single page or batch ZIP download",
+      "Nothing is uploaded",
+    ],
+  },
   "compress-pdf": {
     badge: "PDF",
     accepts: "application/pdf,.pdf",
@@ -79,6 +98,51 @@ export const pdfToolSpecs: Record<PdfToolMode, PdfToolSpec> = {
       "Before and after byte comparison",
       "Warns when output is larger than source",
       "Keeps every page private in browser",
+      "Nothing is uploaded",
+    ],
+  },
+  "rotate-pdf": {
+    badge: "PDF",
+    accepts: "application/pdf,.pdf",
+    maxFiles: 1,
+    maxBytes: MAX_PDF_BYTES,
+    outputLabel: "Rotated PDF",
+    subtitle: "Rotate all or selected PDF pages by 90°, 180° or 270° permanently",
+    features: [
+      "Rotate 90° clockwise, 180° or 90° counter-clockwise",
+      "Apply to all pages or specific page ranges",
+      "Lossless rotation keeps vector text selectable",
+      "Instant local PDF download",
+      "Nothing is uploaded",
+    ],
+  },
+  "delete-pdf-pages": {
+    badge: "PDF",
+    accepts: "application/pdf,.pdf",
+    maxFiles: 1,
+    maxBytes: MAX_PDF_BYTES,
+    outputLabel: "Trimmed PDF",
+    subtitle: "Remove unwanted pages or ranges from a PDF locally",
+    features: [
+      "Delete single pages or ranges (e.g. 2, 4-5)",
+      "Shows remaining page count before export",
+      "Lossless vector page preservation",
+      "Blocks removing every page accidentally",
+      "Nothing is uploaded",
+    ],
+  },
+  "add-page-numbers-to-pdf": {
+    badge: "PDF",
+    accepts: "application/pdf,.pdf",
+    maxFiles: 1,
+    maxBytes: MAX_PDF_BYTES,
+    outputLabel: "Numbered PDF",
+    subtitle: "Stamp clean vector page numbers onto PDF pages locally",
+    features: [
+      "Bottom or top alignment (left, center, right)",
+      "Formats: 1, Page 1, 1 / N, Page 1 of N",
+      "Skip cover page and customize starting number",
+      "Crisp embedded Helvetica vector text",
       "Nothing is uploaded",
     ],
   },
@@ -218,6 +282,116 @@ export async function splitPdfEveryN(
   return chunks;
 }
 
+export async function rotatePdfBuffer(
+  buffer: Uint8Array,
+  angle: 90 | 180 | 270,
+  oneBasedPages?: number[],
+): Promise<{ bytes: Uint8Array; rotatedCount: number }> {
+  const doc = await PDFDocument.load(buffer, { ignoreEncryption: false });
+  const total = doc.getPageCount();
+  const targetPages =
+    oneBasedPages && oneBasedPages.length > 0
+      ? oneBasedPages
+      : Array.from({ length: total }, (_, i) => i + 1);
+  let rotatedCount = 0;
+  for (const p of targetPages) {
+    if (p < 1 || p > total) throw new Error(`Page ${p} out of range (1–${total}).`);
+    const page = doc.getPage(p - 1);
+    const current = page.getRotation().angle;
+    page.setRotation(degrees((current + angle) % 360));
+    rotatedCount++;
+  }
+  const bytes = await doc.save({ useObjectStreams: true });
+  return { bytes, rotatedCount };
+}
+
+export async function deletePdfPagesBuffer(
+  buffer: Uint8Array,
+  oneBasedPagesToDelete: number[],
+): Promise<{ bytes: Uint8Array; remainingPages: number }> {
+  const src = await PDFDocument.load(buffer, { ignoreEncryption: false });
+  const total = src.getPageCount();
+  const deleteSet = new Set(oneBasedPagesToDelete);
+  const keepIndices: number[] = [];
+  for (let p = 1; p <= total; p++) {
+    if (!deleteSet.has(p)) keepIndices.push(p - 1);
+  }
+  if (keepIndices.length === 0) {
+    throw new Error("Cannot delete every page in the PDF. Leave at least 1 page.");
+  }
+  const out = await PDFDocument.create();
+  const copied = await out.copyPages(src, keepIndices);
+  for (const page of copied) out.addPage(page);
+  const bytes = await out.save({ useObjectStreams: true });
+  return { bytes, remainingPages: copied.length };
+}
+
+export type PageNumberPosition =
+  | "bottom-center"
+  | "bottom-right"
+  | "bottom-left"
+  | "top-right"
+  | "top-center";
+
+export type PageNumberFormat = "n" | "page-n" | "n-of-total" | "page-n-of-total";
+
+export function formatPageNumberLabel(
+  displayNumber: number,
+  displayTotal: number,
+  format: PageNumberFormat,
+): string {
+  if (format === "n") return `${displayNumber}`;
+  if (format === "page-n") return `Page ${displayNumber}`;
+  if (format === "n-of-total") return `${displayNumber} / ${displayTotal}`;
+  return `Page ${displayNumber} of ${displayTotal}`;
+}
+
+export async function addPageNumbersToPdfBuffer(
+  buffer: Uint8Array,
+  options: {
+    position: PageNumberPosition;
+    format: PageNumberFormat;
+    startFromPage: number;
+    firstNumber: number;
+    fontSize: number;
+    margin: number;
+  },
+): Promise<{ bytes: Uint8Array; numberedCount: number }> {
+  const doc = await PDFDocument.load(buffer, { ignoreEncryption: false });
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const total = doc.getPageCount();
+  const startIdx = Math.max(0, Math.min(total - 1, Math.floor(options.startFromPage) - 1));
+  const fontSize = Math.max(8, Math.min(36, options.fontSize));
+  const margin = Math.max(12, Math.min(72, options.margin));
+  const numberedTotal = total - startIdx;
+  const displayTotal = options.firstNumber + numberedTotal - 1;
+
+  let numberedCount = 0;
+  for (let i = startIdx; i < total; i++) {
+    const page = doc.getPage(i);
+    const { width, height } = page.getSize();
+    const displayNum = options.firstNumber + (i - startIdx);
+    const text = formatPageNumberLabel(displayNum, displayTotal, options.format);
+    const textWidth = font.widthOfTextAtSize(text, fontSize);
+
+    let x = (width - textWidth) / 2;
+    if (options.position.endsWith("left")) x = margin;
+    else if (options.position.endsWith("right")) x = Math.max(margin, width - textWidth - margin);
+
+    const y = options.position.startsWith("top") ? Math.max(margin, height - margin - fontSize) : margin;
+    page.drawText(text, {
+      x,
+      y,
+      size: fontSize,
+      font,
+      color: rgb(0.2, 0.23, 0.29),
+    });
+    numberedCount++;
+  }
+  const bytes = await doc.save({ useObjectStreams: true });
+  return { bytes, numberedCount };
+}
+
 export async function optimizePdfStructure(buffer: Uint8Array): Promise<Uint8Array> {
   const src = await PDFDocument.load(buffer, { ignoreEncryption: false });
   const out = await PDFDocument.create();
@@ -275,7 +449,7 @@ export async function makeSamplePdf(title: string, pageCount: number): Promise<U
       font: bold,
       color: rgb(0.12, 0.16, 0.24),
     });
-    page.drawText("Use Merge PDF, Split PDF, PDF to JPG or Compress PDF to test local processing.", {
+    page.drawText("Test local PDF merging, splitting, rotation, page deletion, numbering and image export.", {
       x: 84,
       y: 576,
       size: 11,

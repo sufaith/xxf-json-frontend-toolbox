@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { collectionHubs } from "@/lib/collections";
 import { guides } from "@/lib/guides";
 import { categories, tools } from "@/lib/tools";
 
@@ -19,6 +20,12 @@ export default function SiteMapPage() {
           <p>Open any tool directly. Most conversions run on your device; network-dependent tools state exactly which URL or stream host receives a request.</p>
         </div>
         <div className="site-map-page__groups">
+          <section className="site-map-page__group">
+            <h2>Tool hubs</h2>
+            <nav aria-label="Tool hubs">
+              {collectionHubs.map((hub) => <Link href={`/collections/${hub.slug}/`} key={hub.slug}>{hub.name} ({hub.toolSlugs.length})</Link>)}
+            </nav>
+          </section>
           {categories.map((category) => (
             <section className="site-map-page__group" key={category}>
               <h2>{category} tools</h2>

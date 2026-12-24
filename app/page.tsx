@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSenseScript } from "@/components/AdSenseScript";
 import { ToolExplorer } from "@/components/ToolExplorer";
+import { collectionHubs } from "@/lib/collections";
 import { guides } from "@/lib/guides";
 import { toolResults } from "@/lib/tool-results";
 import { tools } from "@/lib/tools";
@@ -43,6 +44,38 @@ const homeFaqs = [
 ];
 
 const taskRoutes = [
+  {
+    title: "Rotate PDF pages",
+    text: "Fix sideways or upside-down PDF pages permanently by 90°, 180° or 270° locally.",
+    guide: "rotate-pdf-pages-permanently",
+    tool: "rotate-pdf",
+    guideLabel: "Rotate PDF pages permanently without uploading",
+    label: "Open Rotate PDF",
+  },
+  {
+    title: "Delete PDF pages",
+    text: "Remove blank or unwanted sheets from a PDF losslessly in your browser.",
+    guide: "remove-pages-from-pdf-without-uploading",
+    tool: "delete-pdf-pages",
+    guideLabel: "Delete unwanted pages from a PDF privately",
+    label: "Open Delete PDF Pages",
+  },
+  {
+    title: "Add page numbers to PDF",
+    text: "Stamp vector Page 1 of N numbering with cover-page skipping locally.",
+    guide: "add-page-numbers-to-pdf-documents",
+    tool: "add-page-numbers-to-pdf",
+    guideLabel: "Add page numbers and skip the cover page",
+    label: "Open Add Page Numbers to PDF",
+  },
+  {
+    title: "Convert PDF to PNG",
+    text: "Export lossless high-DPI PNG images from PDF tables, slides and diagrams.",
+    guide: "convert-pdf-to-lossless-png-images",
+    tool: "pdf-to-png",
+    guideLabel: "When lossless PNG beats JPG for PDF pages",
+    label: "Open PDF to PNG Converter",
+  },
   {
     title: "Merge PDF files",
     text: "Combine multiple PDFs in order while keeping selectable vector text intact.",
@@ -554,6 +587,20 @@ export default function Home() {
           </dl>
         </header>
         <ToolExplorer />
+      </section>
+
+      <section className="home-value-section shell" aria-labelledby="collection-hubs-title">
+        <div className="section-heading"><div><span className="kicker">Browse by workflow suite</span><h2 id="collection-hubs-title">Dedicated tool hubs</h2></div></div>
+        <div className="guide-grid">
+          {collectionHubs.map((hub, index) => (
+            <Link className="guide-card" href={`/collections/${hub.slug}/`} key={hub.slug}>
+              <span>{String(index + 1).padStart(2, "0")} · {hub.toolSlugs.length} tools</span>
+              <h3>{hub.name}</h3>
+              <p>{hub.intro}</p>
+              <b>Open hub ↗</b>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="home-value-section shell" aria-labelledby="task-routes-title">

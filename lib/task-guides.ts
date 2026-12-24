@@ -1,5 +1,6 @@
 import { imageGuides } from "./image-guides.ts";
 import { pdfAndFormatGuides } from "./pdf-and-format-guides.ts";
+import { pdfExtraGuides } from "./pdf-extra-guides.ts";
 import { audioGuides } from "./audio-guides.ts";
 import { clipGuides } from "./clip-guides.ts";
 import { videoGuides } from "./video-guides.ts";
@@ -14,6 +15,7 @@ import { practicalGuides } from "./practical-tools-content.ts";
 import { textAnalysisGuides } from "./text-analysis-content.ts";
 
 export const taskGuides: Guide[] = [
+  ...pdfExtraGuides,
   ...pdfAndFormatGuides,
   ...imageGuides,
   ...audioGuides,

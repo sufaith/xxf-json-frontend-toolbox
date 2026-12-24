@@ -30,6 +30,19 @@ XXF Tools is a free, browser-based JSON, frontend, image, audio and video toolbo
 - JWT Decoder: https://xxf.app/tools/jwt-decoder/
 - QR Code Decoder: https://xxf.app/tools/qr-code-decoder/
 - Image Compressor: https://xxf.app/tools/image-compressor/
+- PDF Tools Hub: https://xxf.app/collections/pdf-tools/
+- Image Tools Hub: https://xxf.app/collections/image-tools/
+- Video Tools Hub: https://xxf.app/collections/video-tools/
+- Audio Tools Hub: https://xxf.app/collections/audio-tools/
+- JSON & Developer Tools Hub: https://xxf.app/collections/json-developer-tools/
+- Rotate PDF: https://xxf.app/tools/rotate-pdf/
+- Delete PDF Pages: https://xxf.app/tools/delete-pdf-pages/
+- Add Page Numbers to PDF: https://xxf.app/tools/add-page-numbers-to-pdf/
+- PDF to PNG Converter: https://xxf.app/tools/pdf-to-png/
+- Rotate PDF pages permanently: https://xxf.app/guides/rotate-pdf-pages-permanently/
+- Delete unwanted PDF pages privately: https://xxf.app/guides/remove-pages-from-pdf-without-uploading/
+- Add page numbers to PDF documents: https://xxf.app/guides/add-page-numbers-to-pdf-documents/
+- Convert PDF pages to lossless PNG: https://xxf.app/guides/convert-pdf-to-lossless-png-images/
 - Merge PDF: https://xxf.app/tools/merge-pdf/
 - Split PDF: https://xxf.app/tools/split-pdf/
 - PDF to JPG Converter: https://xxf.app/tools/pdf-to-jpg/

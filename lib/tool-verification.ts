@@ -16,11 +16,13 @@ export type ToolVerification = {
 
 import { imageVerification } from "./image-editorial.ts";
 import { pdfAndFormatVerification } from "./pdf-and-format-editorial.ts";
+import { pdfExtraVerification } from "./pdf-extra-editorial.ts";
 import { audioVerification } from "./audio-editorial.ts";
 import { clipVerification } from "./clip-editorial.ts";
 import { videoVerification } from "./video-editorial.ts";
 
 export const toolVerification: Record<string, ToolVerification> = {
+  ...pdfExtraVerification,
   ...pdfAndFormatVerification,
   ...imageVerification,
   ...audioVerification,
