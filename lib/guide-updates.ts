@@ -79,7 +79,7 @@ export const guideUpdates: Record<string, GuideUpdate> = {
   },
   "frontend-encoding-cheat-sheet": {
     "title": "URL Encoding vs Base64 vs HTML Entities: A Practical Guide",
-    "description": "Choose URL encoding, Base64 or HTML entities for the destination. Compare Unicode handling, query values and repeated encoding with worked examples.",
+    "description": "Compare Base64, Base64URL, percent encoding and HTML entities. See why plus signs turn into spaces in query strings and how to preserve the original text.",
     "summary": "Choose encoding for the destination: percent encoding for URL components, Base64 for byte-to-text transport and HTML escaping for text contexts. None of these replaces encryption, authorization or validation.",
     "relatedGuides": [
       "debug-jwt-tokens-safely",
@@ -102,7 +102,7 @@ export const guideUpdates: Record<string, GuideUpdate> = {
   },
   "debug-jwt-tokens-safely": {
     "title": "How to Decode a JWT: Claims, Expiry and Verification",
-    "description": "Inspect JWT headers, payloads and expiry timestamps locally. Understand Base64URL decoding and the verification checks needed before trusting token claims.",
+    "description": "Read JWT headers and payloads with a sample token. Calculate lifetime from iat and exp, compare time remaining and learn what decoding can establish.",
     "summary": "Decoding makes a JWT readable; it does not establish validity. Inspect the header and claims, interpret time claims as seconds, and verify the signature and claim policy in the application before granting access.",
     "relatedGuides": [
       "unix-timestamps-without-timezone-bugs",
@@ -121,7 +121,7 @@ export const guideUpdates: Record<string, GuideUpdate> = {
   },
   "diagnose-http-redirect-chains": {
     "title": "How to Test a 301 Redirect and Find Extra Hops",
-    "description": "Follow a real www redirect, check for lost query parameters and tell a direct 301 from a chain that ends on the wrong page. Includes a curl example.",
+    "description": "Compare HTTP and HTTPS redirects with a real www example. Find extra hops and lost query parameters, then check the first response with curl.",
     "summary": "Write down the destination before you run the test. Check three things independently. Did the old URL send a 301? Did it point directly to the replacement? Did that page return the content you expected?",
     "relatedGuides": [
       "frontend-encoding-cheat-sheet",

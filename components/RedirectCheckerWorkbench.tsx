@@ -62,7 +62,7 @@ export function RedirectCheckerWorkbench() {
   return (
     <section className="utility-workbench utility-workbench--redirect-checker" aria-label="Redirect Checker workspace">
       <header className="utility-workbench__hero">
-        <div><h1>Redirect Chain Checker</h1><p>Trace every HTTP redirect, find where query parameters change and check the final URL against your target.</p></div>
+        <div><h1>Redirect Chain Checker</h1><p>Test a URL for 301 or 302 redirects. See each hop, check the HTTP to HTTPS upgrade and find lost query parameters.</p></div>
       </header>
       <form className="redirect-checker__form" onSubmit={checkRedirects}>
         <label htmlFor="redirect-checker-input">URL to check</label>
@@ -80,6 +80,14 @@ export function RedirectCheckerWorkbench() {
             setUserAgent("default");
           }}>Load 301 example</button>
         </div>
+        <div>
+          <button className="redirect-example" type="button" disabled={isChecking} onClick={() => {
+            resetTrace();
+            setInput("http://www.xxf.app/tools/url-parser/?ref=demo");
+            setExpected("https://xxf.app/tools/url-parser/?ref=demo");
+            setUserAgent("default");
+          }}>Load HTTP to HTTPS example</button>
+        </div>
         <div className="redirect-checker__agents" aria-label="Browser user agent">
           {userAgents.map(([value, label]) => <label key={value} className={userAgent === value ? "is-active" : ""}><input type="radio" name="redirect-user-agent" value={value} checked={userAgent === value} onChange={() => { resetTrace(); setUserAgent(value); }} disabled={isChecking} /><span>{label}</span></label>)}
         </div>
@@ -90,6 +98,7 @@ export function RedirectCheckerWorkbench() {
         <div className="redirect-checker__results" aria-live="polite">
           <div className="redirect-summary">
             <h2>{report.headline}</h2>
+            {report.upgrade && <p>{report.upgrade}</p>}
             <p>{report.count} {report.count === 1 ? "redirect" : "redirects"}{report.final && <> · Final HTTP {report.final.status}</>}</p>
             {report.final && <p>Final URL <code>{report.final.url}</code></p>}
             {report.matches !== null && <strong>{report.matches ? "Expected URL matches" : "URL mismatch"}</strong>}

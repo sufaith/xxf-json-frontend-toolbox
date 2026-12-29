@@ -21,6 +21,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const [output, setOutput] = useState("");
   const [jwtCheckedAt, setJwtCheckedAt] = useState<number | null>(null);
   const [conversionError, setConversionError] = useState("");
+  const [base64Url, setBase64Url] = useState(false);
   const [formValue, setFormValue] = useState(false);
   const [expectedRoot, setExpectedRoot] = useState<"any" | "object" | "array">("any");
   const [direction, setDirection] = useState(0);
@@ -38,7 +39,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
   const copyFeedbackTimerRef = useRef<number | null>(null);
 
   const execute = useCallback(async () => {
-    if ((!input || (!input.trim() && tool.slug !== "url-encoder-decoder")) && !["sha256-hash", "json-escape-unescape"].includes(tool.slug)) {
+    if ((!input || (!input.trim() && tool.slug !== "url-encoder-decoder" && tool.slug !== "base64-encoder-decoder")) && !["sha256-hash", "json-escape-unescape"].includes(tool.slug)) {
       setOutput("");
       setJwtCheckedAt(null);
       setConversionError("");
@@ -46,7 +47,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       return;
     }
     try {
-      const result = preserve ? prettySource(input, indent) : await runTool(tool.slug, input, { direction, indent, formValue, expectedRoot });
+      const result = preserve ? prettySource(input, indent) : await runTool(tool.slug, input, { direction, indent, formValue, base64Url, expectedRoot });
       setOutput(result);
       if (tool.slug === "jwt-decoder") setJwtCheckedAt(Date.now());
       setConversionError("");
@@ -59,7 +60,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       setConversionError(error instanceof Error ? error.message : "Conversion failed.");
       setMessage(error instanceof Error ? error.message : "Conversion failed.");
     }
-  }, [direction, indent, input, tool.slug, preserve, formValue, expectedRoot]);
+  }, [direction, indent, input, tool.slug, preserve, formValue, base64Url, expectedRoot]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => void execute(), 220);
@@ -168,7 +169,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
 
   async function loadSample() {
     const sample = ["base64-encoder-decoder", "json-escape-unescape", "url-encoder-decoder"].includes(tool.slug) && direction === 1
-      ? await runTool(tool.slug, tool.sample, { direction: 0, formValue })
+      ? await runTool(tool.slug, tool.sample, { direction: 0, formValue, base64Url })
       : tool.sample;
     setInput(sample);
   }
@@ -190,7 +191,8 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
       </div>
 
       {tool.slug === "jwt-decoder" && <div className="json-format-mode">
-        <span>Decode a synthetic JWT or Bearer header. Compare audience and expiry locally. Never paste a live credential.</span>
+        <span>Decode a test JWT or Bearer header locally. Never paste a live credential.</span>
+        <button type="button" onClick={() => setInput("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJkZW1vIiwiaWF0IjoxNzM1Njg5NjAwLCJleHAiOjE3MzU2OTMyMDB9.signature")}>Try an expired JWT</button>
         <button type="button" onClick={() => setInput("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOlsicmVwb3J0cy1hcGkiLCJmaWxlcy1hcGkiXSwic3ViIjoiZGVtbyIsImV4cCI6MTg5MzQ1NjAwMH0.signature")}>Try an audience example</button>
       </div>}
 
@@ -212,7 +214,18 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
         <span>Already have a UUID or GUID?</span><Link href="/tools/uuid-validator/">Check version and duplicates →</Link>
       </div>}
       {tool.slug === "base64-encoder-decoder" && <div className="json-format-mode">
-        <span>Working with an image or data URL?</span><Link href="/tools/image-to-base64/">Open Image to Base64 →</Link>
+        <label><input type="checkbox" checked={base64Url} onChange={event => {
+          setOutput("");
+          setBase64Url(event.target.checked);
+        }} /> URL-safe Base64 (Base64URL)</label>
+        <span>{base64Url ? "Encode with - and _ without padding. Decode with or without valid padding." : "Standard Base64 uses + and / with = padding when needed."}</span>
+        <button type="button" onClick={() => {
+          setDirection(0);
+          setBase64Url(true);
+          setInput("???>>>!");
+          setMobilePanel("output");
+        }}>Try Base64URL</button>
+        <Link href="/tools/image-to-base64/">Open Image to Base64 →</Link>
       </div>}
 
       {tool.slug === "url-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Could not convert this value: {conversionError}. Check for incomplete percent escapes or invalid UTF-8 and restore the original input.</p>}
@@ -239,7 +252,7 @@ export function ToolWorkbench({ initialSlug, compact = false }: Props) {
 
       {["uuid-generator", "uuid-validator", "sha256-hash"].includes(tool.slug) && conversionError && <p className="workbench__error" role="alert">{conversionError}</p>}
 
-      {tool.slug === "base64-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Base64 conversion failed: {conversionError}. Use standard Base64 containing UTF-8 text, without a data URL prefix.</p>}
+      {tool.slug === "base64-encoder-decoder" && conversionError && <p className="workbench__error" role="alert">Base64 conversion failed: {conversionError}. Use {base64Url ? "URL-safe Base64" : "standard Base64"} containing UTF-8 text, without a data URL prefix.</p>}
       {tool.slug === "json-to-typescript" && conversionError && <p className="workbench__error" role="alert">Could not generate TypeScript: {conversionError}. Paste valid JSON and fix the first syntax error.</p>}
       {tool.slug === "yaml-to-json" && conversionError && <p className="workbench__error" role="alert">Could not convert YAML: {conversionError}</p>}
 

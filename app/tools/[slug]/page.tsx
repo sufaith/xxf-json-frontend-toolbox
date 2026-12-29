@@ -178,8 +178,12 @@ export default async function ToolPage({ params }: Props) {
           ? ["Local QR image decoding", "Drop and paste screenshots", "Copy decoded text", "Download text", "No automatic link navigation"]
           : isUrlParser
           ? ["URL component breakdown", "Query parameter inspection", "Nested URL expansion", "Copy parameter values"]
+          : tool.slug === "base64-encoder-decoder"
+          ? ["UTF-8 text encoding and decoding", "Standard Base64", "URL-safe Base64 without padding"]
+          : tool.slug === "jwt-decoder"
+          ? ["JWT header and payload decoding", "Unverified time claims", "Token lifetime", "Audience comparison"]
           : isRedirectChecker
-          ? ["Redirect chain tracing", "Desktop and mobile user agents", "HTTP status inspection", "Expected URL comparison", "Copy redirect chain"]
+          ? ["Redirect chain tracing", "HTTP to HTTPS checks", "Desktop and mobile user agents", "HTTP status inspection", "Expected URL comparison", "Copy redirect chain"]
             : pdfMode ? pdfToolSpecs[pdfMode].features
             : advancedImageMode ? advancedImageSpecs[advancedImageMode].features
             : imageTransformMode ? imageToolSpecs[imageTransformMode].features

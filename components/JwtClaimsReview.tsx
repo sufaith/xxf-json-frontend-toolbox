@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { compareAudience, describeExpiry, inspectJwtTimeClaims } from "@/lib/jwt-time-claims";
+import { compareAudience, describeExpiry, describeLifetime, inspectJwtTimeClaims } from "@/lib/jwt-time-claims";
 
 type Props = { value: unknown; checkedAt: number | null; error: string; onRefresh: () => void };
 
@@ -15,6 +15,7 @@ export function JwtClaimsReview({ value, checkedAt, error, onRefresh }: Props) {
       <p>These values come from an untrusted payload. Time comparisons use your device clock at decode time, with no clock-skew allowance. They do not establish token validity or permission to access a resource.</p>
       {error && <p className="jwt-claims-review__error" role="alert">{error}</p>}
       {ready ? <>
+        <p><strong>Token lifetime (exp − iat)</strong> · {describeLifetime(claims)}</p>
         <div className="audience-check">
           <label htmlFor="jwt-aud">Expected audience (aud)</label>
           <input id="jwt-aud" type="text" value={audience} onChange={event => setAudience(event.target.value)}

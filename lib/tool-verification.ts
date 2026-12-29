@@ -51,8 +51,8 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "redirect-checker": {
     level: "Network",
-    reviewed: "2026-12-21",
-    method: "Run the www example with the default profile. Compare the returned 301 and 200 with the expected host, path and query. Test dropped and repeated parameters, mismatches and incomplete chains with fixtures.",
+    reviewed: "2026-12-30",
+    method: "Run both HTTP and HTTPS www examples with the default profile. Compare the returned 301 and 200 with the expected host, path and query. Test dropped and repeated parameters, mismatches and incomplete chains with fixtures.",
     invariant: "Only a completed trace can report a destination match. A loop or stop marker has no final HTTP response.",
     boundary: "Cookie, authentication, region and JavaScript redirects can differ from this server-side request.",
   },
@@ -161,7 +161,8 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "base64-encoder-decoder": {
     level: "Automated",
-    method: "Encode and decode the documented UTF-8 fixture and compare the result with the committed Base64 value.",
+    reviewed: "2026-12-30",
+    method: "Compare standard and URL-safe output with fixed UTF-8 samples. Check padded and unpadded decoding, malformed input and non-text bytes.",
     invariant: "Decoding the emitted Base64 restores the same UTF-8 text.",
     boundary: "Base64 is reversible transport encoding and provides no secrecy.",
   },
@@ -173,8 +174,8 @@ export const toolVerification: Record<string, ToolVerification> = {
   },
   "jwt-decoder": {
     level: "Automated",
-    reviewed: "2026-12-22",
-    method: "Test exact audience matching for strings and arrays. Compare synthetic JWT and Bearer input, compare fixed-clock exp and nbf boundaries, and test missing, fractional, nonnumeric and out-of-range time claims.",
+    reviewed: "2026-12-30",
+    method: "Test lifetime calculations and exact audience matching for strings and arrays. Compare synthetic JWT and Bearer input, compare fixed-clock exp and nbf boundaries, and test missing, fractional, nonnumeric and out-of-range time claims.",
     invariant: "Only the Base64URL header and payload are interpreted; no verification success is claimed.",
     boundary: "Authorization requires signature, issuer, audience, algorithm and time validation with trusted keys.",
   },

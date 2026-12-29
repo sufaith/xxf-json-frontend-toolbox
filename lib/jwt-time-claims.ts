@@ -6,15 +6,28 @@ export type JwtTimeClaim = {
   result: string;
 };
 
-export function describeExpiry(exp: number, nowSeconds: number) {
-  const delta = exp - nowSeconds;
-  if (delta === 0) return "Expired at check time";
+function duration(delta: number) {
   const seconds = Math.floor(Math.abs(delta));
   const units = [
     [Math.floor(seconds / 86400), "d"], [Math.floor(seconds / 3600) % 24, "h"],
     [Math.floor(seconds / 60) % 60, "m"], [seconds % 60, "s"],
   ] as const;
-  const elapsed = units.filter(([n]) => n > 0).map(([n, unit]) => n + unit).join(" ") || "under 1s";
+  return units.filter(([n]) => n > 0).map(([n, unit]) => n + unit).join(" ") || "under 1s";
+}
+
+export function describeLifetime(claims: JwtTimeClaim[]) {
+  const issued = claims.find(item => item.claim === "iat");
+  const expires = claims.find(item => item.claim === "exp");
+  if (!issued?.iso || !expires?.iso) return "Add numeric iat and exp claims to compare their dates.";
+  const seconds = Number(expires.raw) - Number(issued.raw);
+  if (seconds < 0) return "Expiry precedes the issue date. Check the timestamps and their units.";
+  return seconds === 0 ? "0s · issue and expiry times coincide" : duration(seconds);
+}
+
+export function describeExpiry(exp: number, nowSeconds: number) {
+  const delta = exp - nowSeconds;
+  if (delta === 0) return "Expired at check time";
+  const elapsed = duration(delta);
   return delta > 0 ? elapsed + " until expiry" : "Expired " + elapsed + " ago";
 }
 

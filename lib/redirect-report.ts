@@ -46,7 +46,15 @@ export function redirectReport(rows: RedirectResult[], expected = "") {
   const headline = typeof first === "number" && types.has(first)
     ? `${first} ${types.get(first)} redirect`
     : count === 0 && final ? "No HTTP redirect" : "Incomplete trace";
-  return { rows, headline, count, final, matches, notes };
+  // Only describe an upgrade when the server actually observed an HTTP start.
+  let upgrade: string | null = null;
+  if (/^http:/i.test(rows[0].url)) {
+    if (!final) upgrade = "Incomplete trace · HTTPS destination unknown";
+    else if (!/^https:/i.test(final.url)) upgrade = "Final URL still uses HTTP";
+    else if (count === 1 && rows.length === 2) upgrade = "Direct HTTP to HTTPS redirect";
+    else upgrade = "HTTPS reached through multiple hops";
+  }
+  return { rows, headline, count, final, matches, notes, upgrade };
 }
 
 // Compare the observed URLs locally. Keep repeated values in order and only

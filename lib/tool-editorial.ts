@@ -193,6 +193,16 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "redirect-checker": {
     sections: [
       {
+        id: "http-to-https",
+        heading: "Test HTTP to HTTPS in one hop",
+        paragraphs: [
+          "Select Load HTTP to HTTPS example, then Check redirects. The first request uses HTTP and www. The 301 changes both the scheme and the host, preserving the path and ref=demo. The second response is 200.",
+          "If your trace stops at an intermediate HTTPS host, compare its path with the intended destination. A second redirect may simply add a trailing slash. Link directly to the final page where possible.",
+        ],
+        codeBlocks: [{ label: "XXF default profile · December 30, 2026", code: "301  http://www.xxf.app/tools/url-parser/?ref=demo\n200  https://xxf.app/tools/url-parser/?ref=demo" }],
+        toolSlugs: ["url-parser"],
+      },
+      {
             "id": "check-301",
             "heading": "Check a 301 redirect and the final URL",
             "paragraphs": [
@@ -1258,6 +1268,20 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "base64-encoder-decoder": {
     sections: [
       {
+        id: "base64-url-safe-encoding",
+        heading: "URL-safe Base64 encoding with and without padding",
+        paragraphs: [
+          "Choose Try Base64URL. The seven characters below exercise both alphabet changes and the padding rule. Turn off URL-safe Base64 to compare the standard result with the same input.",
+          "To reverse the example, turn URL-safe Base64 back on, select Decode and paste Pz8_Pj4-IQ. Pz8_Pj4-IQ== also works. A service that expects padded input may reject the shorter form.",
+        ],
+        codeBlocks: [
+          { label: "Plain text", code: "???>>>!" },
+          { label: "Standard Base64", code: "Pz8/Pj4+IQ==" },
+          { label: "Base64URL · unpadded", code: "Pz8_Pj4-IQ" },
+        ],
+        toolSlugs: [],
+      },
+      {
         id: "image-payload",
         heading: "Decode Base64 image data",
         paragraphs: ["A data URL beginning with data:image/png;base64, contains binary image bytes. Use the image converter to preview or download those bytes. Use this text tool for UTF-8 strings."],
@@ -1301,7 +1325,7 @@ export const toolEditorial: Record<string, ToolEditorial> = {
             "id": "base64-vs-base64url",
             "heading": "Choose Base64, Base64URL or JWT decoding for the input",
             "paragraphs": [
-                  "Standard Base64 uses + and /, while Base64URL uses - and _ in those positions. This text converter expects standard Base64. A complete JWT contains separate dot-separated segments and should be inspected in JWT Decoder instead.",
+                  "Standard Base64 uses + and /, while Base64URL uses - and _ in those positions. Match the checkbox to your source format. A complete JWT contains separate dot-separated segments and should be inspected in JWT Decoder instead.",
                   "Base64 is reversible encoding, not encryption or a password-protection method. Percent-encoded URL components also use a different representation. Choose URL Encoder / Decoder for values containing percent escapes rather than treating them as Base64."
             ],
             "toolSlugs": [
@@ -1311,6 +1335,11 @@ export const toolEditorial: Record<string, ToolEditorial> = {
       }
 ],
     references: [
+      {
+            "title": "RFC 4648 §5 · URL-safe Base64",
+            "publisher": "RFC Editor",
+            "url": "https://www.rfc-editor.org/rfc/rfc4648#section-5"
+      },
       {
             "title": "atob() and Base64 decoding",
             "publisher": "MDN Web Docs",
@@ -1407,12 +1436,23 @@ export const toolEditorial: Record<string, ToolEditorial> = {
   "jwt-decoder": {
     sections: [
       {
+        id: "jwt-lifetime",
+        heading: "Check JWT expiry and token lifetime",
+        paragraphs: [
+          "Select Try an expired JWT. The example was issued at midnight UTC on January 1, 2025 and expired at 01:00 UTC. Subtracting the two NumericDate values gives 3,600 seconds, so the lifetime stays at one hour even as the time since expiry grows.",
+          "If iat is missing, you can still read exp. If exp is missing, the issue time alone cannot tell you when the token expires. A separate nbf claim may limit when the token can first be accepted.",
+        ],
+        codeBlocks: [{ label: "Decoded example payload", code: '{"sub":"demo","iat":1735689600,"exp":1735693200}' }],
+        toolSlugs: ["unix-timestamp-converter"],
+      },
+      {
         id: "compare-audience",
         heading: "Compare an expected audience with an aud array",
         paragraphs: ["Load the audience example and enter reports-api. Change it to Reports-API to see the case-sensitive mismatch. Neither result verifies a signature or grants access."],
         toolSlugs: [],
       },
       {
+        "id": "read-jwt-payload",
         "heading": "Inspect JWT claims without treating them as verified identity",
         "paragraphs": [
           "Try the included synthetic JWT on its own, then add Bearer followed by a space. You can also paste one Authorization header. All three inputs should show the same header, payload and signature text. A random opaque token has no JWT claims to decode.",

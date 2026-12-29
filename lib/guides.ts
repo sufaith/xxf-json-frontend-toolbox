@@ -579,7 +579,7 @@ for (const guide of guides) {
   guide.description = update.description;
   guide.summary = update.summary;
   guide.relatedGuides = update.relatedGuides;
-  guide.updated = guide.slug === "debug-jwt-tokens-safely" ? "2026-12-20" : "2026-12-11";
+  guide.updated = "2026-12-11";
   guide.sections.push(...guideWorkflows[guide.slug].map((section, index) => index === 0 ? { ...section, toolLinks: update.toolLinks } : section));
   const words = guide.sections.map((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)].join(" ")).join(" ").split(/\s+/).length;
   guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
@@ -611,10 +611,13 @@ for (const guide of guides) {
     const words = [guide.summary ?? "", ...guide.sections.flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? []), ...(section.codeBlocks ?? []).map((block) => block.code)]), guide.troubleshooting.heading, ...guide.troubleshooting.cases.flatMap((item) => [item.symptom, item.check, item.action])].join(" ").split(/\s+/).length;
     guide.readTime = `${Math.max(1, Math.ceil(words / 180))} min read`;
   }
-  if (["diagnose-http-redirect-chains", "read-qr-code-from-screenshot"].includes(guide.slug)) {
+  if (guide.slug === "read-qr-code-from-screenshot") {
     guide.updated = "2026-12-21";
   }
-  if (["how-to-format-and-validate-json", "frontend-encoding-cheat-sheet"].includes(guide.slug)) guide.updated = "2026-12-22";
+  if (guide.slug === "how-to-format-and-validate-json") guide.updated = "2026-12-22";
+  if (["diagnose-http-redirect-chains", "frontend-encoding-cheat-sheet", "debug-jwt-tokens-safely"].includes(guide.slug)) {
+    guide.updated = "2026-12-30";
+  }
 }
 
 export const guideMap = new Map(guides.map((guide) => [guide.slug, guide]));

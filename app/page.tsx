@@ -422,6 +422,14 @@ const taskRoutes = [
     label: "Open UUID Validator"
   },
   {
+    title: "Encode URL-safe Base64",
+    text: "Compare standard Base64 with unpadded Base64URL and decode both to UTF-8 text.",
+    guide: "frontend-encoding-cheat-sheet",
+    tool: "base64-encoder-decoder",
+    guideLabel: "How to preserve plus signs in a query",
+    label: "Open Base64 Encoder & Decoder"
+  },
+  {
     title: "Encode a URL or form value",
     text: "Check how spaces, plus signs and %2B behave in a query value.",
     guide: "frontend-encoding-cheat-sheet",
@@ -545,7 +553,7 @@ export default function Home() {
         datePublished: "2026-08-02",
         lastReviewed: "2026-10-06",
         publishingPrinciples: "https://xxf.app/editorial-policy/",
-        dateModified: "2026-12-22",
+        dateModified: "2026-12-30",
       },
       {
         "@type": "ItemList",

@@ -10,6 +10,7 @@ import { countText } from "./text-counter.ts";
 export type TransformOptions = {
   direction?: number;
   formValue?: boolean;
+  base64Url?: boolean;
   expectedRoot?: "any" | "object" | "array";
   indent?: number;
 };
@@ -235,6 +236,18 @@ function base64ToUtf8(value: string) {
   return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
 }
 
+function decodeBase64UrlText(input: string) {
+  const value = input.trim();
+  if (!/^[A-Za-z0-9_-]+={0,2}$/.test(value)) {
+    throw new Error("Use the Base64URL alphabet with - and _ in place of + and /");
+  }
+  const body = value.replace(/=+$/, "");
+  if (body.length % 4 === 1 || (value.includes("=") && value.length % 4 !== 0)) {
+    throw new Error("Check the Base64URL length or padding");
+  }
+  return base64ToUtf8(body.replaceAll("-", "+").replaceAll("_", "/"));
+}
+
 function decodeHtml(value: string) {
   const element = document.createElement("textarea");
   element.innerHTML = value;
@@ -429,7 +442,11 @@ export async function runTool(slug: string, input: string, options: TransformOpt
       }
       return direction === 0 ? encodeURIComponent(input) : decodeURIComponent(input);
     case "base64-encoder-decoder":
-      return direction === 0 ? utf8ToBase64(input) : base64ToUtf8(input);
+      if (!options.base64Url) return direction === 0 ? utf8ToBase64(input) : base64ToUtf8(input);
+      if (direction === 0) {
+        return utf8ToBase64(input).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+      }
+      return decodeBase64UrlText(input);
     case "html-entities":
       return direction === 0 ? escapeHtml(input) : decodeHtml(input);
     case "jwt-decoder": {

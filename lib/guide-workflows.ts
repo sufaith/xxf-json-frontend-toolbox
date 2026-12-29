@@ -116,6 +116,15 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       ],
     },
     {
+      heading: "Why a Base64 plus sign disappears in a query string",
+      paragraphs: [
+        "The text 🚀 encodes to 8J+agA==. When a form parser reads ?icon=8J+agA==, the plus becomes a space. That destroys part of the encoded value.",
+        "If the receiver expects standard Base64, set the original string as one value with URLSearchParams. If both ends agree on unpadded Base64URL, select URL-safe Base64 in the encoder. The same text becomes 8J-agA. Decode that value in the same mode to recover the rocket.",
+      ],
+      codeBlocks: [{ label: "Standard Base64 as a form field", code: "icon=8J%2BagA%3D%3D" }, { label: "Unpadded Base64URL", code: "icon=8J-agA" }],
+      toolLinks: [{ slug: "base64-encoder-decoder", label: "Try URL-safe Base64 encoding" }, { slug: "url-parser", label: "Inspect a query value" }],
+    },
+    {
       heading: "Decode only the layer you expect",
       paragraphs: [
         "A URL parameter containing %252F decodes once to %2F, not directly to a slash. Repeated decoding can turn data into path separators, so record whether the upstream system already decoded the parameter. URLSearchParams follows form-style query rules, including treating plus as space; XXF's decodeURIComponent-based tool does not use that same plus rule.",
@@ -151,6 +160,14 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
         "Prefix the synthetic example above with Authorization: Bearer followed by a space. Leave the token on the same line. The decoded JSON should match the bare token exactly. Pasting several request headers produces a single-line input error.",
         "The sample only has iat. An issue date alone cannot tell you how much time is left. For a numeric exp, the decoder compares that value with your device clock and shows the difference at check time. Use Recheck time claims to take another reading."
       ],
+    },
+    {
+      heading: "Distinguish token lifetime from time remaining",
+      paragraphs: [
+        "Select Try an expired JWT in the decoder. The sample has iat 1735689600 and exp 1735693200. The difference is 3,600 seconds. That one-hour lifetime stays fixed each time you check it.",
+        "At 00:45 UTC on January 1, 2025 the sample would have had 15 minutes left. At 01:00 UTC its expiry was reached. For an isolated timestamp, paste the value into the timestamp converter as seconds.",
+      ],
+      toolLinks: [{ slug: "jwt-decoder", label: "Decode the expired JWT example" }],
     },
     {
       heading: "Separate inspection from authentication",
@@ -201,6 +218,15 @@ export const guideWorkflows: Record<string, GuideSection[]> = {
       codeBlocks: [
         { label: "Example target chain · verify against your deployment", code: 'http://www.example.com/docs\n  301 Location: https://example.com/docs/\nhttps://example.com/docs/\n  200 OK' },
       ],
+    },
+    {
+      heading: "Check HTTP and HTTPS entry points separately",
+      paragraphs: [
+        "Load the HTTP to HTTPS example in the redirect checker and run it with the default profile. The HTTP www address reached the HTTPS apex in a single 301. Load the 301 example next. Starting on HTTPS changed only the host. Both traces kept ref=demo.",
+        "If only your HTTP entry point loses the query, check the rule that upgrades the scheme first. If both lose it on the same host change, start with the host rule. Repeat with a public test tag to avoid sending real customer data.",
+      ],
+      codeBlocks: [{ label: "Compared on December 30, 2026", code: "http://www.xxf.app/tools/url-parser/?ref=demo\nhttps://www.xxf.app/tools/url-parser/?ref=demo\nBoth ended at https://xxf.app/tools/url-parser/?ref=demo" }],
+      toolLinks: [{ slug: "redirect-checker", label: "Test the HTTP to HTTPS redirect" }],
     },
     {
       heading: "Trace a missing campaign parameter to a single redirect",
